@@ -92,7 +92,11 @@ abgeschickt wurde** (Entscheidung von Marvin, Stand 09/2026 — Facebook-Leads
 sollen mit den Netlify-Einträgen übereinstimmen): erst wenn Netlify die
 Absendung angenommen hat (`res.ok` in `handleSubmit` von `ContactSection`,
 `ContactModal`, `DemoSignupSection`). Ein abgebrochener Versuch oder ein Fehler
-zählt nicht.
+zählt nicht. Ausnahme Anfrageformular der Immobilien-Landingpages
+(`LeistungenAnfrage`): Es schreibt direkt ins CRM (`/api/anfrage`), `Lead` nach
+dessen `res.ok`; Netlify ist dort nur Reserve, weil Netlify im Livetest am
+30.11.2026 alle Anfragen annahm, aber keine ans CRM weiterleitete (vermutlich
+Spamfilter).
 
 **Keine WhatsApp-Buttons** mehr auf der Seite (Marvin, 09/2026). Ausnahme: die Anzeigen-Zielseite `/beispiele/` (statisch in `onyx-3d/public/beispiele/`) hat WhatsApp-Knöpfe direkt an Marvin (Marvin, 10/2026). An ihrer
 Stelle steht „Infogespräch vereinbaren“: öffnet das Overlay mit Thema `info`
