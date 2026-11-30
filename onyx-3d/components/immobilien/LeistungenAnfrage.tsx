@@ -58,6 +58,7 @@ export default function LeistungenAnfrage({
   const angebot = auswahl ? auswahl.map((id) => LEISTUNGEN.find((l) => l.id === id)!).filter(Boolean) : LEISTUNGEN;
   const [gewaehlt, setGewaehlt] = useState<Set<string>>(() => new Set(vorauswahl ? [vorauswahl] : []));
   const [status, setStatus] = useState<"bereit" | "sendet" | "ok" | "fehler">("bereit");
+  const [hinweis, setHinweis] = useState("");
 
   useEffect(() => {
     function waehlen(e: Event) {
@@ -100,6 +101,7 @@ export default function LeistungenAnfrage({
       .join("\n");
 
     setStatus("sendet");
+    setHinweis("");
 
     // Zuerst direkt ins CRM: Lead, Push, SMS und Bestätigungsmail laufen dort.
     // Bis 30.11.2026 ging die Anfrage zuerst an Netlify, das sie weiterleiten
@@ -127,8 +129,19 @@ export default function LeistungenAnfrage({
         fertig();
         return;
       }
+      // 4xx: Das CRM hat die Anfrage geprüft und abgelehnt (z. B. ungültige
+      // E-Mail, zu viele Anfragen von derselben Adresse). Dann nicht still an
+      // Netlify ausweichen – dort sieht sie niemand –, sondern den Grund zeigen,
+      // damit der Besucher korrigieren kann. Nur wenn das CRM nicht erreichbar
+      // ist oder selbst einen Fehler hat (5xx), geht es an die Reserve.
+      if (res.status >= 400 && res.status < 500) {
+        const antwort = await res.json().catch(() => ({}) as { error?: string });
+        setHinweis(typeof antwort.error === "string" ? antwort.error : "");
+        setStatus("fehler");
+        return;
+      }
     } catch {
-      // weiter mit Netlify
+      // nicht erreichbar: weiter mit Netlify
     }
 
     // Reserve: Netlify Forms (leitet selbst ans CRM weiter, liest dort "wunsch").
@@ -174,7 +187,7 @@ export default function LeistungenAnfrage({
         <div style={{ fontSize: 34, marginBottom: 8 }} aria-hidden="true">✓</div>
         <h3 style={{ fontSize: "1.4rem", marginBottom: 10 }}>Danke – Ihre Anfrage ist da.</h3>
         <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.6, maxWidth: 520, margin: "0 auto" }}>
-          Marvin meldet sich persönlich bei Ihnen, in der Regel innerhalb eines Werktages. Wenn Sie schon Fotos oder Pläne haben, legen Sie sie gern bereit.
+          Marvin meldet sich persönlich bei Ihnen, in der Regel innerhalb eines Werktages. Wenn Sie schon Pläne oder Fotos haben, legen Sie sie gern bereit – ein PDF oder Handyfoto genügt.
         </p>
       </div>
     );
@@ -283,7 +296,7 @@ export default function LeistungenAnfrage({
       </div>
       {status === "fehler" && (
         <p role="alert" style={{ color: "#f0a0a0", fontSize: 14 }}>
-          Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an info@onyx-ai.de.
+          {hinweis ? `${hinweis} ` : "Das hat leider nicht geklappt. "}Bitte prüfen Sie Ihre Angaben und versuchen Sie es noch einmal – oder schreiben Sie an info@onyx-ai.de.
         </p>
       )}
     </form>
