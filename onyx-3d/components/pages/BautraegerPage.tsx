@@ -72,8 +72,16 @@ const MARKT = {
     rundflug: { src: "/assets/immobilien/de/flug-hoch.mp4", poster: "/assets/immobilien/de/flug-hoch.jpg", label: "Flug über Garten und Haus wie mit der Drohne" },
     objektBeispiel: "z. B. Mehrfamilienhaus mit 12 Wohnungen, 6 Reihenhäuser",
     ogBild: "/assets/immobilien/de/bau-5.webp",
+    // Aus Plänen wird das Haus (Marvin, 30.11.2026, nach einem Instagram-Video:
+    // „das können wir auch machen“). Plan und Bild zeigen dasselbe Beispielhaus.
+    plaene: [
+      { plan: "/assets/immobilien/de/plan-ansicht.jpg", fertig: "/assets/immobilien/de/haus-fertig.jpg", titel: "Ansicht aus dem Bauantrag", planAlt: "Ansicht eines Mehrfamilienhauses als Plan-Zeichnung (Beispiel)", fertigAlt: "Dasselbe Mehrfamilienhaus fertig gebaut, KI-Visualisierung" },
+      { plan: "/assets/immobilien/de/plan-grundriss.jpg", fertig: "/assets/immobilien/de/wohnung-fertig.jpg", titel: "Grundriss einer Wohnung", planAlt: "Grundriss einer Drei-Zimmer-Wohnung (Beispiel)", fertigAlt: "Dieselbe Wohnung fertig eingerichtet, KI-Visualisierung" },
+    ],
   },
 } as const;
+
+type Plan = { plan: string; fertig: string; titel: string; planAlt: string; fertigAlt: string };
 
 const BESCHREIBUNG =
   "Wir zeigen Ihr Haus oder Ihre Wohnung komplett fertig – außen, innen, jedes Zimmer eingerichtet. Aus Ihren Bauplänen und Baustellenfotos, damit Käufer schon in der Bauphase sehen, was sie kaufen. Ihr erstes Objekt ist geschenkt.";
@@ -206,6 +214,53 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
         ]}
       />
 
+      {/* Aus Plänen wird das Haus – und warum das für die Finanzierung zählt */}
+      <section id="plaene" className="py-16" style={{ scrollMarginTop: 80 }}>
+        <div className="mx-auto px-7" style={{ maxWidth: 1180 }}>
+          {"plaene" in m && (
+            <>
+              <Kicker>Aus Plänen wird ein Haus</Kicker>
+              <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.3rem)", marginBottom: 14, maxWidth: 860 }}>Sie haben nur Pläne? Mehr brauchen wir nicht.</h2>
+              <p style={{ color: "var(--warm-grey-dim)", maxWidth: 700, lineHeight: 1.6, marginBottom: 36 }}>
+                Grundrisse und Ansichten aus Ihrem Bauantrag reichen. Daraus zeigen wir das fertige Haus und jede Wohnung eingerichtet. Die Pläne kommen weiter von Ihrem Architekten – wir machen daraus Bilder, die Käufer verstehen.
+              </p>
+              <div className="grid gap-8 md:grid-cols-2" style={{ marginBottom: 40 }}>
+                {(m.plaene as readonly Plan[]).map((p) => (
+                  <figure key={p.titel}>
+                    <h3 style={{ fontFamily: "var(--font-instrument-sans), sans-serif", fontWeight: 650, fontSize: "1.02rem", marginBottom: 12 }}>{p.titel}</h3>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div className="relative overflow-hidden rounded-xl" style={{ aspectRatio: "3 / 4", background: "#fff" }}>
+                        <img src={p.plan} alt={p.planAlt} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                        <Etikett style={{ top: 10, left: 10 }}>Ihr Plan</Etikett>
+                      </div>
+                      <div className="relative overflow-hidden rounded-xl" style={{ aspectRatio: "3 / 4", background: "#1b1b1b", outline: "1px solid rgba(232,163,61,.55)", outlineOffset: -1 }}>
+                        <img src={p.fertig} alt={p.fertigAlt} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                        <KiHinweis />
+                      </div>
+                    </div>
+                    <figcaption className="grid grid-cols-2 gap-2.5 mt-2.5" style={{ fontSize: 13.5, lineHeight: 1.45 }}>
+                      <span style={{ color: "var(--warm-grey-dim)" }}>Plan-Zeichnung (Beispiel)</span>
+                      <span style={{ color: "var(--amber)" }}>So sieht es Ihr Käufer</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
+
+          <div className="rounded-2xl p-7 md:p-9" style={{ border: "1.5px solid var(--amber)", background: "var(--near-black-2)" }}>
+            <Kicker>Finanzierung</Kicker>
+            <h2 style={{ fontSize: "clamp(1.4rem, 2.6vw, 2rem)", marginBottom: 14, maxWidth: 820 }}>Die Bank will Verkäufe sehen. Verkaufen Sie ab den Plänen.</h2>
+            <p style={{ color: "var(--warm-grey-dim)", maxWidth: 760, lineHeight: 1.65, marginBottom: 22 }}>
+              Viele Banken geben die Finanzierung erst frei, wenn ein Teil der Einheiten verkauft ist. Doch was es nur auf Papier gibt, verkauft sich schwer. Mit dem fertigen Haus im Bild, jeder Wohnung eingerichtet und einer eigenen Projektseite können Sie schon vor Baubeginn verkaufen. Ob und wann Ihre Bank finanziert, entscheidet die Bank – aber jeder frühe Kaufvertrag hilft.
+            </p>
+            <div className="flex justify-center">
+              <AnfrageKnopf text="Pläne schicken – erstes Objekt geschenkt" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Bauphasen */}
       <section className="py-16" style={{ background: "var(--near-black-2)" }}>
         <div className="mx-auto px-7" style={{ maxWidth: 1180 }}>
@@ -314,6 +369,8 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
       <Fragen
         eintraege={[
           { f: "Ab wann geht das?", a: "Schon ab Plänen: Aus Grundrissen und Ansichten zeigen wir, wie Haus und Zimmer fertig aussehen. Mit Fotos vom Grundstück oder vom Rohbau wird es noch genauer – je weiter der Bau ist, desto mehr echte Architektur steckt im Bild." },
+          { f: "Hilft das bei der Finanzierung?", a: "Indirekt. Viele Banken finanzieren erst, wenn ein Teil der Einheiten verkauft ist. Wir helfen Ihnen, schon ab den Plänen zu verkaufen. Die Entscheidung über die Finanzierung trifft Ihre Bank." },
+          { f: "Ersetzt das den Architekten?", a: "Nein. Pläne und Bauantrag macht weiter Ihr Architekt. Wir machen aus seinen Plänen das, was Käufer verstehen: das fertige Haus, eingerichtete Wohnungen, Rundgang und Projektseite." },
           { f: "Sind die Bilder verbindlich?", a: "Nein. Sie zeigen, wie es aussehen kann, und sind als KI-Visualisierung gekennzeichnet. Verbindlich bleibt Ihre Baubeschreibung. Jedes Bild geben Sie frei, bevor es online geht." },
           { f: "Unser Projekt hat mehrere Einheiten. Geht das?", a: "Ja. Die Projektseite zeigt alle Einheiten mit Fläche, Grundriss, Preis und Status. Zeitraffer, Rundgang und eingerichtete Räume machen wir für die Haus- und Wohnungstypen, die Sie zeigen möchten." },
           { f: "Können Käufer verschiedene Ausstattungen sehen?", a: "Ja. Einzelne Räume zeigen wir auf Wunsch in Varianten, zum Beispiel mit hellem oder dunklem Boden – hilfreich, wenn Käufer sich für eine Ausstattung entscheiden sollen." },
