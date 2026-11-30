@@ -7,12 +7,12 @@ import { LEISTUNGEN, LEISTUNG_WAEHLEN, type LeistungId } from "./leistungen";
 /**
  * Anfrage-Formular der Landingpage /immobilien.
  *
- * Eine Absendung geht an Netlify Forms (Formular "leistungen"). Netlify leitet
- * sie selbst an das CRM weiter (/api/anfrage): Lead mit Status „Neu“, Push und
- * SMS an Marvin, Bestätigungsmail an den Absender. Marvin, 27.11.2026:
+ * Eine Absendung geht direkt an das CRM (/api/anfrage): Lead mit Status „Neu“,
+ * Push und SMS an Marvin, Bestätigungsmail an den Absender. Marvin, 27.11.2026:
  * „Wichtig ist, dass die Kontakte, die sich wirklich eintragen, im CRM stehen.“
- * Erst wenn Netlify annimmt, zählt sie als Meta-`Lead` (Regel 09/2026).
- * Fällt Netlify aus, geht die Anfrage direkt ans CRM.
+ * Erst wenn das CRM annimmt, zählt sie als Meta-`Lead` (Regel 09/2026).
+ * Ist das CRM nicht erreichbar, geht sie an Netlify Forms (Formular
+ * "leistungen"), das sie ans CRM weiterleitet.
  */
 
 const CRM_ANFRAGE = "https://onyxai-crm.vercel.app/api/anfrage";
@@ -99,35 +99,15 @@ export default function LeistungenAnfrage({
       .filter(Boolean)
       .join("\n");
 
-    const netlifyDaten = new URLSearchParams();
-    d.forEach((v, k) => netlifyDaten.append(k, String(v)));
-    netlifyDaten.set("leistungen", leistungen.join(", "));
-    netlifyDaten.set("quelle", quelle);
-    // Netlify leitet jede Absendung selbst ans CRM weiter (/api/anfrage liest
-    // dort "wunsch"). Deshalb hier nur EIN Weg – sonst gäbe es jeden Lead und
-    // jede SMS doppelt (Livetest 28.11.2026).
-    netlifyDaten.set("wunsch", wunsch);
-
     setStatus("sendet");
-    let netlifyOk = false;
-    try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: netlifyDaten.toString(),
-      });
-      netlifyOk = res.ok;
-    } catch {
-      netlifyOk = false;
-    }
 
-    if (netlifyOk) {
-      trackLead(`Landingpage: ${leistungen[0] ?? "allgemein"}`);
-      fertig();
-      return;
-    }
-
-    // Nur wenn Netlify ausfällt: direkt ins CRM, damit die Anfrage nicht verloren geht.
+    // Zuerst direkt ins CRM: Lead, Push, SMS und Bestätigungsmail laufen dort.
+    // Bis 30.11.2026 ging die Anfrage zuerst an Netlify, das sie weiterleiten
+    // sollte. Im Livetest 30.11. kamen 4 von 4 Anfragen bei Netlify an (200),
+    // aber nie im CRM und nicht unter Netlifys gültigen Einsendungen
+    // (vermutlich Spamfilter; zurückgehaltene leitet Netlify nicht weiter). Deshalb ist Netlify nur
+    // noch Reserve, falls das CRM nicht erreichbar ist. Nie beide Wege, sonst
+    // gibt es jeden Lead und jede SMS doppelt (Livetest 28.11.2026).
     try {
       const res = await fetch(CRM_ANFRAGE, {
         method: "POST",
@@ -143,6 +123,28 @@ export default function LeistungenAnfrage({
         }),
       });
       if (res.ok) {
+        trackLead(`Landingpage: ${leistungen[0] ?? "allgemein"}`);
+        fertig();
+        return;
+      }
+    } catch {
+      // weiter mit Netlify
+    }
+
+    // Reserve: Netlify Forms (leitet selbst ans CRM weiter, liest dort "wunsch").
+    const netlifyDaten = new URLSearchParams();
+    d.forEach((v, k) => netlifyDaten.append(k, String(v)));
+    netlifyDaten.set("leistungen", leistungen.join(", "));
+    netlifyDaten.set("quelle", quelle);
+    netlifyDaten.set("wunsch", wunsch);
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: netlifyDaten.toString(),
+      });
+      if (res.ok) {
+        trackLead(`Landingpage: ${leistungen[0] ?? "allgemein"}`);
         fertig();
         return;
       }
