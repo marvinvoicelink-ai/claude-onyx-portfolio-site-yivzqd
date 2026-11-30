@@ -222,8 +222,28 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
               <Kicker>Aus Plänen wird ein Haus</Kicker>
               <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.3rem)", marginBottom: 14, maxWidth: 860 }}>Sie haben nur Pläne? Mehr brauchen wir nicht.</h2>
               <p style={{ color: "var(--warm-grey-dim)", maxWidth: 700, lineHeight: 1.6, marginBottom: 36 }}>
-                Grundrisse und Ansichten aus Ihrem Bauantrag reichen. Daraus zeigen wir das fertige Haus und jede Wohnung eingerichtet. Die Pläne kommen weiter von Ihrem Architekten – wir machen daraus Bilder, die Käufer verstehen.
+                Grundrisse und Ansichten aus Ihrem Bauantrag reichen – als PDF oder einfach als Foto vom Plan. Daraus zeigen wir das fertige Haus und jede Wohnung eingerichtet. Die Pläne kommen weiter von Ihrem Architekten – wir machen daraus Bilder, die Käufer verstehen.
               </p>
+              {/* Gleicher Vergleich wie im Voiceover von Reel 16 („Früher hieß das …“), das auf #plaene landet */}
+              <div className="grid gap-4 md:grid-cols-2" style={{ marginBottom: 40 }}>
+                <div className="rounded-xl p-6" style={{ border: "1px solid var(--hairline)", background: "var(--near-black-2)" }}>
+                  <p className="mono" style={{ fontSize: 11.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--warm-grey-faint)", marginBottom: 12 }}>Bisher</p>
+                  <ul style={{ display: "grid", gap: 10, color: "var(--warm-grey-dim)", lineHeight: 1.5 }}>
+                    <li>✕ Teure Renderings – meist nur von außen</li>
+                    <li>✕ Eine Musterwohnung – teuer und erst spät fertig</li>
+                    <li>✕ Käufer warten, bis sie durchgehen können</li>
+                  </ul>
+                </div>
+                <div className="rounded-xl p-6" style={{ border: "1.5px solid var(--amber)", background: "var(--near-black-2)" }}>
+                  <p className="mono" style={{ fontSize: 11.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--amber)", marginBottom: 12 }}>Mit ONYX</p>
+                  <ul style={{ display: "grid", gap: 10, color: "var(--warm-grey)", lineHeight: 1.5 }}>
+                    <li>✓ Ein PDF oder Foto vom Plan genügt</li>
+                    <li>✓ Das fertige Haus und jede Wohnung eingerichtet – als KI-Visualisierung</li>
+                    <li>✓ Eine eigene Website, durch die Käufer am Handy gehen</li>
+                    <li>✓ Verkaufen ab den Plänen, schon vor Baubeginn</li>
+                  </ul>
+                </div>
+              </div>
               <div className="grid gap-8 md:grid-cols-2" style={{ marginBottom: 40 }}>
                 {(m.plaene as readonly Plan[]).map((p) => (
                   <figure key={p.titel}>
