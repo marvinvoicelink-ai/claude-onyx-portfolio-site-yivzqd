@@ -11,6 +11,8 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 
 ## Vorgaben von Marvin/Ali (verbindlich)
 
+- **Letzter Stand (Marvin 01.12., 20 Uhr): Es geht rein um das Objekt. Kein Text auf der Seite – keine Beschreibungen, Faktenlisten, Raumlisten, Info-Abschnitte. Die Seite IST die Scroll-Through-Seite: außen ums Haus, durch die Haustür, durch jede Wohnung und jeden wichtigen Raum.** Bleiben dürfen nur: kurze Orientierung im Flug (Wohnung/Raum-Name) und der kleine Hinweis „KI-Visualisierung“ (feste Regel). Alles andere fliegt beim Bau der finalen Scroll-Seite raus.
+
 - Reine Objektseite als Alis Verkaufsunterlage: Ali hat seine Interessenten selbst und zeigt ihnen die Seite. **Kein Formular, kein Kontaktblock, keine Anfrage-Knöpfe** (entfernt 01.12.). Von Ali werden dafür keine Kontaktdaten gebraucht.
 - **Inhalt der Seite (Marvin 01.12. abends): nur das fertige Objekt und die Drohnenflüge – außen ums Haus und innen durch die Wohnungen.** Keine Info-Blöcke wie „Lage“ mit Faktenkarten (entfernt). Text nur so viel, wie zum Verstehen nötig.
 - Domain egal (Vercel-Vorschau reicht).
