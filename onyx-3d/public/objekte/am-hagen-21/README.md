@@ -26,7 +26,7 @@ Flug/Außen:
 2. Flug e2 (Haustür) neu: von Ende e1 (Straßenansicht, stimmt mit Plan) direkt zur Tür W2; neues Nahbild dieser Tür; e3 (Tür auf → Windfang → Flur) neu daran anschließen. Alte Versuche (Clips 7789bcb6/2c4440aa, Bilder k3–k6, m1/m2) verworfen.
 3. Formular-Abschnitt entfernen, Kontakt Ali einsetzen.
 
-Raumbilder (unabhängige Prüfung, Befunde selbst gegen Ansicht Süd bestätigt; voller Bericht im Chat-Scratchpad audit2/bericht.md):
+Raumbilder (unabhängige Prüfung, Befunde selbst gegen Ansicht Süd bestätigt; voller Bericht: docs/objekte/am-hagen-21-pruefbericht-raumbilder.md):
 4. NEU: w5-essen (Dachterrasse 71 m² mit Glasgeländer fehlt), w5-kueche (Dublette w4-kueche), w5-elternbad (Dublette w2-bad, zu groß), w2-elternbad (gleiche Komposition wie w2-bad).
 5. W1 erhöht (~3 m über Gelände, über Garagen): w1-glas, w1-kochen mit überdachter Terrasse + Geländer davor und Höhenversatz.
 6. W3-Balkon ist OFFEN (keine Decke): w3-balkon, w3-arbeiten (Schiebetür 3,00 m statt ganze Wand), Rundgang w3.mp4 neu.
