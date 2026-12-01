@@ -374,10 +374,13 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
     { id:"a1", frames:64, kurz:"Tal",      augenbraue:"Gevelsberg · Hanglage", titel:"Am Hagen 21", text:"Fünf Wohnungen über dem Tal: ein Flug ums Haus, dann durch jede Wohnung." },
     { id:"a2", frames:64, kurz:"Anflug",   augenbraue:"Die Lage",       titel:"Am Ende einer ruhigen Zufahrt", text:"Wiesen und Felder ringsum, das Haus mit Photovoltaik auf dem Dach." },
     { id:"a3", frames:46, kurz:"Talseite", augenbraue:"Die Talseite",   titel:"Fünf Ebenen zum Tal", text:"Große Glasfronten, Balkone und Terrassen auf jeder Ebene, alle nach Süden." },
-    { id:"a4", frames:64, kurz:"Ankommen", augenbraue:"Die Straßenseite", titel:"Vorne ruhig und unscheinbar", text:"Von der Zufahrt aus ein flaches Haus; über den Steg zum Eingang." },
-    { id:"r2", frames:81,     kurz:"Über das Dach", augenbraue:"Der Blick", titel:"Und dann öffnet sich das Tal", text:"Über Wiesen und Felder bis zu den Hügeln, an manchen Morgen über dem Nebel." },
-    { id:"r3", frames:81,     kurz:"Penthouse", augenbraue:"Das Penthouse", titel:"71 m² Dachterrasse", text:"Wohnung 5 im Dachgeschoss: 238 m² Wohnfläche und die Terrasse über dem Tal.", ende:true }
+    { id:"r2", frames:81, kurz:"Über das Dach", augenbraue:"Der Blick", titel:"Und dann öffnet sich das Tal", text:"Über Wiesen und Felder bis zu den Hügeln, an manchen Morgen über dem Nebel." },
+    { id:"e1", frames:0, kurz:"Straßenseite", augenbraue:"Die Straßenseite", titel:"Jede Wohnung mit eigenem Eingang", text:"Wir gehen hinein: Wohnung 2 im Erdgeschoss, Eingang direkt von der Straße." },
+    { id:"e2", frames:0, kurz:"Haustür", augenbraue:"Wohnung 2 · Erdgeschoss", titel:"Ankommen", text:"Eigene Haustür mit Vordach, zwei Stufen, Platz für Blumen." },
+    { id:"e3", frames:0, kurz:"Flur", augenbraue:"Windfang und Flur", titel:"Durch die Tür …", text:"Windfang mit Gäste-WC, Flur mit Einbauschrank, das Bad gleich rechts." },
+    { id:"e4", frames:53, kurz:"Wohnraum", augenbraue:"Wohnen · Essen · Kochen · 70 m²", titel:"… mitten in den Talblick", text:"Glasfronten nach Süden und Westen, 33 m² Balkon. Der Ausblick beruht auf Fotos vom Grundstück.", ende:true }
   ];
+  for (let j = KAPITEL.length - 1; j >= 0; j--) if (!KAPITEL[j].frames) KAPITEL.splice(j, 1);
   const bahn = $("#flugbahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const blende = $("#blende"), ktBox = $("#kapiteltext"), ktAug = $("#kt-augenbraue"), ktTitel = $("#kt-titel"), ktText = $("#kt-text"), ktAkt = $("#kt-aktionen");
   const hinweis = $("#scrollhinweis"), liste = $("#fortschritt"), ladebalken = $("#ladebalken"), kopf = $("#kopf");
