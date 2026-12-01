@@ -10,6 +10,31 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 - `vercel.json`: Schrägstrich am Ende, noindex-Header, Cache.
 - `video/w1`–`w5.mp4`: Rundgang je Wohnung (Flur bis Glasfront/Balkon), 1280×720, ohne Ton.
 
+## Vorgaben von Marvin/Ali (verbindlich)
+
+- Reine Objektseite für Alis Verkauf. Anfragen gehen direkt an Ali → **kein Anfrageformular**, nur Kontakt zu Ali/Grünovia (Daten fehlen noch).
+- Domain egal (Vercel-Vorschau reicht).
+- Jede Wohnung exakt nach Plan. Wichtigstes: große bodentiefe Glasfront mit komplettem Talblick.
+- **Flachdach über dem Penthouse mit Solaranlage** – in jeder Ansicht, in der das Dach sichtbar ist.
+- Eingänge laut Plan: **Wohnung 2 an der Nordseite (Straße), ca. ⅓ von der Ostecke, ebenerdig in kleiner Nische (Windfang)**; Haupteingang Treppenhaus (W3–W5) an der Ostseite oben an der Rampe.
+- Nordfassade ist ca. doppelt so lang wie die Ostfassade (kein Würfel!). DG im Osten bündig, sonst zur Straße zurückgesetzt mit Geländer; Balkone nur West/Süd.
+
+## Arbeitsliste (Stand 01.12.2026 abends)
+
+Flug/Außen:
+1. Außenbild `aussen-vorne`: Ostfassade ok (Ali-Korrektur), aber Nordfassade wirkt zu kurz/würfelig und Tür W2 am falschen Ende → Nordfassade lang, Tür W2 bei ⅓ von der Ostecke.
+2. Flug e2 (Haustür) neu: von Ende e1 (Straßenansicht, stimmt mit Plan) direkt zur Tür W2; neues Nahbild dieser Tür; e3 (Tür auf → Windfang → Flur) neu daran anschließen. Alte Versuche (Clips 7789bcb6/2c4440aa, Bilder k3–k6, m1/m2) verworfen.
+3. Formular-Abschnitt entfernen, Kontakt Ali einsetzen.
+
+Raumbilder (unabhängige Prüfung, Befunde selbst gegen Ansicht Süd bestätigt; voller Bericht im Chat-Scratchpad audit2/bericht.md):
+4. NEU: w5-essen (Dachterrasse 71 m² mit Glasgeländer fehlt), w5-kueche (Dublette w4-kueche), w5-elternbad (Dublette w2-bad, zu groß), w2-elternbad (gleiche Komposition wie w2-bad).
+5. W1 erhöht (~3 m über Gelände, über Garagen): w1-glas, w1-kochen mit überdachter Terrasse + Geländer davor und Höhenversatz.
+6. W3-Balkon ist OFFEN (keine Decke): w3-balkon, w3-arbeiten (Schiebetür 3,00 m statt ganze Wand), Rundgang w3.mp4 neu.
+7. W4-Balkon liegt unter der W5-Terrasse, Geländer gerade mit Knick: w4-balkon; Rundgang w4.mp4 ohne Kamin.
+8. Leicht: w1-kind2 (zwei Nordfenster), w1-flur (gespiegelt, G.-WC links), w1-schlafen (Fenster BRH 1,00), w1-elternbad (kleiner), w1-kind1 (Absturzsicherung), w3-bad/w5-bad (Balkon vor dem bodentiefen Fenster), SW-Ecke schräg statt 90° (w2/w4/w5-glas, prüfen ob nötig).
+9. Texte: W3 „Kind / Arbeiten“ (Plan: Kind), W5 Dachterrasse „umlaufend“, w5-glas „morgens“ vs. Sonnenstand.
+10. Danach Rundgänge w1/w3/w4 neu, Gesamttest Desktop/iPhone, Live-Check.
+
 ## Prüfroutine (gilt für jedes Objekt, aus Am Hagen 21 gelernt)
 
 Vor dem Einbauen jedes Bilds/Clips:
