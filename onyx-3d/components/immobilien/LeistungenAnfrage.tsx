@@ -251,8 +251,10 @@ export default function LeistungenAnfrage({
           <input name="telefon" type="tel" required autoComplete="tel" className="w-full rounded-[10px] px-4 py-3" style={feld} />
         </label>
         <label>
-          <span style={label}>E-Mail</span>
-          <input name="email" type="email" autoComplete="email" className="w-full rounded-[10px] px-4 py-3" style={feld} />
+          <span style={label}>E-Mail *</span>
+          {/* Pflicht (Marvin, 01.12.2026): Jede Anfrage soll die Bestätigungsmail
+              bekommen, auf die Interessenten ihre Pläne oder Fotos zurückschicken. */}
+          <input name="email" type="email" required autoComplete="email" className="w-full rounded-[10px] px-4 py-3" style={feld} />
         </label>
       </div>
 
