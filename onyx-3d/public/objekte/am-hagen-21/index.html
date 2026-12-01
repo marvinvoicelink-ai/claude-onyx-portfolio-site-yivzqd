@@ -170,28 +170,6 @@ button{font:inherit}
 .fakten li{background:var(--weiss);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--tinte-2)}
 .fakten li strong{display:block;font:600 22px/1.15 var(--serif);color:var(--tinte)}
 
-/* Kontakt */
-.kontakt{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,80px);align-items:start}
-@media (max-width:900px){.kontakt{grid-template-columns:1fr}}
-.anfrage{background:var(--weiss);border:1px solid var(--linie);border-radius:22px;box-shadow:0 14px 40px rgba(38,48,42,.08);padding:clamp(20px,3vw,32px);display:grid;gap:16px}
-.feldreihe{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:560px){.feldreihe{grid-template-columns:1fr}}
-.feld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--tinte-2);border:0;margin:0;padding:0;min-width:0}
-.feld input,.feld textarea,.feld select{font:400 16px/1.4 var(--sans);color:var(--tinte);background:var(--hell);border:1px solid var(--linie);border-radius:10px;padding:12px 14px;width:100%}
-.feld textarea{resize:vertical;min-height:110px}
-.feld input:focus,.feld textarea:focus,.feld select:focus{outline:none;border-color:var(--gruen);box-shadow:0 0 0 3px rgba(47,74,58,.15)}
-.feld input[aria-invalid="true"]{border-color:#b3261e}
-.anfrage .knopf{justify-self:start;padding:14px 26px;font-size:15px}
-.anfrage .knopf[disabled]{opacity:.6;cursor:wait;transform:none}
-.hinweis-klein{margin:0;font-size:12.5px;color:var(--tinte-2);line-height:1.5}
-.anfrage-status{margin:0;font-size:14px;color:#b3261e}
-.anfrage-status:empty{display:none}
-.anfrage-danke{background:var(--weiss);border:1px solid var(--linie);border-left:4px solid var(--gruen);border-radius:18px;padding:28px}
-.kontaktkarte{background:linear-gradient(160deg,#5b8f6c,#4a7c5c);color:#fff;border-radius:22px;padding:clamp(28px,4vw,44px)}
-@media (min-width:901px){.kontaktkarte{position:sticky;top:96px}}
-.kontaktkarte .name{font:600 32px/1.1 var(--serif);margin:0 0 6px}
-.kontaktkarte p{margin:0 0 6px;color:rgba(255,255,255,.85)}
-
 .fuss{background:var(--hell-tief);color:var(--tinte-2);font-size:13px;padding:48px var(--rand) calc(48px + env(safe-area-inset-bottom))}
 .fuss-innen{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
 @media (max-width:820px){.fuss-innen{grid-template-columns:1fr}}
@@ -217,7 +195,7 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
     <a class="nur-breit" href="#haus">Das Haus</a>
     <a class="nur-breit" href="#wohnungen">Wohnungen</a>
     <a class="nur-breit" href="#lage">Lage</a>
-    <a class="knopf knopf-voll" href="#kontakt">Anfragen</a>
+    <a class="knopf knopf-voll" href="#wohnungen">Wohnungen ansehen</a>
   </nav>
 </header>
 
@@ -234,7 +212,7 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
         <p class="text" id="kt-text"></p>
         <div class="aktionen" id="kt-aktionen" hidden>
           <a class="knopf knopf-voll" href="#wohnungen">Durch die Wohnungen gehen</a>
-          <a class="knopf knopf-rand" href="#kontakt">Anfragen</a>
+          <a class="knopf knopf-rand" href="#lage">Lage und Ausblick</a>
         </div>
       </div>
       <div class="scrollhinweis" id="scrollhinweis"><span>Scrollen</span><i></i></div>
@@ -301,44 +279,6 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
     </div>
   </section>
 
-  <section class="abschnitt" id="kontakt" aria-labelledby="h-kontakt">
-    <div class="kontakt">
-      <div>
-        <p class="ueberzeile">Anfrage</p>
-        <h2 id="h-kontakt">Welche Wohnung interessiert Sie?</h2>
-        <p class="einleitung">Sie kennen die Wohnungen jetzt schon von innen. Schreiben Sie uns, welche Sie sich ansehen möchten; wir melden uns mit allen Unterlagen und einem Termin vor Ort.</p>
-        <form class="anfrage" id="anfrage" name="anfrage-am-hagen-21" method="POST" action="/objekte/am-hagen-21/?gesendet=1#kontakt" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="anfrage-am-hagen-21">
-          <input type="hidden" name="objekt" value="Am Hagen 21, Gevelsberg (Grünovia GmbH)">
-          <p class="sr-only"><label>Bitte leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="feldreihe">
-            <label class="feld"><span>Name *</span><input name="name" autocomplete="name" required></label>
-            <label class="feld"><span>Telefon</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label>
-          </div>
-          <label class="feld"><span>E-Mail *</span><input name="email" type="email" autocomplete="email" required></label>
-          <label class="feld"><span>Wohnung</span>
-            <select name="wohnung">
-              <option>Noch offen</option><option>Wohnung 1 · Gartengeschoss · 197 m²</option><option>Wohnung 2 · Erdgeschoss · 160 m²</option>
-              <option>Wohnung 3 · Erdgeschoss · 129 m²</option><option>Wohnung 4 · Obergeschoss · 261 m²</option><option>Wohnung 5 · Penthouse · 238 m²</option>
-            </select>
-          </label>
-          <label class="feld"><span>Nachricht</span><textarea name="nachricht" rows="4" placeholder="z. B. Wunschtermin, Fragen zur Ausstattung …"></textarea></label>
-          <button class="knopf knopf-voll" type="submit" id="anfrage-knopf">Anfrage senden</button>
-          <p class="hinweis-klein">Ihre Anfrage geht an die Grünovia GmbH. Die Übermittlung läuft über den Dienstleister Netlify; mehr dazu in der <a href="https://onyx-ai.de/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
-          <p class="anfrage-status" id="anfrage-status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="anfrage-danke" id="anfrage-danke" hidden>
-          <h3>Vielen Dank für Ihre Anfrage</h3>
-          <p>Die Grünovia GmbH meldet sich in Kürze bei Ihnen.</p>
-        </div>
-      </div>
-      <div class="kontaktkarte">
-        <p class="name">Grünovia GmbH</p>
-        <p>Bauträger</p>
-        <p style="margin-top:18px">Am Hagen 21 · 58285 Gevelsberg</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="fuss">
@@ -554,32 +494,6 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
   let wisch = null;
   lb.addEventListener("touchstart", (e) => (wisch = e.touches[0].clientX), { passive: true });
   lb.addEventListener("touchend", (e) => { if (wisch === null) return; const d = e.changedTouches[0].clientX - wisch; if (Math.abs(d) > 50) zeige(lbIndex + (d < 0 ? 1 : -1)); wisch = null; });
-
-  /* ---------- Anfrage (Netlify Forms) ---------- */
-  const form = $("#anfrage"), knopf = $("#anfrage-knopf"), status = $("#anfrage-status"), danke = $("#anfrage-danke");
-  const zeigeDanke = () => { form.hidden = true; danke.hidden = false; };
-  if (new URLSearchParams(location.search).has("gesendet")) zeigeDanke();
-  form.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); status.textContent = ""; });
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault(); status.textContent = "";
-    let ok = true;
-    for (const f of [form.elements.name, form.elements.email]) {
-      const g = f.value.trim() !== "" && f.checkValidity();
-      f.setAttribute("aria-invalid", g ? "false" : "true");
-      if (!g && ok) { f.focus(); ok = false; }
-    }
-    if (!ok) { status.textContent = "Bitte Name und eine gültige E-Mail-Adresse angeben."; return; }
-    if (!/(^|\.)onyx-ai\.de$/.test(location.hostname)) { status.textContent = "Vorschau: Das Anfrageformular wird freigeschaltet, sobald die Seite offiziell online geht."; return; }
-    knopf.disabled = true; knopf.textContent = "Wird gesendet …";
-    try {
-      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
-      if (!res.ok) throw new Error(String(res.status));
-      zeigeDanke(); danke.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "center" });
-    } catch {
-      status.textContent = "Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.";
-      knopf.disabled = false; knopf.textContent = "Anfrage senden";
-    }
-  });
 })();
 </script>
 </body>

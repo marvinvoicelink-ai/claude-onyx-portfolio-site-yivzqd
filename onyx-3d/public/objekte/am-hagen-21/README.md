@@ -6,15 +6,14 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 - `f/a1`–`f/a3`, `f/r2`, `f/e1`–`f/e4`: Scroll-Flug (KI-Visualisierung auf Basis echter Drohnenfotos): Tal, Anflug, Talseite, über das Dach, Straßenseite, Haustür Wohnung 2, Flur, Wohnraum. Je `d/` (1440×810) und `m/` (720×1280).
 - `img/r/`: Außen- und Raumbilder (KI-Visualisierung), `lage-tal` und `heute-vorne` sind Originalfotos.
 - `img/plan/`: Grundrisse der Architektin, grau.
-- Formular: Netlify Forms, funktioniert nur auf onyx-ai.de; auf anderen Hosts Vorschau-Hinweis.
 - `vercel.json`: Schrägstrich am Ende, noindex-Header, Cache.
 - `video/w1`–`w5.mp4`: Rundgang je Wohnung (Flur bis Glasfront/Balkon), 1280×720, ohne Ton.
 
 ## Vorgaben von Marvin/Ali (verbindlich)
 
-- Reine Objektseite für Alis Verkauf. Anfragen gehen direkt an Ali → **kein Anfrageformular**, nur Kontakt zu Ali/Grünovia (Daten fehlen noch).
+- Reine Objektseite als Alis Verkaufsunterlage: Ali hat seine Interessenten selbst und zeigt ihnen die Seite. **Kein Formular, kein Kontaktblock, keine Anfrage-Knöpfe** (entfernt 01.12.). Von Ali werden dafür keine Kontaktdaten gebraucht.
 - Domain egal (Vercel-Vorschau reicht).
-- Jede Wohnung exakt nach Plan. Wichtigstes: große bodentiefe Glasfront mit komplettem Talblick.
+- Jede Wohnung exakt nach Plan, alle Räume schön und warm eingerichtet (man muss nicht jede Ecke zeigen, aber alles Wichtige). Wichtigstes: große bodentiefe Glasfront mit komplettem Talblick.
 - **Flachdach über dem Penthouse mit Solaranlage** – in jeder Ansicht, in der das Dach sichtbar ist.
 - Eingänge laut Plan: **Wohnung 2 an der Nordseite (Straße), ca. ⅓ von der Ostecke, ebenerdig in kleiner Nische (Windfang)**; Haupteingang Treppenhaus (W3–W5) an der Ostseite oben an der Rampe.
 - Nordfassade ist ca. doppelt so lang wie die Ostfassade (kein Würfel!). DG im Osten bündig, sonst zur Straße zurückgesetzt mit Geländer; Balkone nur West/Süd.
@@ -24,7 +23,7 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 Flug/Außen:
 1. Außenbild `aussen-vorne`: Ostfassade ok (Ali-Korrektur), aber Nordfassade wirkt zu kurz/würfelig und Tür W2 am falschen Ende → Nordfassade lang, Tür W2 bei ⅓ von der Ostecke.
 2. Flug e2 (Haustür) neu: von Ende e1 (Straßenansicht, stimmt mit Plan) direkt zur Tür W2; neues Nahbild dieser Tür; e3 (Tür auf → Windfang → Flur) neu daran anschließen. Alte Versuche (Clips 7789bcb6/2c4440aa, Bilder k3–k6, m1/m2) verworfen.
-3. Formular-Abschnitt entfernen, Kontakt Ali einsetzen.
+3. ~~Formular entfernen~~ erledigt 01.12. Offen: Lage-Foto `lage-tal` hat unten einen schwarzen Balken → sauber zuschneiden; prüfen, ob es die Blickrichtung der Glasfront zeigt (sonst eines von Marvins Fensterfotos nehmen).
 
 Raumbilder (unabhängige Prüfung, Befunde selbst gegen Ansicht Süd bestätigt; voller Bericht: docs/objekte/am-hagen-21-pruefbericht-raumbilder.md):
 4. NEU: w5-essen (Dachterrasse 71 m² mit Glasgeländer fehlt), w5-kueche (Dublette w4-kueche), w5-elternbad (Dublette w2-bad, zu groß), w2-elternbad (gleiche Komposition wie w2-bad).
