@@ -11,6 +11,9 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 
 ## Vorgaben von Marvin/Ali (verbindlich)
 
+- **Zielbild (Marvin 01.12., 21 Uhr, mit Referenz-Reel von „der_ki_architekt“):** Wie im Reel: Die KI bekommt die 2D-Pläne (Grundrisse, Schnitt, Ansichten, Lageplan) und erstellt daraus Renderings des fertigen Hauses **für alle vier Ansichten (Nord, Ost, Süd, West), jede direkt aus der jeweiligen Ansichtszeichnung der Architektin**. Das ist die Grundlage. Unser Zusatz: Drohnenflug ums Haus, und **nach dem Drohnenflug geht es direkt ins Haus** – man scrollt wie mit einer Drohne durch jede der 5 Wohnungen (3D-Scroll-Through-Seite).
+- Arbeitsweise daraus: Jede Außenansicht entsteht mit der passenden Ansichtszeichnung als Bildreferenz (nicht frei beschrieben). Erst wenn die vier Ansichten sitzen und zueinander passen, folgen Schrägansichten/Flug-Keyframes aus diesen vier Bildern.
+
 - **Letzter Stand (Marvin 01.12., 20 Uhr): Es geht rein um das Objekt. Kein Text auf der Seite – keine Beschreibungen, Faktenlisten, Raumlisten, Info-Abschnitte. Die Seite IST die Scroll-Through-Seite: außen ums Haus, durch die Haustür, durch jede Wohnung und jeden wichtigen Raum.** Bleiben dürfen nur: kurze Orientierung im Flug (Wohnung/Raum-Name) und der kleine Hinweis „KI-Visualisierung“ (feste Regel). Alles andere fliegt beim Bau der finalen Scroll-Seite raus.
 
 - Reine Objektseite als Alis Verkaufsunterlage: Ali hat seine Interessenten selbst und zeigt ihnen die Seite. **Kein Formular, kein Kontaktblock, keine Anfrage-Knöpfe** (entfernt 01.12.). Von Ali werden dafür keine Kontaktdaten gebraucht.
