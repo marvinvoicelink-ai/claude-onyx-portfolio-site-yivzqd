@@ -161,15 +161,6 @@ button{font:inherit}
 .film-rund figcaption{font-size:12.5px;color:var(--tinte-2);padding:10px 14px;background:var(--weiss)}
 
 /* Lage */
-.lage{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
-@media (max-width:900px){.lage{grid-template-columns:1fr}}
-.lage figure{margin:0;position:relative}
-.lage img{border-radius:22px;box-shadow:0 18px 50px rgba(38,48,42,.12);aspect-ratio:4/3;object-fit:cover;width:100%}
-.lage figcaption{font-size:12.5px;color:var(--tinte-2);margin-top:8px}
-.fakten{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fakten li{background:var(--weiss);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--tinte-2)}
-.fakten li strong{display:block;font:600 22px/1.15 var(--serif);color:var(--tinte)}
-
 .fuss{background:var(--hell-tief);color:var(--tinte-2);font-size:13px;padding:48px var(--rand) calc(48px + env(safe-area-inset-bottom))}
 .fuss-innen{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
 @media (max-width:820px){.fuss-innen{grid-template-columns:1fr}}
@@ -194,7 +185,6 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
   <nav aria-label="Hauptnavigation">
     <a class="nur-breit" href="#haus">Das Haus</a>
     <a class="nur-breit" href="#wohnungen">Wohnungen</a>
-    <a class="nur-breit" href="#lage">Lage</a>
     <a class="knopf knopf-voll" href="#wohnungen">Wohnungen ansehen</a>
   </nav>
 </header>
@@ -212,7 +202,6 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
         <p class="text" id="kt-text"></p>
         <div class="aktionen" id="kt-aktionen" hidden>
           <a class="knopf knopf-voll" href="#wohnungen">Durch die Wohnungen gehen</a>
-          <a class="knopf knopf-rand" href="#lage">Lage und Ausblick</a>
         </div>
       </div>
       <div class="scrollhinweis" id="scrollhinweis"><span>Scrollen</span><i></i></div>
@@ -257,26 +246,6 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
     <p class="einleitung">Wählen Sie eine Wohnung: Grundriss, alle Flächen und jeder Raum eingerichtet. Die Einrichtung ist ein Vorschlag, gebaut wird nach Plan.</p>
     <div class="reiter" role="tablist" id="reiter"></div>
     <div id="wohnung-inhalt"></div>
-  </section>
-
-  <section class="abschnitt" id="lage" aria-labelledby="h-lage">
-    <div class="lage">
-      <div>
-        <p class="ueberzeile">Lage</p>
-        <h2 id="h-lage">Am Rand von Gevelsberg, mit Weitblick</h2>
-        <p style="margin:0;color:#36322c;font-size:17px">Am Hagen liegt am Hang über dem Tal, am Ende einer ruhigen Zufahrt. Vor dem Haus Wiesen und Felder, dahinter die bewaldeten Höhen des Ennepetals. Die Stadt mit Einkauf, Schulen und Bahnhof ist schnell erreicht.</p>
-        <ul class="fakten">
-          <li><strong>Hanglage</strong>Blick nach Süden ins Tal</li>
-          <li><strong>Ruhig</strong>eigene Zufahrt, kein Durchgangsverkehr</li>
-          <li><strong>5 Ebenen</strong>jede Wohnung mit eigenem Eingang</li>
-          <li><strong>Aufzug</strong>Zugang vom unteren Weg</li>
-        </ul>
-      </div>
-      <figure>
-        <img src="img/r/lage-tal.webp" alt="Originalfoto: Blick vom Grundstück ins Tal" loading="lazy">
-        <figcaption>Originalfoto vom Grundstück, unbearbeitet.</figcaption>
-      </figure>
-    </div>
   </section>
 
 </main>

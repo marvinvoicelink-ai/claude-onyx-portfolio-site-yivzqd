@@ -12,6 +12,7 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 ## Vorgaben von Marvin/Ali (verbindlich)
 
 - Reine Objektseite als Alis Verkaufsunterlage: Ali hat seine Interessenten selbst und zeigt ihnen die Seite. **Kein Formular, kein Kontaktblock, keine Anfrage-Knöpfe** (entfernt 01.12.). Von Ali werden dafür keine Kontaktdaten gebraucht.
+- **Inhalt der Seite (Marvin 01.12. abends): nur das fertige Objekt und die Drohnenflüge – außen ums Haus und innen durch die Wohnungen.** Keine Info-Blöcke wie „Lage“ mit Faktenkarten (entfernt). Text nur so viel, wie zum Verstehen nötig.
 - Domain egal (Vercel-Vorschau reicht).
 - Jede Wohnung exakt nach Plan, alle Räume schön und warm eingerichtet (man muss nicht jede Ecke zeigen, aber alles Wichtige). Wichtigstes: große bodentiefe Glasfront mit komplettem Talblick.
 - **Flachdach über dem Penthouse mit Solaranlage** – in jeder Ansicht, in der das Dach sichtbar ist.
