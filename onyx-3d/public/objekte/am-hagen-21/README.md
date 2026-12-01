@@ -1,8 +1,10 @@
 # Am Hagen 21, Gevelsberg (Grünovia GmbH) – Objekt-Website
 
-Stand: in Arbeit, noch nicht freigegeben, nicht verlinkt.
+Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 
-- `f/r1`–`f/r4`: Drohnen-Rundflug als Scroll-Bildsequenz (KI-Visualisierung), je `d/` (Desktop 1440×810) und `m/` (Hochformat 720×1280).
-- `fonts/`: Cormorant, Manrope (OFL).
-- Innenräume der 5 Wohnungen folgen, sobald der Kunde den Einrichtungsstil festgelegt hat.
-- Seite bleibt `noindex`, bis der Kunde jedes Bild freigegeben hat.
+- Öffentliche Vorschau: eigenes Vercel-Projekt `am-hagen-21` (Root-Verzeichnis = dieser Ordner, kein Build, ohne Login).
+- `f/a1`–`f/a4`, `f/r2`, `f/r3`: Rundflug als Scroll-Bildsequenz (KI-Visualisierung auf Basis echter Drohnenfotos), je `d/` (1440×810) und `m/` (720×1280).
+- `img/r/`: Außen- und Raumbilder (KI-Visualisierung), `lage-tal` und `heute-vorne` sind Originalfotos.
+- `img/plan/`: Grundrisse der Architektin, grau.
+- Formular: Netlify Forms, funktioniert nur auf onyx-ai.de; auf anderen Hosts Vorschau-Hinweis.
+- `vercel.json`: Schrägstrich am Ende, noindex-Header, Cache.
