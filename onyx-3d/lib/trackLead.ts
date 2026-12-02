@@ -16,7 +16,9 @@ declare global {
  * WhatsApp-Buttons gibt es auf der Seite nicht mehr (Marvin, 09/2026); an
  * ihrer Stelle steht „Infogespräch vereinbaren“ (Overlay-Thema "info").
  * trackWhatsAppClick bleibt nur für die alten, nicht mehr eingebundenen
- * Komponenten bestehen.
+ * Komponenten bestehen. Ausnahme seit 02.12.2026: die Bauträger-Landingpage
+ * Deutschland hat einen WhatsApp-Knopf an Marvin (WhatsAppKnopf). Er feuert
+ * nur das Custom-Event `WhatsAppClick` (trackWhatsAppKontakt), keinen Lead.
  *
  * Calendly ist kein Lead, nur das Custom-Event `CalendlyClick`.
  *
@@ -84,6 +86,14 @@ export function trackLead(quelle?: string) {
 export function trackWhatsAppClick() {
   trackLead("WhatsApp");
   fbq("trackCustom", "WhatsAppClick");
+}
+
+/**
+ * WhatsApp-Knopf auf der Bauträger-Landingpage (Marvin, 02.12.2026): nur das
+ * Custom-Event, kein Lead – ein Klick auf WhatsApp ist noch keine Anfrage.
+ */
+export function trackWhatsAppKontakt(quelle: string) {
+  fbq("trackCustom", "WhatsAppClick", { content_name: quelle });
 }
 
 /** Calendly-Link geklickt: nur Custom-Event, kein Lead. */
