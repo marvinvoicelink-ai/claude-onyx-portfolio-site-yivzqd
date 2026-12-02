@@ -5,273 +5,102 @@
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Am Hagen 21 · Fünf Wohnungen mit Talblick in Gevelsberg</title>
-<meta name="description" content="Fünf Eigentumswohnungen von 129 bis 261 m² in Hanglage am Hagen 21, Gevelsberg. Vorne unscheinbar, hinten der weite Blick ins Tal.">
-<meta property="og:title" content="Am Hagen 21 · Wohnen mit Talblick in Gevelsberg">
-<meta property="og:description" content="Fünf Wohnungen, 986 m² Wohnfläche, Penthouse mit 71 m² Dachterrasse. Ein Flug ums Haus und durch jede Wohnung.">
+<title>Am Hagen 21 · Gevelsberg</title>
+<meta name="description" content="Am Hagen 21, Gevelsberg: ein Flug ums Haus und durch alle fünf Wohnungen.">
+<meta property="og:title" content="Am Hagen 21 · Gevelsberg">
 <meta property="og:image" content="img/r/aussen-garten.webp">
 <meta name="theme-color" content="#fbf8f2">
-<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Cormorant";src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
-@font-face{font-family:"Cormorant";src:url(fonts/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
-
 :root{
-  --nacht:#fbf8f2; --nacht-2:#f3efe6;
-  --hell:#fbf8f2; --hell-tief:#efe9de; --weiss:#ffffff;
-  --tinte:#26302a; --tinte-2:#667066;
-  --gruen:#4a7c5c; --gruen-tief:#3b664a; --salbei:#8fb49a; --sonne:#e9b45a;
-  --linie:rgba(38,48,42,.1); --linie-hell:rgba(38,48,42,.12);
+  --hell:#fbf8f2; --tinte:#26302a; --tinte-2:#667066; --gruen:#4a7c5c; --salbei:#8fb49a;
+  --linie:rgba(38,48,42,.12);
   --serif:"Cormorant",Georgia,"Times New Roman",serif;
   --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --kapitel-hoehe:150vh; --rand:clamp(16px,5vw,64px);
+  --einheit:100vh; --rand:clamp(14px,4vw,40px);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--hell);color:var(--tinte);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
+body{margin:0;background:var(--hell);color:var(--tinte);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font:inherit}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:inherit}
 
-/* Kopf */
-.kopf{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:calc(14px + env(safe-area-inset-top)) var(--rand) 14px;transition:background .35s,box-shadow .35s,color .35s;color:var(--tinte);background:rgba(251,248,242,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.marke{font:600 22px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
-.marke small{display:block;font:600 10px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-top:4px}
-.kopf.hell{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linie);color:var(--tinte)}
-.kopf nav{display:flex;align-items:center;gap:clamp(10px,2vw,22px);font-size:14px;font-weight:500}
-.kopf nav a{text-decoration:none;opacity:.88}
-.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font:600 14px/1 var(--sans);
-  letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,background .2s,color .2s}
-.knopf:hover{transform:translateY(-1px)}
-.knopf-voll{background:var(--gruen);color:#fff;box-shadow:0 6px 18px rgba(74,124,92,.28)}
-.kopf.hell .knopf-voll,.hell-bereich .knopf-voll{background:var(--gruen);color:#fff}
-.knopf-rand{border-color:rgba(38,48,42,.18);color:var(--tinte);background:rgba(255,255,255,.85)}
-.nur-breit{display:inline}
-@media (max-width:720px){.nur-breit{display:none}.kopf .knopf{padding:10px 16px;font-size:13px}}
-
-/* Flug */
-.flug{position:relative;background:var(--nacht)}
-.flug-bahn{height:calc(var(--kapitel-hoehe) * var(--anzahl, 6))}
-.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--nacht)}
+.bahn{height:calc(var(--einheit) * var(--summe, 30) + 100vh)}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--hell)}
 .buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.schleier{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(251,248,242,0) 0%,rgba(251,248,242,0) 48%,rgba(251,248,242,.55) 66%,rgba(251,248,242,.94) 100%)}
-.blende{position:absolute;inset:0;background:var(--nacht);opacity:0;pointer-events:none}
-.kapiteltext{position:absolute;left:var(--rand);right:var(--rand);bottom:calc(88px + env(safe-area-inset-bottom));max-width:660px;
-  opacity:0;transform:translateY(18px);will-change:opacity,transform;color:var(--tinte);text-shadow:0 0 24px rgba(255,255,255,.7)}
-.augenbraue{font:700 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gruen-tief);margin:0 0 12px}
-.kapiteltext h1,.kapiteltext h2{font:600 clamp(38px,7vw,84px)/1.0 var(--serif);margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
-.kapiteltext p.text{font-size:clamp(15px,1.6vw,18px);color:#3f4a43;margin:0;max-width:540px;text-wrap:pretty}
-.kapiteltext .aktionen{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;text-shadow:none}
-.kapiteltext .aktionen[hidden]{display:none}
-.ki-hinweis{position:absolute;left:var(--rand);bottom:calc(26px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;
-  font-size:11px;letter-spacing:.06em;color:var(--tinte);background:rgba(255,255,255,.78);border:1px solid var(--linie-hell);
-  padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.ki-hinweis i{width:6px;height:6px;border-radius:50%;background:var(--salbei);display:block}
-.ueberspringen{position:absolute;right:var(--rand);bottom:calc(22px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:.06em;
-  color:var(--tinte-2);text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(38,48,42,.3)}
-.fortschritt{position:absolute;right:var(--rand);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
-.fortschritt li{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:11px;letter-spacing:.08em;color:rgba(38,48,42,.55);cursor:pointer}
-.fortschritt li span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s;white-space:nowrap}
-.fortschritt li b{display:block;width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(38,48,42,.12);transition:width .3s,background .3s}
-.fortschritt li.aktiv{color:var(--tinte)}
-.fortschritt li.aktiv span,.fortschritt:hover li span{opacity:1;transform:none}
-.fortschritt li.aktiv b{width:34px;background:var(--gruen)}
-.scrollhinweis{position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
-  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--tinte);transition:opacity .4s;pointer-events:none}
-.scrollhinweis i{display:block;width:1px;height:42px;background:linear-gradient(var(--gruen),transparent);animation:tropfen 1.8s ease-in-out infinite}
+.balken{position:absolute;left:0;top:0;height:3px;background:var(--gruen);width:0;z-index:3}
+
+.glas{background:rgba(255,255,255,.82);border:1px solid var(--linie);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 22px rgba(38,48,42,.12)}
+.marke{position:absolute;left:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;border-radius:14px;padding:9px 14px 8px;
+  font:600 20px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
+.marke small{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--tinte-2);margin-top:3px}
+
+.wahl{position:absolute;right:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;display:flex;gap:4px;border-radius:999px;padding:4px;margin:0;list-style:none}
+.wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 13px;font:600 12.5px/1 var(--sans);letter-spacing:.02em;color:var(--tinte-2);transition:background .25s,color .25s;white-space:nowrap}
+.wahl button:hover{color:var(--tinte)}
+.wahl button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
+.wahl button[aria-current="true"]{background:var(--gruen);color:#fff}
+.wahl .kurz{display:none}
+
+.unten{position:absolute;left:var(--rand);right:var(--rand);bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+.unten > *{pointer-events:auto}
+.schild{border-radius:16px;padding:10px 16px 11px;transition:opacity .3s}
+.schild b{display:block;font:600 clamp(20px,2.6vw,28px)/1.1 var(--serif);letter-spacing:.01em}
+.schild span{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gruen);margin-bottom:3px}
+.rechts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ki{border-radius:999px;padding:6px 11px;font-size:10.5px;letter-spacing:.06em;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ki i{width:6px;height:6px;border-radius:50%;background:var(--salbei);display:block}
+.spiel{appearance:none;-webkit-appearance:none;color:var(--tinte);cursor:pointer;border-radius:999px;padding:9px 15px;font:600 12.5px/1 var(--sans);display:flex;align-items:center;gap:8px}
+.spiel:focus-visible{outline:2px solid var(--gruen);outline-offset:2px}
+.spiel svg{width:11px;height:11px;fill:var(--gruen)}
+
+.scrollhinweis{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;
+  border-radius:999px;padding:9px 16px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
+.scrollhinweis i{display:block;width:1px;height:22px;background:linear-gradient(var(--gruen),transparent);animation:tropfen 1.8s ease-in-out infinite}
 @keyframes tropfen{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.ladebalken{position:absolute;left:0;top:0;height:3px;background:var(--gruen);width:0;transition:width .3s,opacity .6s}
-@media (max-width:720px){
-  :root{--kapitel-hoehe:130vh}
-  .fortschritt{top:auto;bottom:calc(30px + env(safe-area-inset-bottom));transform:none;flex-direction:row;gap:5px}
-  .fortschritt li span{display:none}.fortschritt li b{width:8px}.fortschritt li.aktiv b{width:20px}
-  .ueberspringen{display:none}
-  .kapiteltext{bottom:calc(112px + env(safe-area-inset-bottom))}
+
+.fuss{padding:22px var(--rand) calc(22px + env(safe-area-inset-bottom));font-size:12px;color:var(--tinte-2);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;background:var(--hell)}
+.fuss p{margin:0;max-width:70ch}
+
+@media (max-width:760px){
+  .marke{display:none}
+  .wahl{left:var(--rand);justify-content:space-between}
   .ki-lang{display:none}
-  .kapiteltext .aktionen{gap:8px;margin-top:16px}.kapiteltext .aktionen .knopf{padding:11px 16px;font-size:13.5px}
-  .scrollhinweis{display:none}
-  .ki-hinweis{font-size:10px;right:auto;bottom:calc(52px + env(safe-area-inset-bottom))}
+  .wahl button{padding:8px 10px;font-size:12px}
+  .wahl .lang{display:none}.wahl .kurz{display:inline}
+  .unten{flex-direction:column;align-items:flex-start;gap:8px}
+  .rechts{flex-direction:row;align-items:center}
+  .scrollhinweis{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
-
-/* Heller Teil */
-.hell-bereich{background:var(--hell);color:var(--tinte)}
-.abschnitt{padding:clamp(72px,11vw,140px) var(--rand);max-width:1240px;margin:0 auto}
-.abschnitt + .abschnitt{border-top:1px solid var(--linie)}
-#haus,#lage{position:relative}
-.ueberzeile{font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gruen);margin:0 0 14px}
-.hell-bereich h2{font:600 clamp(34px,5vw,60px)/1.04 var(--serif);margin:0 0 22px;letter-spacing:-.01em;text-wrap:balance}
-.hell-bereich h3{font:600 26px/1.15 var(--serif);margin:0 0 10px}
-.einleitung{font-size:clamp(17px,1.8vw,20px);color:var(--tinte-2);max-width:740px;margin:0 0 40px;text-wrap:pretty}
-.ki-marke{position:absolute;left:10px;top:10px;bottom:auto;font:600 10px/1 var(--sans);letter-spacing:.08em;color:var(--tinte);background:rgba(255,255,255,.85);padding:6px 9px;border-radius:999px}
-
-.zahlen{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linie);border-radius:20px;overflow:hidden;background:var(--weiss);box-shadow:0 10px 30px rgba(38,48,42,.06)}
-.zahl{padding:22px;border-right:1px solid var(--linie)}
-.zahl:last-child{border-right:none}
-.zahl dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte-2);margin:0 0 6px}
-.zahl dd{margin:0;font:600 34px/1.1 var(--serif);color:var(--gruen)}
-.zahl dd small{font:500 14px var(--sans);color:var(--tinte-2)}
-@media (max-width:820px){.zahlen{grid-template-columns:repeat(2,1fr)}.zahl:nth-child(2){border-right:none}.zahl:nth-child(-n+2){border-bottom:1px solid var(--linie)}}
-
-/* Vorher/Nachher */
-.vergleich{position:relative;border-radius:22px;box-shadow:0 18px 50px rgba(38,48,42,.12);overflow:hidden;aspect-ratio:16/9;background:#ddd;user-select:none;touch-action:pan-y}
-.vergleich img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vergleich .nachher{clip-path:inset(0 0 0 var(--teil,50%))}
-.vergleich .regler{position:absolute;top:0;bottom:0;left:var(--teil,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.vergleich .regler::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
-  background:#fff;color:var(--tinte);display:grid;place-items:center;font:600 16px/1 var(--sans);box-shadow:0 4px 20px rgba(0,0,0,.25)}
-.vergleich input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.vergleich .etikett{position:absolute;top:14px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--tinte);padding:8px 11px;border-radius:999px}
-.vergleich .links{left:14px}.vergleich .rechts{right:14px}
-
-/* Wohnungen */
-.reiter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
-.reiter button{border:1px solid var(--linie);background:var(--weiss);color:var(--tinte);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px}
-.reiter button[aria-selected="true"]{background:var(--gruen);border-color:var(--gruen);color:#fff}
-.wohnung{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start}
-@media (max-width:900px){.wohnung{grid-template-columns:1fr}}
-.wohnung h3{font-size:clamp(30px,4vw,42px)}
-.wohnung .lage-im-haus{font-size:14px;color:var(--tinte-2);margin:0 0 18px}
-.eckdaten{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
-.eckdaten span{background:var(--weiss);border:1px solid var(--linie);border-radius:999px;padding:8px 14px;font-size:14px}
-.eckdaten strong{font-family:var(--serif);font-size:18px}
-.raeume{list-style:none;margin:0;padding:0;border-top:1px solid var(--linie);font-size:15px}
-.raeume li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--linie)}
-.raeume li span:last-child{color:var(--tinte-2);white-space:nowrap}
-.plan{background:#fff;border:1px solid var(--linie);border-radius:16px;padding:12px;cursor:zoom-in}
-.plan img{width:100%;height:auto}
-.plan-text{font-size:12.5px;color:var(--tinte-2);margin:8px 2px 0}
-.bilder{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-@media (max-width:820px){.bilder{grid-template-columns:repeat(2,1fr)}}
-.bilder button{all:unset;cursor:zoom-in;position:relative;border-radius:16px;box-shadow:0 8px 24px rgba(38,48,42,.1);overflow:hidden;display:block;background:var(--hell-tief);aspect-ratio:16/10}
-.bilder button:focus-visible{outline:3px solid var(--gruen);outline-offset:3px}
-.bilder img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.bilder button:hover img{transform:scale(1.03)}
-.bilder figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;color:#fff;font-size:13px;font-weight:600;
-  background:linear-gradient(transparent,rgba(20,30,24,.55))}
-.bilder figcaption small{display:block;font-weight:500;opacity:.85}
-
-.film-rund{border-radius:18px;overflow:hidden;background:var(--nacht);margin-top:24px}
-.film-rund{margin:28px 0 0;box-shadow:0 18px 50px rgba(38,48,42,.12)}
-.film-rund video{width:100%;aspect-ratio:16/9;display:block;background:var(--hell-tief);object-fit:cover}
-.film-rund figcaption{font-size:12.5px;color:var(--tinte-2);padding:10px 14px;background:var(--weiss)}
-
-/* Lage */
-.fuss{background:var(--hell-tief);color:var(--tinte-2);font-size:13px;padding:48px var(--rand) calc(48px + env(safe-area-inset-bottom))}
-.fuss-innen{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
-@media (max-width:820px){.fuss-innen{grid-template-columns:1fr}}
-.fuss p{margin:0 0 10px}.fuss a{color:var(--gruen)}
-.fuss .ki{border:1px solid var(--linie-hell);border-radius:12px;padding:14px 16px}
-
-dialog.bild{border:none;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh}
-dialog.bild::backdrop{background:rgba(251,248,242,.97)}
-.bild-innen{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:56px 16px}
-.bild-innen img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(38,48,42,.2)}
-.bild-knopf{all:unset;cursor:pointer;color:var(--tinte);background:#fff;box-shadow:0 4px 16px rgba(38,48,42,.15);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}
-.bild-knopf:focus-visible{outline:2px solid var(--gruen)}
-.bild-zu{position:absolute;top:14px;right:14px}.bild-zurueck{position:absolute;left:14px;top:50%;transform:translateY(-50%)}.bild-weiter{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
-.bild-zeile{position:absolute;left:0;right:0;bottom:16px;text-align:center;color:var(--tinte-2);font-size:13px;padding:0 16px}
-@media (prefers-reduced-motion:reduce){.scrollhinweis i{animation:none}.bilder img{transition:none}}
+@media (prefers-reduced-motion:reduce){.scrollhinweis i{animation:none}}
 </style>
 </head>
 <body>
 
-<header class="kopf" id="kopf">
-  <a class="marke" href="#flug">Am Hagen 21<small>Gevelsberg</small></a>
-  <nav aria-label="Hauptnavigation">
-    <a class="nur-breit" href="#haus">Das Haus</a>
-    <a class="nur-breit" href="#wohnungen">Wohnungen</a>
-    <a class="knopf knopf-voll" href="#wohnungen">Wohnungen ansehen</a>
-  </nav>
-</header>
-
-<section class="flug" id="flug" aria-label="Drohnenflug um das Haus">
-  <div class="flug-bahn" id="flugbahn">
-    <div class="buehne">
-      <canvas id="leinwand" aria-hidden="true"></canvas>
-      <div class="schleier"></div>
-      <div class="blende" id="blende"></div>
-      <div class="ladebalken" id="ladebalken"></div>
-      <div class="kapiteltext" id="kapiteltext" aria-live="polite">
-        <p class="augenbraue" id="kt-augenbraue"></p>
-        <h1 id="kt-titel">Am Hagen 21</h1>
-        <p class="text" id="kt-text"></p>
-        <div class="aktionen" id="kt-aktionen" hidden>
-          <a class="knopf knopf-voll" href="#wohnungen">Durch die Wohnungen gehen</a>
-        </div>
+<main class="bahn" id="bahn" aria-label="Flug ums Haus und durch alle fünf Wohnungen">
+  <div class="buehne">
+    <canvas id="leinwand" role="img" aria-label="KI-Visualisierung: Flug ums Haus und durch die Wohnungen"></canvas>
+    <div class="balken" id="balken"></div>
+    <a class="marke glas" href="#" id="marke">Am Hagen 21<small>Gevelsberg</small></a>
+    <ul class="wahl glas" id="wahl" aria-label="Springen zu"></ul>
+    <div class="scrollhinweis glas" id="hinweis"><span>Scrollen</span><i></i></div>
+    <div class="unten">
+      <div class="schild glas" id="schild" aria-live="polite"><span id="s-oben"></span><b id="s-unten"></b></div>
+      <div class="rechts">
+        <button class="spiel glas" id="spiel" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="spiel-icon" d="M2 1l9 5-9 5z"/></svg><span id="spiel-text">Abspielen</span></button>
+        <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung<span class="ki-lang">&nbsp;· Umgebung nach Originalfotos</span></p>
       </div>
-      <div class="scrollhinweis" id="scrollhinweis"><span>Scrollen</span><i></i></div>
-      <ol class="fortschritt" id="fortschritt" aria-label="Kapitel"></ol>
-      <p class="ki-hinweis"><i></i>KI-Visualisierung<span class="ki-lang">&nbsp;des geplanten Gebäudes</span> · Umgebung nach Originalfotos</p>
-      <a class="ueberspringen" href="#haus">Flug überspringen</a>
     </div>
   </div>
-</section>
-
-<main class="hell-bereich" id="inhalt">
-
-  <section class="abschnitt" id="haus" aria-labelledby="h-haus">
-    <p class="ueberzeile">Am Hagen 21 · 58285 Gevelsberg</p>
-    <h2 id="h-haus">Vorne unscheinbar. Hinten der Blick ins Tal.</h2>
-    <p class="einleitung">Das Haus liegt am Hang. Von der Straße sieht man ein ruhiges, flaches Gebäude. Zur Talseite öffnet es sich über fünf Ebenen mit großen Glasfronten, Balkonen und Terrassen: über Wiesen und Felder bis zu den bewaldeten Hügeln, an manchen Morgen über dem Nebel im Tal. Der Bestand wird umgebaut und erweitert; es entstehen fünf großzügige Wohnungen mit eigenem Eingang.</p>
-    <dl class="zahlen">
-      <div class="zahl"><dt>Wohnungen</dt><dd>5</dd></div>
-      <div class="zahl"><dt>Wohnfläche gesamt</dt><dd>986 <small>m²</small></dd></div>
-      <div class="zahl"><dt>Größen</dt><dd>129–261 <small>m²</small></dd></div>
-      <div class="zahl"><dt>Stellplätze</dt><dd>4 <small>+ Garage</small></dd></div>
-    </dl>
-  </section>
-
-  <section class="abschnitt" aria-labelledby="h-heute">
-    <p class="ueberzeile">Heute und fertig</p>
-    <h2 id="h-heute">Aus dem Bestand wird ein neues Haus</h2>
-    <p class="einleitung">Ziehen Sie den Regler: links das Haus heute, rechts nach Umbau und Erweiterung, vom selben Standpunkt aus gesehen.</p>
-    <div class="vergleich" id="vergleich" style="--teil:50%">
-      <img src="img/r/heute-vorne.webp" alt="Das Haus heute von der Zufahrt aus" loading="lazy">
-      <img class="nachher" src="img/r/aussen-vorne.webp" alt="KI-Visualisierung: das Haus nach Umbau und Erweiterung" loading="lazy">
-      <span class="etikett links">Heute</span><span class="etikett rechts">Fertig · KI-Visualisierung</span>
-      <div class="regler"></div>
-      <label class="sr-only" for="vergleich-regler">Vergleich Heute und Fertig</label>
-      <input id="vergleich-regler" type="range" min="0" max="100" value="50">
-    </div>
-  </section>
-
-  <section class="abschnitt" id="wohnungen" aria-labelledby="h-wohnungen">
-    <p class="ueberzeile">Die Wohnungen</p>
-    <h2 id="h-wohnungen">Fünf Wohnungen, Raum für Raum</h2>
-    <p class="einleitung">Wählen Sie eine Wohnung: Grundriss, alle Flächen und jeder Raum eingerichtet. Die Einrichtung ist ein Vorschlag, gebaut wird nach Plan.</p>
-    <div class="reiter" role="tablist" id="reiter"></div>
-    <div id="wohnung-inhalt"></div>
-  </section>
-
 </main>
 
 <footer class="fuss">
-  <div class="fuss-innen">
-    <div>
-      <p><strong style="color:var(--tinte)">Am Hagen 21 · Gevelsberg</strong></p>
-      <p>Flächen nach Wohnflächenberechnung der Architektin (WoFlV, Balkone und Terrassen zur Hälfte). Alle Angaben vorbehaltlich Änderungen in der weiteren Planung; Zwischenverkauf und Irrtümer vorbehalten.</p>
-    </div>
-    <div>
-      <p class="ki"><strong style="color:var(--tinte)">KI-Hinweis:</strong> Gebäude, Innenräume und Kamerafahrten sind KI-Visualisierungen auf Grundlage der Entwurfsplanung. Ausstattung und Möblierung sind unverbindlich. Landschaft und Umgebung beruhen auf Originalfotos vom Grundstück; mit „Originalfoto“ bezeichnete Bilder sind unbearbeitet.</p>
-      <p>Website: <a href="https://onyx-ai.de" target="_blank" rel="noopener">ONYX Studio</a> · <a href="https://onyx-ai.de/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://onyx-ai.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
-    </div>
-  </div>
+  <p>Gebäude, Räume und Kamerafahrten sind KI-Visualisierungen auf Grundlage der Entwurfsplanung der Architektin; Einrichtung unverbindlich. Landschaft und Ausblick beruhen auf Originalfotos vom Grundstück.</p>
+  <p><a href="https://onyx-ai.de/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://onyx-ai.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
 </footer>
-
-<dialog class="bild" id="lightbox" aria-label="Bild vergrößert">
-  <div class="bild-innen">
-    <img id="lb-bild" alt="">
-    <button class="bild-knopf bild-zu" id="lb-zu" aria-label="Schließen">✕</button>
-    <button class="bild-knopf bild-zurueck" id="lb-zurueck" aria-label="Vorheriges Bild">‹</button>
-    <button class="bild-knopf bild-weiter" id="lb-weiter" aria-label="Nächstes Bild">›</button>
-    <p class="bild-zeile" id="lb-zeile"></p>
-  </div>
-</dialog>
 
 <script>
 (() => {
@@ -279,77 +108,77 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
   const $ = (s) => document.querySelector(s);
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Flug: Kapitel ----------
-     frames = Einzelbilder in f/<id>/d und f/<id>/m (8 Bilder pro Sekunde) */
-  const KAPITEL = [
-    { id:"a1", frames:64, kurz:"Tal",      augenbraue:"Gevelsberg · Hanglage", titel:"Am Hagen 21", text:"Fünf Wohnungen über dem Tal: ein Flug ums Haus, dann durch jede Wohnung." },
-    { id:"a2", frames:64, kurz:"Anflug",   augenbraue:"Die Lage",       titel:"Am Ende einer ruhigen Zufahrt", text:"Wiesen und Felder ringsum, das Haus mit Photovoltaik auf dem Dach." },
-    { id:"a3", frames:46, kurz:"Talseite", augenbraue:"Die Talseite",   titel:"Fünf Ebenen zum Tal", text:"Große Glasfronten, Balkone und Terrassen auf jeder Ebene, alle nach Süden." },
-    { id:"r2", frames:81, kurz:"Über das Dach", augenbraue:"Der Blick", titel:"Und dann öffnet sich das Tal", text:"Über Wiesen und Felder bis zu den Hügeln, an manchen Morgen über dem Nebel." },
-    { id:"e1", frames:27, kurz:"Straßenseite", augenbraue:"Die Straßenseite", titel:"Jede Wohnung mit eigenem Eingang", text:"Wir gehen hinein: Wohnung 2 im Erdgeschoss, Eingang direkt von der Straße." },
-    { id:"e2", frames:53, kurz:"Haustür", augenbraue:"Wohnung 2 · Erdgeschoss", titel:"Ankommen", text:"Eigene Haustür mit Vordach, zwei Stufen, Platz für Blumen." },
-    { id:"e3", frames:53, kurz:"Flur", augenbraue:"Windfang und Flur", titel:"Durch die Tür …", text:"Windfang mit Gäste-WC, Flur mit Einbauschrank, das Bad gleich rechts." },
-    { id:"e4", frames:53, kurz:"Wohnraum", augenbraue:"Wohnen · Essen · Kochen · 70 m²", titel:"… mitten in den Talblick", text:"Glasfronten nach Süden und Westen, 33 m² Balkon. Der Ausblick beruht auf Fotos vom Grundstück.", ende:true }
-  ];
-  for (let j = KAPITEL.length - 1; j >= 0; j--) if (!KAPITEL[j].frames) KAPITEL.splice(j, 1);
-  const bahn = $("#flugbahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
-  const blende = $("#blende"), ktBox = $("#kapiteltext"), ktAug = $("#kt-augenbraue"), ktTitel = $("#kt-titel"), ktText = $("#kt-text"), ktAkt = $("#kt-aktionen");
-  const hinweis = $("#scrollhinweis"), liste = $("#fortschritt"), ladebalken = $("#ladebalken"), kopf = $("#kopf");
+  /* Kapitel: id = Ordner f/<id>/{d,m}, n = Anzahl Bilder, g = Gruppe, o/u = Schild,
+     s = 1: harter Ortswechsel davor (wird überblendet) */
+  const GRUPPEN = [{"lang": "Haus", "kurz": "Haus"}, {"lang": "Wohnung 2", "kurz": "W2"}, {"lang": "Wohnung 3", "kurz": "W3"}, {"lang": "Wohnung 1", "kurz": "W1"}, {"lang": "Wohnung 4", "kurz": "W4"}, {"lang": "Wohnung 5", "kurz": "W5"}];
+  const KAPITEL = [{"id": "x1", "n": 46, "g": 0, "o": "Gevelsberg · Hanglage", "u": "Am Hagen 21", "s": 0}, {"id": "x2", "n": 46, "g": 0, "o": "Das Haus", "u": "Talseite", "s": 0}, {"id": "x3", "n": 46, "g": 0, "o": "Das Haus", "u": "Dach mit Photovoltaik", "s": 0}, {"id": "x4", "n": 46, "g": 0, "o": "Das Haus", "u": "Straßenseite", "s": 0}, {"id": "x5", "n": 46, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Eingang", "s": 0}, {"id": "w2a", "n": 46, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Wohnen · Essen · Kochen", "s": 0}, {"id": "w2-essen", "n": 22, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Essplatz", "s": 1, "b": "w2-essen"}, {"id": "w2-schlafen", "n": 22, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Schlafen", "s": 1, "b": "w2-schlafen"}, {"id": "w2-elternbad", "n": 22, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Elternbad", "s": 1, "b": "w2-elternbad"}, {"id": "w2-kind", "n": 22, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Kind", "s": 1, "b": "w2-kind"}, {"id": "w2-bad", "n": 22, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Bad", "s": 1, "b": "w2-bad"}, {"id": "w2b", "n": 46, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Glasfront zum Tal", "s": 1}, {"id": "w2c", "n": 46, "g": 1, "o": "Wohnung 2 · Erdgeschoss · 160 m²", "u": "Balkon", "s": 0}, {"id": "w3a", "n": 46, "g": 2, "o": "Wohnung 3 · Erdgeschoss · 129 m²", "u": "Flur", "s": 1}, {"id": "w3-wohnen", "n": 22, "g": 2, "o": "Wohnung 3 · Erdgeschoss · 129 m²", "u": "Wohnen · Kochen", "s": 1, "b": "w3-wohnen"}, {"id": "w3-schlafen", "n": 22, "g": 2, "o": "Wohnung 3 · Erdgeschoss · 129 m²", "u": "Schlafen", "s": 1, "b": "w3-schlafen"}, {"id": "w3-bad", "n": 22, "g": 2, "o": "Wohnung 3 · Erdgeschoss · 129 m²", "u": "Bad", "s": 1, "b": "w3-bad"}, {"id": "w3-arbeiten", "n": 22, "g": 2, "o": "Wohnung 3 · Erdgeschoss · 129 m²", "u": "Zimmer zum Tal", "s": 1, "b": "w3-arbeiten"}, {"id": "w3b", "n": 46, "g": 2, "o": "Wohnung 3 · Erdgeschoss · 129 m²", "u": "Balkon", "s": 0}, {"id": "w1a", "n": 46, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Flur", "s": 1}, {"id": "w1b", "n": 46, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Kochen · Essen · Wohnen", "s": 0}, {"id": "w1-schlafen", "n": 22, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Schlafen", "s": 1, "b": "w1-schlafen"}, {"id": "w1-elternbad", "n": 22, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Elternbad", "s": 1, "b": "w1-elternbad"}, {"id": "w1-kind1", "n": 22, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Kind 1", "s": 1, "b": "w1-kind1"}, {"id": "w1-kind2", "n": 22, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Kind 2", "s": 1, "b": "w1-kind2"}, {"id": "w1-bad", "n": 22, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Bad", "s": 1, "b": "w1-bad"}, {"id": "w1c", "n": 46, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Glasfront zum Tal", "s": 1}, {"id": "w1d", "n": 46, "g": 3, "o": "Wohnung 1 · Gartengeschoss · 197 m²", "u": "Terrasse", "s": 0}, {"id": "w4a", "n": 46, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Flur", "s": 1}, {"id": "w4-essen", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Essplatz", "s": 1, "b": "w4-essen"}, {"id": "w4-kueche", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Küche", "s": 1, "b": "w4-kueche"}, {"id": "w4-schlafen", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Schlafen", "s": 1, "b": "w4-schlafen"}, {"id": "w4-elternbad", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Elternbad", "s": 1, "b": "w4-elternbad"}, {"id": "w4-kind1", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Kind 1", "s": 1, "b": "w4-kind1"}, {"id": "w4-kind2", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Kind 2", "s": 1, "b": "w4-kind2"}, {"id": "w4-kind3", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Kind 3", "s": 1, "b": "w4-kind3"}, {"id": "w4-arbeiten", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Arbeiten", "s": 1, "b": "w4-arbeiten"}, {"id": "w4-bad", "n": 22, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Bad", "s": 1, "b": "w4-bad"}, {"id": "w4b", "n": 46, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Glasfront zum Tal", "s": 1}, {"id": "w4c", "n": 46, "g": 4, "o": "Wohnung 4 · Obergeschoss · 261 m²", "u": "Balkon", "s": 0}, {"id": "w5a", "n": 46, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Flur", "s": 1}, {"id": "w5-kueche", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Kochen", "s": 1, "b": "w5-kueche"}, {"id": "w5-schlafen", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Schlafen", "s": 1, "b": "w5-schlafen"}, {"id": "w5-elternbad", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Elternbad", "s": 1, "b": "w5-elternbad"}, {"id": "w5-kind1", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Kind 1", "s": 1, "b": "w5-kind1"}, {"id": "w5-kind2", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Kind 2", "s": 1, "b": "w5-kind2"}, {"id": "w5-arbeiten", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Arbeiten", "s": 1, "b": "w5-arbeiten"}, {"id": "w5-bad", "n": 22, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Bad", "s": 1, "b": "w5-bad"}, {"id": "w5b", "n": 46, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Wohnen · Essen", "s": 1}, {"id": "w5c", "n": 46, "g": 5, "o": "Wohnung 5 · Penthouse · 238 m²", "u": "Dachterrasse", "s": 0}];
+
+  const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const N = KAPITEL.length;
-  const LAENGE = KAPITEL.map((k) => Math.max(1, k.frames / 40));
+  const LAENGE = KAPITEL.map((k) => Math.max(0.45, k.n / 42));
   const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
   const SUMME = GRENZE[N];
-  document.documentElement.style.setProperty("--anzahl", SUMME);
+  document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));
+  const BLENDE = 0.16; // Länge der Überblendung in Einheiten
   let satz = innerWidth / innerHeight < 0.9 ? "m" : "d";
 
-  KAPITEL.forEach((k, i) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<span>${k.kurz}</span><b></b>`;
-    li.addEventListener("click", () => {
-      const start = bahn.getBoundingClientRect().top + scrollY, gesamt = bahn.offsetHeight - innerHeight;
-      scrollTo({ top: start + gesamt * ((GRENZE[i] + LAENGE[i] * 0.3) / SUMME), behavior: ruhig ? "auto" : "smooth" });
-    });
-    liste.appendChild(li);
+  /* Sprungleiste */
+  const wahl = $("#wahl");
+  const sprung = (i, weich = true) => {
+    const start = bahn.getBoundingClientRect().top + scrollY, gesamt = bahn.offsetHeight - innerHeight;
+    scrollTo({ top: start + gesamt * ((GRENZE[i] + 0.02) / SUMME), behavior: weich && !ruhig ? "smooth" : "auto" });
+  };
+  const knoepfe = GRUPPEN.map((g, gi) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.innerHTML = `<span class="lang">${g.lang}</span><span class="kurz">${g.kurz}</span>`;
+    b.setAttribute("aria-label", g.lang);
+    b.addEventListener("click", () => { halt(); sprung(KAPITEL.findIndex((k) => k.g === gi), false); });
+    li.appendChild(b); wahl.appendChild(li); return b;
   });
-  const punkte = [...liste.children];
+  $("#marke").addEventListener("click", (e) => { e.preventDefault(); halt(); scrollTo({ top: 0, behavior: "auto" }); });
 
+  /* Bilder laden */
   const frames = {};
   const pfad = (k, n) => `f/${k.id}/${satz}/${String(n + 1).padStart(4, "0")}.webp`;
-  function ladeFrames(i) {
+  function lade(i) {
     const k = KAPITEL[i];
     if (!k || (frames[k.id] && frames[k.id].satz === satz)) return;
-    const anzahl = ruhig ? 1 : k.frames;
+    const anzahl = ruhig || k.b ? 1 : k.n;
     const bilder = Array.from({ length: anzahl }, () => new Image());
     const folge = [0, anzahl - 1];
     for (const s of [8, 4, 2, 1]) for (let n = 0; n < anzahl; n += s) if (!folge.includes(n)) folge.push(n);
-    for (const n of folge) { bilder[n].decoding = "async"; bilder[n].src = pfad(k, ruhig ? 0 : n); bilder[n].onload = anfordern; }
+    for (const n of folge) { bilder[n].decoding = "async"; bilder[n].onload = anfordern; bilder[n].src = k.b ? `img/r/${k.b}.webp` : pfad(k, n); }
     frames[k.id] = { satz, bilder };
   }
-  ladeFrames(0); ladeFrames(1);
+  lade(0); lade(1);
 
   function groesse() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     leinwand.width = Math.round(innerWidth * dpr); leinwand.height = Math.round(innerHeight * dpr);
   }
   const fertig = (img) => img && img.complete && img.naturalWidth > 0;
-  function zeichneBild(img, alpha) {
-    const W = leinwand.width, H = leinwand.height, s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+  function male(img, alpha, zoom = 1) {
+    const W = leinwand.width, H = leinwand.height, s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom;
     const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
     ctx.globalAlpha = alpha; ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh); ctx.globalAlpha = 1;
   }
-  function zeichneKapitel(i, t, alpha = 1) {
+  function maleKapitel(i, t, alpha = 1) {
     const f = frames[KAPITEL[i].id];
-    if (!f) return;
-    const n = f.bilder.length, pos = Math.min(t, 1) * (n - 1);
+    if (!f) return false;
+    const n = f.bilder.length, pos = Math.min(Math.max(t, 0), 1) * (n - 1);
     const a = Math.floor(pos), b = Math.min(a + 1, n - 1), mix = pos - a;
     let A = f.bilder[a];
     if (!fertig(A)) for (let d = 1; d < n; d++) { if (fertig(f.bilder[a - d])) { A = f.bilder[a - d]; break; } if (fertig(f.bilder[a + d])) { A = f.bilder[a + d]; break; } }
-    if (!fertig(A)) return;
-    zeichneBild(A, alpha);
+    if (!fertig(A)) return false;
+    // Standbild-Kapitel: langsame Zufahrt, im Browser berechnet
+    if (KAPITEL[i].b) { male(A, alpha, ruhig ? 1 : 1 + 0.1 * Math.min(Math.max(t, 0), 1)); return true; }
+    male(A, alpha);
     const B = f.bilder[b];
-    if (fertig(B) && B !== A && mix > 0.02) zeichneBild(B, mix * alpha);
+    if (fertig(B) && B !== A && mix > 0.02) male(B, mix * alpha);
+    return true;
   }
 
+  const sOben = $("#s-oben"), sUnten = $("#s-unten"), balken = $("#balken"), hinweis = $("#hinweis");
   let zuletzt = -1, angefordert = false;
   const glatt = (x) => x * x * (3 - 2 * x);
   function aktualisiere() {
@@ -360,109 +189,49 @@ dialog.bild::backdrop{background:rgba(251,248,242,.97)}
     const t = (u - GRENZE[i]) / LAENGE[i];
     if (i !== zuletzt) {
       const k = KAPITEL[i];
-      ktAug.textContent = k.augenbraue; ktTitel.textContent = k.titel; ktText.textContent = k.text;
-      ktAkt.hidden = !(i === 0 || k.ende);
-      punkte.forEach((li, n) => li.classList.toggle("aktiv", n === i));
-      ladeFrames(i); ladeFrames(i + 1); ladeFrames(i + 2);
+      sOben.textContent = k.o; sUnten.textContent = k.u;
+      knoepfe.forEach((b, gi) => b.setAttribute("aria-current", gi === k.g ? "true" : "false"));
+      lade(i - 1); lade(i); lade(i + 1); lade(i + 2);
       zuletzt = i;
     }
-    // Kapitelwechsel durch kurze Abblende maskieren
-    const rand = Math.min(0.12 / LAENGE[i], 0.2);
-    let o = 0;
-    if (t < rand && i > 0) o = 1 - glatt(t / rand);
-    else if (t > 1 - rand && i < N - 1) o = glatt((t - (1 - rand)) / rand);
-    blende.style.opacity = o.toFixed(3);
-    let to;
-    if (i === 0) to = t < 0.7 ? 1 : 1 - glatt((t - 0.7) / 0.15);
-    else if (KAPITEL[i].ende) to = t < 0.18 ? 0 : glatt(Math.min((t - 0.18) / 0.15, 1));
-    else to = t < 0.16 ? 0 : t < 0.3 ? glatt((t - 0.16) / 0.14) : t < 0.7 ? 1 : t < 0.84 ? 1 - glatt((t - 0.7) / 0.14) : 0;
-    ktBox.style.opacity = to.toFixed(3);
-    ktBox.style.transform = `translateY(${((1 - to) * 18).toFixed(1)}px)`;
-    hinweis.style.opacity = p < 0.02 ? 1 : 0;
-    ctx.clearRect(0, 0, leinwand.width, leinwand.height);
-    zeichneKapitel(i, t);
-    kopf.classList.toggle("hell", r.bottom <= 70);
-    const f0 = frames[KAPITEL[0].id];
-    if (f0) { const g = f0.bilder.filter(fertig).length / f0.bilder.length; ladebalken.style.width = `${g * 100}%`; if (g >= 1) ladebalken.style.opacity = 0; }
+    const k = KAPITEL[i], x = u - GRENZE[i];
+    if (k.s && i > 0 && x < BLENDE) {
+      maleKapitel(i - 1, 1);
+      maleKapitel(i, 0, glatt(x / BLENDE));
+    } else {
+      // nach einer Überblendung läuft das Kapitel erst danach los
+      const t2 = k.s && i > 0 ? (x - BLENDE) / (LAENGE[i] - BLENDE) : t;
+      maleKapitel(i, t2);
+    }
+    balken.style.width = `${(p * 100).toFixed(2)}%`;
+    hinweis.style.opacity = p < 0.004 ? 1 : 0;
+    if (p >= 0.9999) halt();
   }
   function anfordern() { if (!angefordert) { angefordert = true; requestAnimationFrame(aktualisiere); } }
   addEventListener("scroll", anfordern, { passive: true });
   addEventListener("resize", () => { const neu = innerWidth / innerHeight < 0.9 ? "m" : "d"; groesse(); if (neu !== satz) { satz = neu; zuletzt = -1; } anfordern(); });
   groesse(); anfordern();
 
-  /* ---------- Heute / Fertig ---------- */
-  const vg = $("#vergleich"), vr = $("#vergleich-regler");
-  vr.addEventListener("input", () => vg.style.setProperty("--teil", vr.value + "%"));
-
-  /* ---------- Wohnungen ---------- */
-  const KI = "KI-Visualisierung";
-  const WOHNUNGEN = [
-    { nr:5, rundgang:"w5", name:"Wohnung 5 · Penthouse", lage:"Dachgeschoss · eigener Eingang über das Treppenhaus", flaeche:"237,55", zimmer:"5", aussen:"Dachterrasse 71 m² + Balkon 9 m²", plan:"dg", planText:"Grundriss Dachgeschoss",
-      raeume:[["Wohnen / Essen","44,37 m²"],["Kochen","17,05 m²"],["Speisekammer","10,98 m²"],["Schlafen","26,70 m²"],["Ankleide","9,40 m²"],["Elternbad","5,06 m²"],["Kind 1","17,68 m²"],["Kind 2","22,45 m²"],["Arbeiten","14,02 m²"],["Bad","6,19 m²"],["Flur","17,55 m²"],["Abstellraum","6,24 m²"],["Dachterrasse (zur Hälfte)","35,52 m²"],["Balkon 2 (zur Hälfte)","4,35 m²"]],
-      bilder:[["w5-wohnen","Wohnen / Essen","44 m², Glasfront zum Tal"],["w5-glas","Blick durch die Glasfront","morgens, Nebel im Tal"],["w5-essen","Essplatz","Schiebetüren zur Dachterrasse"],["w5-terrasse","Dachterrasse","71 m² über dem Tal"],["w5-kueche","Kochen","17 m², Tür zur Dachterrasse"],["w5-flur","Flur","vom Treppenhaus zum Wohnraum"],["w5-schlafen","Schlafen","27 m² mit Ankleide"],["w5-elternbad","Elternbad","5 m²"],["w5-bad","Bad","6 m², bodentiefes Fenster"],["w5-kind1","Kind 1","18 m²"],["w5-kind2","Kind 2","22 m²"],["w5-arbeiten","Arbeiten","14 m², Tür zum Balkon"]] },
-    { nr:4, rundgang:"w4", name:"Wohnung 4 · Obergeschoss", lage:"Obergeschoss · eigener Eingang über das Treppenhaus", flaeche:"261,45", zimmer:"6", aussen:"Balkon 64 m²", plan:"og", planText:"Grundriss Obergeschoss",
-      raeume:[["Wohnen / Essen","55,98 m²"],["Küche","17,05 m²"],["Speisekammer","10,95 m²"],["Schlafen","23,50 m²"],["Ankleide","9,97 m²"],["Elternbad","4,55 m²"],["Kind 1","14,90 m²"],["Kind 2","18,83 m²"],["Kind 3","22,45 m²"],["Arbeiten","11,75 m²"],["Bad 2","8,42 m²"],["Flur","24,78 m²"],["Abstellraum","6,26 m²"],["Balkon (zur Hälfte)","32,06 m²"]],
-      bilder:[["w4-wohnen","Wohnen / Essen","56 m², Glasfronten zum Balkon"],["w4-glas","Blick durch die Glasfront","Eckverglasung zum Tal"],["w4-balkon","Balkon","64 m² nach Westen und Süden"],["w4-essen","Essplatz","Glasfront zum 64-m²-Balkon"],["w4-kueche","Küche","17 m², mit Insel"],["w4-flur","Flur","vom Treppenhaus zum Wohnraum"],["w4-schlafen","Schlafen","24 m² mit Ankleide"],["w4-elternbad","Elternbad","5 m²"],["w4-bad","Bad 2","8 m², bodentiefes Fenster"],["w4-kind1","Kind 1","15 m²"],["w4-kind2","Kind 2","19 m², bodentiefes Fenster zum Tal"],["w4-kind3","Kind 3","22 m²"],["w4-arbeiten","Arbeiten","12 m²"]] },
-    { nr:2, rundgang:"w2", name:"Wohnung 2 · Erdgeschoss", lage:"Erdgeschoss West · eigener Eingang von der Straße", flaeche:"160,45", zimmer:"3", aussen:"Balkon 33 m²", plan:"eg", planText:"Grundriss Erdgeschoss (Wohnung 2 links, Wohnung 3 rechts)",
-      raeume:[["Wohnen / Essen / Kochen","70,16 m²"],["Schlafen","22,55 m²"],["Elternbad","5,24 m²"],["Kind","19,48 m²"],["Bad","5,33 m²"],["Gäste-WC","1,80 m²"],["Windfang","5,38 m²"],["Flur","6,23 m²"],["Abstellraum","8,01 m²"],["Balkon (zur Hälfte)","16,27 m²"]],
-      bilder:[["w2-flur","Eingang und Flur","vom Hauseingang zum Wohnraum"],["w2-wohnen","Wohnen / Essen / Kochen","70 m², Glasfronten nach Süden und Westen"],["w2-glas","Blick durch die Glasfront","Eckverglasung zum Tal"],["w2-essen","Essplatz","Glasfront zum Balkon"],["w2-balkon","Balkon","33 m² nach Westen, Abendsonne"],["w2-schlafen","Schlafen","23 m²"],["w2-elternbad","Elternbad","5 m²"],["w2-bad","Bad","5 m²"],["w2-kind","Kind","19 m²"]] },
-    { nr:3, rundgang:"w3", name:"Wohnung 3 · Erdgeschoss", lage:"Erdgeschoss Ost · eigener Eingang", flaeche:"128,93", zimmer:"3", aussen:"Balkon 36 m²", plan:"eg", planText:"Grundriss Erdgeschoss (Wohnung 2 links, Wohnung 3 rechts)",
-      raeume:[["Wohnen / Kochen","43,60 m²"],["Schlafen","18,30 m²"],["Arbeiten","18,32 m²"],["Bad","8,38 m²"],["WC","2,46 m²"],["Flur","13,80 m²"],["Abstellraum","5,84 m²"],["Balkon (zur Hälfte)","18,23 m²"]],
-      bilder:[["w3-arbeiten","Arbeiten","18 m², Glasfront zum Balkon und Tal"],["w3-balkon","Balkon","36 m² nach Süden"],["w3-flur","Flur","Blick ins Arbeitszimmer"],["w3-wohnen","Wohnen / Kochen","44 m², zur ruhigen Straßenseite"],["w3-schlafen","Schlafen","18 m²"],["w3-bad","Bad","8 m², bodentiefes Fenster"]] },
-    { nr:1, rundgang:"w1", name:"Wohnung 1 · Gartengeschoss", lage:"1. Untergeschoss, zum Hang offen · eigener Eingang", flaeche:"197,42", zimmer:"4", aussen:"Terrasse 33 m²", plan:"ug1", planText:"Grundriss 1. Untergeschoss",
-      raeume:[["Wohnen","30,56 m²"],["Kochen / Essen","33,31 m²"],["Schlafen","21,57 m²"],["Ankleide","10,14 m²"],["Elternbad","5,24 m²"],["Kind 1","14,60 m²"],["Kind 2","22,34 m²"],["Bad","9,42 m²"],["Gäste-WC","4,65 m²"],["Flur","11,23 m²"],["Abstellräume","18,09 m²"],["Terrasse (zur Hälfte)","16,27 m²"]],
-      bilder:[["w1-wohnen","Wohnen / Kochen / Essen","64 m², Glasfronten nach Süden und Westen"],["w1-glas","Blick durch die Glasfront","nah am Feld"],["w1-kochen","Kochen / Essen","33 m², Insel und Glasfront"],["w1-terrasse","Terrasse","33 m², überdacht"],["w1-schlafen","Schlafen","22 m², mit Elternbad"],["w1-elternbad","Elternbad","5 m²"],["w1-bad","Bad","9 m², bodentiefes Fenster"],["w1-kind1","Kind 1","15 m², Blick ins Tal"],["w1-kind2","Kind 2","22 m²"],["w1-flur","Flur","vom Eingang zur Küche"]] }
-  ];
-  const reiter = $("#reiter"), inhalt = $("#wohnung-inhalt");
-  let lbListe = [], lbIndex = 0;
-  function zeigeWohnung(idx) {
-    const w = WOHNUNGEN[idx];
-    [...reiter.children].forEach((b, n) => b.setAttribute("aria-selected", n === idx ? "true" : "false"));
-    inhalt.innerHTML = `
-      <div class="wohnung">
-        <div>
-          <h3>${w.name}</h3>
-          <p class="lage-im-haus">${w.lage}</p>
-          <div class="eckdaten"><span><strong>${w.flaeche}</strong> m² Wohnfläche</span><span><strong>${w.zimmer}</strong> Zimmer</span><span>${w.aussen}</span></div>
-          <ul class="raeume">${w.raeume.map(([r, f]) => `<li><span>${r}</span><span>${f}</span></li>`).join("")}</ul>
-        </div>
-        <div>
-          <button class="plan" type="button" data-plan="${w.plan}" aria-label="${w.planText} vergrößern"><img src="img/plan/${w.plan}-klein.webp" alt="${w.planText}" loading="lazy"></button>
-          <p class="plan-text">${w.planText} · Entwurfsplanung, Stand 23.11.2026</p>
-        </div>
-      </div>
-      ${w.rundgang ? `<figure class="film-rund"><video src="video/${w.rundgang}.mp4" poster="img/r/${w.rundgang}-flur.webp" muted loop playsinline autoplay preload="metadata" onerror="this.parentNode.remove()" aria-label="Rundgang durch ${w.name}"></video><figcaption>Rundgang: vom Flur bis an die Glasfront · ${KI}, Einrichtung unverbindlich</figcaption></figure>` : ""}
-      <div class="bilder">${w.bilder.map(([d, t, z], n) => `<figure style="margin:0"><button type="button" data-n="${n}" aria-label="${t} vergrößern"><img src="img/r/${d}-t.webp" alt="${KI}: ${t}" loading="lazy"><span class="ki-marke">KI-Visualisierung</span><figcaption>${t}<small>${z}</small></figcaption></button></figure>`).join("")}</div>`;
-    lbListe = w.bilder.map(([d, t, z]) => [`img/r/${d}.webp`, `${w.name} · ${t} · ${z} · ${KI}, Einrichtung unverbindlich`]);
-    inhalt.querySelectorAll(".bilder button").forEach((b) => b.addEventListener("click", () => zeige(+b.dataset.n)));
-    inhalt.querySelector(".plan").addEventListener("click", () => { lbListe = [[`img/plan/${w.plan}.webp`, `${w.planText} · Entwurfsplanung`]]; zeige(0); });
+  /* Abspielen: gleichmäßig von selbst scrollen */
+  const spiel = $("#spiel"), spielText = $("#spiel-text"), spielIcon = $("#spiel-icon");
+  let laeuft = false, vorher = 0;
+  function schritt(jetzt) {
+    if (!laeuft) return;
+    const dt = Math.min(jetzt - vorher, 60); vorher = jetzt;
+    scrollBy(0, (innerHeight * 0.22 * dt) / 1000);
+    requestAnimationFrame(schritt);
   }
-  WOHNUNGEN.forEach((w, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.setAttribute("role", "tab"); b.textContent = `Wohnung ${w.nr} · ${Math.round(parseFloat(w.flaeche.replace(",", ".")))} m²`;
-    b.addEventListener("click", () => zeigeWohnung(i));
-    reiter.appendChild(b);
+  function halt() {
+    if (!laeuft) return;
+    laeuft = false; spiel.setAttribute("aria-pressed", "false"); spielText.textContent = "Abspielen"; spielIcon.setAttribute("d", "M2 1l9 5-9 5z");
+  }
+  spiel.addEventListener("click", () => {
+    if (laeuft) return halt();
+    if (scrollY >= bahn.offsetHeight - innerHeight - 4) scrollTo({ top: 0, behavior: "auto" });
+    laeuft = true; vorher = performance.now(); spiel.setAttribute("aria-pressed", "true"); spielText.textContent = "Anhalten"; spielIcon.setAttribute("d", "M2 1h3v10H2zM7 1h3v10H7z");
+    requestAnimationFrame(schritt);
   });
-  zeigeWohnung(0);
-
-  /* ---------- Lightbox ---------- */
-  const lb = $("#lightbox"), lbBild = $("#lb-bild"), lbZeile = $("#lb-zeile");
-  function zeige(n) {
-    lbIndex = (n + lbListe.length) % lbListe.length;
-    const [src, text] = lbListe[lbIndex];
-    lbBild.src = src; lbBild.alt = text;
-    lbZeile.textContent = lbListe.length > 1 ? `${text} · ${lbIndex + 1} / ${lbListe.length}` : text;
-    $("#lb-zurueck").hidden = $("#lb-weiter").hidden = lbListe.length < 2;
-    if (!lb.open) lb.showModal();
-  }
-  $("#lb-zu").addEventListener("click", () => lb.close());
-  $("#lb-zurueck").addEventListener("click", () => zeige(lbIndex - 1));
-  $("#lb-weiter").addEventListener("click", () => zeige(lbIndex + 1));
-  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("bild-innen")) lb.close(); });
-  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") zeige(lbIndex - 1); if (e.key === "ArrowRight") zeige(lbIndex + 1); });
-  let wisch = null;
-  lb.addEventListener("touchstart", (e) => (wisch = e.touches[0].clientX), { passive: true });
-  lb.addEventListener("touchend", (e) => { if (wisch === null) return; const d = e.changedTouches[0].clientX - wisch; if (Math.abs(d) > 50) zeige(lbIndex + (d < 0 ? 1 : -1)); wisch = null; });
+  ["wheel", "touchstart", "keydown"].forEach((e) => addEventListener(e, (ev) => { if (ev.target !== spiel && !spiel.contains(ev.target)) halt(); }, { passive: true }));
 })();
 </script>
 </body>

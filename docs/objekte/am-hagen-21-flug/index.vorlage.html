@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Am Hagen 21 · Gevelsberg</title>
+<meta name="description" content="Am Hagen 21, Gevelsberg: ein Flug ums Haus und durch alle fünf Wohnungen.">
+<meta property="og:title" content="Am Hagen 21 · Gevelsberg">
+<meta property="og:image" content="img/r/aussen-garten.webp">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --hell:#fbf8f2; --tinte:#26302a; --tinte-2:#667066; --gruen:#4a7c5c; --salbei:#8fb49a;
+  --linie:rgba(38,48,42,.12);
+  --serif:"Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --einheit:100vh; --rand:clamp(14px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--hell);color:var(--tinte);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+a{color:inherit}
+
+.bahn{height:calc(var(--einheit) * var(--summe, 30) + 100vh)}
+.buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--hell)}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.balken{position:absolute;left:0;top:0;height:3px;background:var(--gruen);width:0;z-index:3}
+
+.glas{background:rgba(255,255,255,.82);border:1px solid var(--linie);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 22px rgba(38,48,42,.12)}
+.marke{position:absolute;left:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;border-radius:14px;padding:9px 14px 8px;
+  font:600 20px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
+.marke small{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--tinte-2);margin-top:3px}
+
+.wahl{position:absolute;right:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;display:flex;gap:4px;border-radius:999px;padding:4px;margin:0;list-style:none}
+.wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 13px;font:600 12.5px/1 var(--sans);letter-spacing:.02em;color:var(--tinte-2);transition:background .25s,color .25s;white-space:nowrap}
+.wahl button:hover{color:var(--tinte)}
+.wahl button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
+.wahl button[aria-current="true"]{background:var(--gruen);color:#fff}
+.wahl .kurz{display:none}
+
+.unten{position:absolute;left:var(--rand);right:var(--rand);bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+.unten > *{pointer-events:auto}
+.schild{border-radius:16px;padding:10px 16px 11px;transition:opacity .3s}
+.schild b{display:block;font:600 clamp(20px,2.6vw,28px)/1.1 var(--serif);letter-spacing:.01em}
+.schild span{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gruen);margin-bottom:3px}
+.rechts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ki{border-radius:999px;padding:6px 11px;font-size:10.5px;letter-spacing:.06em;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ki i{width:6px;height:6px;border-radius:50%;background:var(--salbei);display:block}
+.spiel{appearance:none;-webkit-appearance:none;color:var(--tinte);cursor:pointer;border-radius:999px;padding:9px 15px;font:600 12.5px/1 var(--sans);display:flex;align-items:center;gap:8px}
+.spiel:focus-visible{outline:2px solid var(--gruen);outline-offset:2px}
+.spiel svg{width:11px;height:11px;fill:var(--gruen)}
+
+.scrollhinweis{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;
+  border-radius:999px;padding:9px 16px;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
+.scrollhinweis i{display:block;width:1px;height:22px;background:linear-gradient(var(--gruen),transparent);animation:tropfen 1.8s ease-in-out infinite}
+@keyframes tropfen{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.fuss{padding:22px var(--rand) calc(22px + env(safe-area-inset-bottom));font-size:12px;color:var(--tinte-2);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;background:var(--hell)}
+.fuss p{margin:0;max-width:70ch}
+
+@media (max-width:760px){
+  .marke{display:none}
+  .wahl{left:var(--rand);justify-content:space-between}
+  .ki-lang{display:none}
+  .wahl button{padding:8px 10px;font-size:12px}
+  .wahl .lang{display:none}.wahl .kurz{display:inline}
+  .unten{flex-direction:column;align-items:flex-start;gap:8px}
+  .rechts{flex-direction:row;align-items:center}
+  .scrollhinweis{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.scrollhinweis i{animation:none}}
+</style>
+</head>
+<body>
+
+<main class="bahn" id="bahn" aria-label="Flug ums Haus und durch alle fünf Wohnungen">
+  <div class="buehne">
+    <canvas id="leinwand" role="img" aria-label="KI-Visualisierung: Flug ums Haus und durch die Wohnungen"></canvas>
+    <div class="balken" id="balken"></div>
+    <a class="marke glas" href="#" id="marke">Am Hagen 21<small>Gevelsberg</small></a>
+    <ul class="wahl glas" id="wahl" aria-label="Springen zu"></ul>
+    <div class="scrollhinweis glas" id="hinweis"><span>Scrollen</span><i></i></div>
+    <div class="unten">
+      <div class="schild glas" id="schild" aria-live="polite"><span id="s-oben"></span><b id="s-unten"></b></div>
+      <div class="rechts">
+        <button class="spiel glas" id="spiel" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="spiel-icon" d="M2 1l9 5-9 5z"/></svg><span id="spiel-text">Abspielen</span></button>
+        <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung<span class="ki-lang">&nbsp;· Umgebung nach Originalfotos</span></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="fuss">
+  <p>Gebäude, Räume und Kamerafahrten sind KI-Visualisierungen auf Grundlage der Entwurfsplanung der Architektin; Einrichtung unverbindlich. Landschaft und Ausblick beruhen auf Originalfotos vom Grundstück.</p>
+  <p><a href="https://onyx-ai.de/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://onyx-ai.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Kapitel: id = Ordner f/<id>/{d,m}, n = Anzahl Bilder, g = Gruppe, o/u = Schild,
+     s = 1: harter Ortswechsel davor (wird überblendet) */
+  const GRUPPEN = /*GRUPPEN*/[]/*ENDE*/;
+  const KAPITEL = /*KAPITEL*/[]/*ENDE*/;
+
+  const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
+  const N = KAPITEL.length;
+  const LAENGE = KAPITEL.map((k) => Math.max(0.45, k.n / 42));
+  const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
+  const SUMME = GRENZE[N];
+  document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));
+  const BLENDE = 0.16; // Länge der Überblendung in Einheiten
+  let satz = innerWidth / innerHeight < 0.9 ? "m" : "d";
+
+  /* Sprungleiste */
+  const wahl = $("#wahl");
+  const sprung = (i, weich = true) => {
+    const start = bahn.getBoundingClientRect().top + scrollY, gesamt = bahn.offsetHeight - innerHeight;
+    scrollTo({ top: start + gesamt * ((GRENZE[i] + 0.02) / SUMME), behavior: weich && !ruhig ? "smooth" : "auto" });
+  };
+  const knoepfe = GRUPPEN.map((g, gi) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.innerHTML = `<span class="lang">${g.lang}</span><span class="kurz">${g.kurz}</span>`;
+    b.setAttribute("aria-label", g.lang);
+    b.addEventListener("click", () => { halt(); sprung(KAPITEL.findIndex((k) => k.g === gi), false); });
+    li.appendChild(b); wahl.appendChild(li); return b;
+  });
+  $("#marke").addEventListener("click", (e) => { e.preventDefault(); halt(); scrollTo({ top: 0, behavior: "auto" }); });
+
+  /* Bilder laden */
+  const frames = {};
+  const pfad = (k, n) => `f/${k.id}/${satz}/${String(n + 1).padStart(4, "0")}.webp`;
+  function lade(i) {
+    const k = KAPITEL[i];
+    if (!k || (frames[k.id] && frames[k.id].satz === satz)) return;
+    const anzahl = ruhig || k.b ? 1 : k.n;
+    const bilder = Array.from({ length: anzahl }, () => new Image());
+    const folge = [0, anzahl - 1];
+    for (const s of [8, 4, 2, 1]) for (let n = 0; n < anzahl; n += s) if (!folge.includes(n)) folge.push(n);
+    for (const n of folge) { bilder[n].decoding = "async"; bilder[n].onload = anfordern; bilder[n].src = k.b ? `img/r/${k.b}.webp` : pfad(k, n); }
+    frames[k.id] = { satz, bilder };
+  }
+  lade(0); lade(1);
+
+  function groesse() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    leinwand.width = Math.round(innerWidth * dpr); leinwand.height = Math.round(innerHeight * dpr);
+  }
+  const fertig = (img) => img && img.complete && img.naturalWidth > 0;
+  function male(img, alpha, zoom = 1) {
+    const W = leinwand.width, H = leinwand.height, s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom;
+    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.globalAlpha = alpha; ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh); ctx.globalAlpha = 1;
+  }
+  function maleKapitel(i, t, alpha = 1) {
+    const f = frames[KAPITEL[i].id];
+    if (!f) return false;
+    const n = f.bilder.length, pos = Math.min(Math.max(t, 0), 1) * (n - 1);
+    const a = Math.floor(pos), b = Math.min(a + 1, n - 1), mix = pos - a;
+    let A = f.bilder[a];
+    if (!fertig(A)) for (let d = 1; d < n; d++) { if (fertig(f.bilder[a - d])) { A = f.bilder[a - d]; break; } if (fertig(f.bilder[a + d])) { A = f.bilder[a + d]; break; } }
+    if (!fertig(A)) return false;
+    // Standbild-Kapitel: langsame Zufahrt, im Browser berechnet
+    if (KAPITEL[i].b) { male(A, alpha, ruhig ? 1 : 1 + 0.1 * Math.min(Math.max(t, 0), 1)); return true; }
+    male(A, alpha);
+    const B = f.bilder[b];
+    if (fertig(B) && B !== A && mix > 0.02) male(B, mix * alpha);
+    return true;
+  }
+
+  const sOben = $("#s-oben"), sUnten = $("#s-unten"), balken = $("#balken"), hinweis = $("#hinweis");
+  let zuletzt = -1, angefordert = false;
+  const glatt = (x) => x * x * (3 - 2 * x);
+  function aktualisiere() {
+    angefordert = false;
+    const r = bahn.getBoundingClientRect(), gesamt = bahn.offsetHeight - innerHeight;
+    const p = Math.min(Math.max(-r.top / gesamt, 0), 0.99999), u = p * SUMME;
+    let i = 0; while (i < N - 1 && u >= GRENZE[i + 1]) i++;
+    const t = (u - GRENZE[i]) / LAENGE[i];
+    if (i !== zuletzt) {
+      const k = KAPITEL[i];
+      sOben.textContent = k.o; sUnten.textContent = k.u;
+      knoepfe.forEach((b, gi) => b.setAttribute("aria-current", gi === k.g ? "true" : "false"));
+      lade(i - 1); lade(i); lade(i + 1); lade(i + 2);
+      zuletzt = i;
+    }
+    const k = KAPITEL[i], x = u - GRENZE[i];
+    if (k.s && i > 0 && x < BLENDE) {
+      maleKapitel(i - 1, 1);
+      maleKapitel(i, 0, glatt(x / BLENDE));
+    } else {
+      // nach einer Überblendung läuft das Kapitel erst danach los
+      const t2 = k.s && i > 0 ? (x - BLENDE) / (LAENGE[i] - BLENDE) : t;
+      maleKapitel(i, t2);
+    }
+    balken.style.width = `${(p * 100).toFixed(2)}%`;
+    hinweis.style.opacity = p < 0.004 ? 1 : 0;
+    if (p >= 0.9999) halt();
+  }
+  function anfordern() { if (!angefordert) { angefordert = true; requestAnimationFrame(aktualisiere); } }
+  addEventListener("scroll", anfordern, { passive: true });
+  addEventListener("resize", () => { const neu = innerWidth / innerHeight < 0.9 ? "m" : "d"; groesse(); if (neu !== satz) { satz = neu; zuletzt = -1; } anfordern(); });
+  groesse(); anfordern();
+
+  /* Abspielen: gleichmäßig von selbst scrollen */
+  const spiel = $("#spiel"), spielText = $("#spiel-text"), spielIcon = $("#spiel-icon");
+  let laeuft = false, vorher = 0;
+  function schritt(jetzt) {
+    if (!laeuft) return;
+    const dt = Math.min(jetzt - vorher, 60); vorher = jetzt;
+    scrollBy(0, (innerHeight * 0.22 * dt) / 1000);
+    requestAnimationFrame(schritt);
+  }
+  function halt() {
+    if (!laeuft) return;
+    laeuft = false; spiel.setAttribute("aria-pressed", "false"); spielText.textContent = "Abspielen"; spielIcon.setAttribute("d", "M2 1l9 5-9 5z");
+  }
+  spiel.addEventListener("click", () => {
+    if (laeuft) return halt();
+    if (scrollY >= bahn.offsetHeight - innerHeight - 4) scrollTo({ top: 0, behavior: "auto" });
+    laeuft = true; vorher = performance.now(); spiel.setAttribute("aria-pressed", "true"); spielText.textContent = "Anhalten"; spielIcon.setAttribute("d", "M2 1h3v10H2zM7 1h3v10H7z");
+    requestAnimationFrame(schritt);
+  });
+  ["wheel", "touchstart", "keydown"].forEach((e) => addEventListener(e, (ev) => { if (ev.target !== spiel && !spiel.contains(ev.target)) halt(); }, { passive: true }));
+})();
+</script>
+</body>
+</html>
