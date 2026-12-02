@@ -12,7 +12,8 @@ W = {1: "Wohnung 2 · Erdgeschoss · 160 m²", 2: "Wohnung 3 · Erdgeschoss · 1
 
 # (id, gruppe, oben, unten, quelle, schnitt)   quelle: "clip" oder Bildname in img/r
 K = [
- ("x1", 0, "Gevelsberg · Hanglage", "Am Hagen 21", "clip", 0),
+ ("tal", 0, "Gevelsberg · Originalfoto vom Grundstück", "Am Hagen 21", "tal-original", 0),
+ ("x1", 0, "Das Haus", "Talseite", "clip", 1),
  ("x2", 0, "Das Haus", "Talseite", "clip", 0),
  ("x3", 0, "Das Haus", "Dach mit Photovoltaik", "clip", 0),
  ("x4", 0, "Das Haus", "Straßenseite", "clip", 0),
@@ -69,6 +70,9 @@ K = [
 ]
 
 STILL_N, ZOOM = 22, 0.09
+# Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
+# etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
+TRIM = {"x1": (4.9, 6.6), "w2a": (0, 4.7), "w1b": (0, 2.3), "w4b": (4.0, 6.6)}
 
 def still(bild, out):
     return STILL_N
@@ -76,6 +80,9 @@ def still(bild, out):
 def clip(cid, out):
     v = f"{S}/clips/{cid}.mp4"
     if not os.path.exists(v): return 0
+    if cid in TRIM:
+        a, b = TRIM[cid]; v2 = f"{S}/clips/{cid}-schnitt.mp4"
+        subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-i", v, "-t", str(b - a), "-an", "-c:v", "libx264", "-crf", "12", v2]); v = v2
     r = subprocess.check_output(["bash", f"{S}/frames2.sh", v, out]).decode()
     return len(os.listdir(f"{out}/d"))
 
