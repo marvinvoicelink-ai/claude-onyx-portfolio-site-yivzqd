@@ -13,3 +13,5 @@ w4c 1f51570a-1996-406e-b035-d30617e5b7b0
 w5a aa774b6f-ce94-4f87-b815-320b02d82ad3
 w5b 25a91b59-89a1-4ba6-a194-4835a4be14a3
 w5c ae550fc8-bd3d-418a-af2b-64c400c084eb
+w2c d3d9d71b-6e1a-4ed2-b96f-2541078ba534 balkon mit Glasgelaender (nur start_image 9c007840)
+bild w2-balkon 9c007840-1458-49b9-98c2-36528bfd4348 | w5-flur 89872973-9d55-42d1-92a1-d3ddbca3cbed | w2-flur 3a7fdf8e-45b8-4334-beba-7998fb78b2cd

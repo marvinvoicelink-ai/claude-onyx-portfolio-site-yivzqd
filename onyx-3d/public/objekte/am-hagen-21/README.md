@@ -77,3 +77,8 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Der Scrollflug hält vor jeder Glasfront an (Kapitel mit `h:1`: w2b, w3-arbeiten, w1c, w4b, w5b); getestet Desktop + iPhone.
 - Schnitte (`TRIM` in bau.py): x1 nur Schluss, w2a und w3a 0–2,9 s (danach Sprung bzw. falscher Raum), w2c ab 3,6 s, w3-wohnen 0–3,6 s.
 - Offen: Flur-Startbilder zeigen klein noch den alten Ausblick; W2-Balkon hat weiße Brüstung mit Glasaufsatz (Ali fragen: Glasgeländer oder „Umlaufende Brüstung“ laut Grundriss EG); Freigabe aller Bilder durch Ali.
+
+## Nachtrag 02.12.2026: Balkon W2 und Flure W2/W5
+- Balkon W2: weiße Brüstung durch reines Glasgeländer ersetzt (Bild 9c007840), neue Fahrt w2c nur aus diesem Startbild (Job d3d9d71b), ohne Schnitt.
+- Flur W2 und W5: Bild mit neuem Talblick bei Tag (W5 vorher Abendlicht). Flur ist jetzt Standbild mit Zufahrt (`w2-flur`, `w5-flur`); die alte Fahrt w2a entfällt, w5a läuft erst ab 2,0 s (Kapitel „Wohnen“).
+- Higgsfield-Credits sind aufgebraucht (0,2 übrig). Flure W1, W3, W4 zeigen in der Fahrt weiter klein den alten Ausblick (Tag, kaum zu unterscheiden) – Bilder dafür konnten nicht mehr gerendert werden.
