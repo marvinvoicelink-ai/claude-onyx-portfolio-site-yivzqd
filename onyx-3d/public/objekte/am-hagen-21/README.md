@@ -12,6 +12,9 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 ## Vorgaben von Marvin/Ali (verbindlich)
 
 - **Zielbild (Marvin 01.12., 21 Uhr, mit Referenz-Reel von „der_ki_architekt“):** Wie im Reel: Die KI bekommt die 2D-Pläne (Grundrisse, Schnitt, Ansichten, Lageplan) und erstellt daraus Renderings des fertigen Hauses **für alle vier Ansichten (Nord, Ost, Süd, West), jede direkt aus der jeweiligen Ansichtszeichnung der Architektin**. Das ist die Grundlage. Unser Zusatz: Drohnenflug ums Haus, und **nach dem Drohnenflug geht es direkt ins Haus** – man scrollt wie mit einer Drohne durch jede der 5 Wohnungen (3D-Scroll-Through-Seite).
+- **Zweites Vorbild (Marvin 02.12.): unsere eigene Finca-Anzeigen-Vorschau** – nur für Ablauf und Machart: Drohne über Landschaft aufs Haus → ums Haus → fließend hinein in die Räume → Außenbereiche/Aussicht → ruhiges Schlussbild; weiche Blenden, warmes Licht, dezenter KI-Hinweis oben rechts. Kein Bildmaterial von De Haas verwenden, keine Texteinblendungen.
+- Alle 5 Wohnungen eingerichtet zeigen.
+- Stil-/Materialvorlage fürs Haus: das Rendering aus den Kundenunterlagen (weißer Putz, anthrazit Rahmen, Glasgeländer, Flachdach).
 - Arbeitsweise daraus: Jede Außenansicht entsteht mit der passenden Ansichtszeichnung als Bildreferenz (nicht frei beschrieben). Erst wenn die vier Ansichten sitzen und zueinander passen, folgen Schrägansichten/Flug-Keyframes aus diesen vier Bildern.
 
 - **Letzter Stand (Marvin 01.12., 20 Uhr): Es geht rein um das Objekt. Kein Text auf der Seite – keine Beschreibungen, Faktenlisten, Raumlisten, Info-Abschnitte. Die Seite IST die Scroll-Through-Seite: außen ums Haus, durch die Haustür, durch jede Wohnung und jeden wichtigen Raum.** Bleiben dürfen nur: kurze Orientierung im Flug (Wohnung/Raum-Name) und der kleine Hinweis „KI-Visualisierung“ (feste Regel). Alles andere fliegt beim Bau der finalen Scroll-Seite raus.
@@ -23,6 +26,12 @@ Stand: Vorschau für den Kunden, noch nicht von ihm freigegeben, `noindex`.
 - **Flachdach über dem Penthouse mit Solaranlage** – in jeder Ansicht, in der das Dach sichtbar ist.
 - Eingänge laut Plan: **Wohnung 2 an der Nordseite (Straße), ca. ⅓ von der Ostecke, ebenerdig in kleiner Nische (Windfang)**; Haupteingang Treppenhaus (W3–W5) an der Ostseite oben an der Rampe.
 - Nordfassade ist ca. doppelt so lang wie die Ostfassade (kein Würfel!). DG im Osten bündig, sonst zur Straße zurückgesetzt mit Geländer; Balkone nur West/Süd.
+
+## Stand 02.12.2026 vormittags
+
+- **Vier Ansichten fertig, direkt aus den Ansichtszeichnungen gerendert:** `img/r/ansicht-nord|ost|sued|west.webp` (Higgsfield-Jobs Nord e2118991-872b-4889-87f5-a743c42dda0f, Ost 288ed34b-06cd-454f-8e32-e2f33410aef9, Süd 4748dbd8-c008-4c9b-9581-65ab3566953f, West 4d18c13c-d8f7-4755-881f-557480f5df8b). Diese vier sind ab jetzt die verbindliche Referenz für jedes Außenbild und jeden Flug-Keyframe (als image_references mitgeben). Alte Außenbilder (aussen-vorne, aussen-garten, aussen-aussicht, dach-pv) und alte Flug-Kapitel werden daraus neu gebaut.
+- Plan-Referenzen bei Higgsfield hochgeladen: Nord d5d926ff-c9b2-409c-b033-8bd196460c9a, Ost 6133e098-12ba-489d-b45b-02e6bd4337af, Süd 8276380f-0e8a-4699-a511-ad78ee224adb, West b27ada6f-2c69-4369-961d-7ead94ada1f5, Stil b77b61bc-e5e4-4822-906c-232debb7a886.
+- Vercel: Projekt baut auch auf fremden Branches und scheitert dort (roter Check, harmlos) → Builds auf Branch objekt-am-hagen-21 begrenzen (offen).
 
 ## Arbeitsliste (Stand 01.12.2026 abends)
 
