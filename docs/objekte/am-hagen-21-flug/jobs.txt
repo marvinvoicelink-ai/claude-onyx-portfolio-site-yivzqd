@@ -31,3 +31,6 @@ w5-schlafen a9a71cf4-0755-4a8f-b3f2-50fc45b68bb1
 w4-kueche c48e9169-c7f8-4d75-9959-3e42bdba0619
 w5-kueche c0f3dc29-8e13-44cc-a2a9-11ad25c20051
 w3-wohnen 2b2df1db-cc46-4873-896a-a225241d3dee
+# 02.12. überall Tageslicht: w2-balkon (Bild 08485651-17e5-44f2-b038-18872bf6a788), w5-terrasse (Bild 220b9242-b4c8-41d5-98a6-d097b3e94a1e); Clips neu:
+w2c 20c1abb3-807b-4a9a-8252-28d07969506d glas->balkon (Tag)
+w5c 18426433-c487-406e-8025-fbbbf932cea9 essen->terrasse (Tag)
