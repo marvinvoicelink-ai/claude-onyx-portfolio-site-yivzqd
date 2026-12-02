@@ -82,3 +82,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Balkon W2: weiße Brüstung durch reines Glasgeländer ersetzt (Bild 9c007840), neue Fahrt w2c nur aus diesem Startbild (Job d3d9d71b), ohne Schnitt.
 - Flur W2 und W5: Bild mit neuem Talblick bei Tag (W5 vorher Abendlicht). Flur ist jetzt Standbild mit Zufahrt (`w2-flur`, `w5-flur`); die alte Fahrt w2a entfällt, w5a läuft erst ab 2,0 s (Kapitel „Wohnen“).
 - Higgsfield-Credits sind aufgebraucht (0,2 übrig). Flure W1, W3, W4 zeigen in der Fahrt weiter klein den alten Ausblick (Tag, kaum zu unterscheiden) – Bilder dafür konnten nicht mehr gerendert werden.
+
+## Rückmeldung Ali 02.12.2026 (über Marvin)
+- Ali hat in der Nordansicht das Balkonband im Dachgeschoss (OK Geländer +6,78 m, von links neben dem Eingang bis über die rechte Hausecke) markiert: „Der Balkon muss nach vorne raus“. Auslöser war ein älteres Außenbild (beleuchtete Fenster, Band fehlt in der Mitte), das nicht von der Live-Seite stammt; Herkunft offen.
+- Live-Stand (Fahrten x3/x4) zeigt das Band bereits durchgehend. Marvin: nichts erneuern, solange es dem Plan entspricht.
+- Offen bei Ali: Band als Glasgeländer (so gerendert) oder geschlossene Brüstung (so im Plan gezeichnet)? Vor neuen Außenfahrten klären.
+- Marvin lädt am 03.12. Higgsfield-Credits auf (Empfehlung 300–400). Dann: Planabweichungen außen, Flur-Fahrten für alle 5 Wohnungen, durchgehende Fahrten statt Überblendungen.
