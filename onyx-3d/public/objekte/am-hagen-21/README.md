@@ -70,3 +70,10 @@ Vor dem Einbauen jedes Bilds/Clips:
 6. Clips per Kontaktbogen auf Sprünge/Morphing prüfen; 4-s-Clips scheitern bei minimax_h3, 6–7 s nehmen.
 7. **Nach dem Deploy live prüfen:** Alias `am-hagen-21.vercel.app` per `assign_alias` aufs neueste Deployment, dann Dateihash live vs. lokal vergleichen. Erst danach „online“ melden.
 8. Alles, was an den Kunden geht, als KI-Visualisierung kennzeichnen; Kunde gibt jedes Bild frei.
+
+## Stand 02.12.2026 abends: neuer Ausblick in allen Fahrten, Halt vor der Glasfront
+- Alle 15 Wohnungs-Fahrten (w2a–w5c) neu gerendert mit dem Talblick aus Marvins Originalfotos (blauer Himmel); Job-IDs in `docs/objekte/am-hagen-21-flug/jobs3.txt`.
+- 8 Hauptraum-Fahrten (Schlafen W1–W5, Küche W4/W5, Wohnen W3) sind jetzt echte Kamerafahrten; Nebenräume bleiben Standbild mit langsamer Zufahrt.
+- Der Scrollflug hält vor jeder Glasfront an (Kapitel mit `h:1`: w2b, w3-arbeiten, w1c, w4b, w5b); getestet Desktop + iPhone.
+- Schnitte (`TRIM` in bau.py): x1 nur Schluss, w2a und w3a 0–2,9 s (danach Sprung bzw. falscher Raum), w2c ab 3,6 s, w3-wohnen 0–3,6 s.
+- Offen: Flur-Startbilder zeigen klein noch den alten Ausblick; W2-Balkon hat weiße Brüstung mit Glasaufsatz (Ali fragen: Glasgeländer oder „Umlaufende Brüstung“ laut Grundriss EG); Freigabe aller Bilder durch Ali.

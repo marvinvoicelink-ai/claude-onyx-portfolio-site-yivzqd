@@ -32,7 +32,7 @@ K = [
  ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
  ("w3-arbeiten", 2, W[2], "Zimmer zum Tal", "w3-arbeiten", 1),
- ("w3b", 2, W[2], "Balkon", "clip", 0),
+ ("w3b", 2, W[2], "Balkon", "clip", 1),
 
  ("w1a", 3, W[3], "Flur", "clip", 1),
  ("w1b", 3, W[3], "Kochen · Essen · Wohnen", "clip", 0),
@@ -74,7 +74,7 @@ HALT = {"w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x1": (4.9, 6.6), "w2a": (0, 4.7), "w1b": (0, 2.3), "w2c": (3.4, 6.6), "w3-wohnen": (0, 3.6)}
+TRIM = {"x1": (4.9, 6.6), "w2a": (0, 2.9), "w3a": (0, 2.9), "w2c": (3.6, 6.6), "w3-wohnen": (0, 3.6)}
 
 def still(bild, out):
     return STILL_N
