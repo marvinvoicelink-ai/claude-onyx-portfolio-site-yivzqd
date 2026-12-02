@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import LeistungenAnfrage from "./LeistungenAnfrage";
 import LeistungWaehlen from "./LeistungWaehlen";
 import LazyVideo from "./LazyVideo";
+import WhatsAppKnopf from "./WhatsAppKnopf";
 import { LEISTUNGEN, type LeistungId } from "./leistungen";
 
 /**
@@ -154,6 +155,7 @@ export function Angebot({
   auswahl,
   linkFeld,
   linkBeispiel,
+  whatsapp,
 }: {
   text: string;
   rolle: "Bauträger / Bauunternehmen" | "Makler";
@@ -161,6 +163,8 @@ export function Angebot({
   auswahl: LeistungId[];
   linkFeld?: boolean;
   linkBeispiel?: string;
+  /** Vorausgefüllter Text für den WhatsApp-Knopf; ohne Angabe gibt es keinen Knopf. */
+  whatsapp?: string;
 }) {
   return (
     <section id="anfrage" className="py-16" style={{ background: "var(--near-black-2)", scrollMarginTop: 80 }}>
@@ -170,6 +174,12 @@ export function Angebot({
           <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", marginBottom: 16 }}>Ihr erstes Objekt ist geschenkt.</h2>
           <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.65, marginBottom: 18 }}>{text}</p>
           <Haken punkte={["Bezahlt wird pro Objekt – kein Abo", "Videos, Bilder und Website gehören Ihnen", "Werbekonto und Daten bleiben bei Ihnen"]} style={{ color: "var(--warm-grey)", fontSize: "0.98rem" }} />
+          {whatsapp && (
+            <div style={{ marginTop: 26 }}>
+              <p style={{ color: "var(--warm-grey-dim)", fontSize: "0.95rem", marginBottom: 12 }}>Lieber kurz schreiben? Marvin antwortet persönlich.</p>
+              <WhatsAppKnopf nachricht={whatsapp} quelle="Bauträger DE: Anfrage" />
+            </div>
+          )}
         </div>
         <div id="anfrage-formular" className="rounded-2xl p-6 md:p-8" style={{ background: "var(--near-black)", border: "1px solid var(--hairline)", scrollMarginTop: 90 }}>
           <LeistungenAnfrage rolle={rolle} objektBeispiel={objektBeispiel} auswahl={auswahl} linkFeld={linkFeld} linkBeispiel={linkBeispiel} />

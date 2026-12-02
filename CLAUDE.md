@@ -98,7 +98,7 @@ dessen `res.ok`; Netlify ist dort nur Reserve, weil Netlify im Livetest am
 30.11.2026 alle Anfragen annahm, aber keine ans CRM weiterleitete (vermutlich
 Spamfilter).
 
-**Keine WhatsApp-Buttons** mehr auf der Seite (Marvin, 09/2026). Ausnahme: die Anzeigen-Zielseite `/beispiele/` (statisch in `onyx-3d/public/beispiele/`) hat WhatsApp-Knöpfe direkt an Marvin (Marvin, 10/2026). An ihrer
+**Keine WhatsApp-Buttons** mehr auf der Seite (Marvin, 09/2026). Ausnahme: die Anzeigen-Zielseite `/beispiele/` (statisch in `onyx-3d/public/beispiele/`) hat WhatsApp-Knöpfe direkt an Marvin (Marvin, 10/2026). Zweite Ausnahme: die Bauträger-Landingpage Deutschland (`/immobilien/bautraeger/deutschland`) hat einen WhatsApp-Knopf beim Erklärvideo (`#plaene`) und neben dem Anfrageformular (`WhatsAppKnopf`, Marvin, 02.12.2026); er feuert nur das Custom-Event `WhatsAppClick`, keinen `Lead`. An ihrer
 Stelle steht „Infogespräch vereinbaren“: öffnet das Overlay mit Thema `info`
 (Telefonnummer Pflicht, Feld „erreichbar“ für die Wunschzeit).
 

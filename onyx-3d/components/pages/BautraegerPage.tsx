@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import AnfrageSticky from "@/components/immobilien/AnfrageSticky";
+import WhatsAppKnopf from "@/components/immobilien/WhatsAppKnopf";
 import {
   Angebot,
   AnfrageKnopf,
@@ -122,6 +123,16 @@ const HEUTE = [
   },
 ];
 
+/** Die vier Schritte aus dem Erklärvideo (Reel 17), in derselben Reihenfolge. */
+const ABLAUF = [
+  { titel: "Ihre Pläne", text: "Grundrisse, Ansicht, Schnitt – so wie Ihr Architekt sie liefert. Mehr brauchen wir nicht." },
+  { titel: "Das fertige Haus", text: "von außen und jede Wohnung eingerichtet, als KI-Visualisierung." },
+  { titel: "Eigene Website", text: "Ihre Käufer gehen am Handy durch jeden Raum." },
+  { titel: "Anzeigen", text: "Ihre Videos laufen bei Menschen, die gerade eine Immobilie suchen." },
+];
+
+const WHATSAPP_TEXT = "Guten Tag Herr Weiß-Drumm, ich habe Ihr Video für Bauträger gesehen. Wir haben ein Projekt mit Plänen und möchten sehen, was daraus wird.";
+
 const VERTRIEB = [
   { titel: "Käufer legen sich früher fest", text: "Wer die fertige Wohnung gesehen hat, muss nicht bis zur Übergabe warten, um sich zu entscheiden." },
   { titel: "Ihr Vertrieb schickt einen Link", text: "Statt Grundriss-PDF, Baubeschreibung und Außenrendering: eine Seite, auf der alles ist – am Handy." },
@@ -224,6 +235,46 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
               <p style={{ color: "var(--warm-grey-dim)", maxWidth: 700, lineHeight: 1.6, marginBottom: 36 }}>
                 Grundrisse und Ansichten aus Ihrem Bauantrag reichen – als PDF oder einfach als Foto vom Plan. Daraus zeigen wir das fertige Haus und jede Wohnung eingerichtet. Die Pläne kommen weiter von Ihrem Architekten – wir machen daraus Bilder, die Käufer verstehen.
               </p>
+              {/* Dasselbe Erklärvideo wie in der Anzeige (Reel 17), damit Besucher hier wiederfinden, was sie
+                  angeklickt haben (Marvin, 02.12.2026). Mit Ton, deshalb startet es erst auf Klick. */}
+              <div className="grid gap-8 md:grid-cols-[minmax(0,330px)_1fr] items-center" style={{ marginBottom: 44 }}>
+                <figure style={{ width: "100%", maxWidth: 330, margin: "0 auto" }}>
+                  <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: "9 / 16", background: "#141414", border: "1px solid var(--hairline)" }}>
+                    <video
+                      src="/assets/immobilien/de/erklaervideo.mp4"
+                      poster="/assets/immobilien/de/erklaervideo.jpg"
+                      controls
+                      playsInline
+                      preload="none"
+                      className="absolute inset-0 w-full h-full object-cover"
+                      aria-label="Erklärvideo: Aus Bauplänen wird das fertige Haus"
+                    />
+                  </div>
+                  <figcaption className="mono" style={{ fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--warm-grey-faint)", marginTop: 10, textAlign: "center" }}>
+                    Erklärvideo · 35 Sekunden · mit Ton · Beispielprojekt, KI-Visualisierung
+                  </figcaption>
+                </figure>
+                <div>
+                  <h3 style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.6rem)", marginBottom: 18 }}>In 35 Sekunden: Das machen wir aus Ihren Plänen.</h3>
+                  <ol className="grid gap-3.5" style={{ marginBottom: 26 }}>
+                    {ABLAUF.map((a, i) => (
+                      <li key={a.titel} className="flex gap-3.5">
+                        <span className="mono shrink-0 inline-flex items-center justify-center rounded-full" style={{ width: 28, height: 28, background: "var(--amber)", color: "#12141a", fontSize: 13, fontWeight: 700 }}>
+                          {i + 1}
+                        </span>
+                        <span style={{ lineHeight: 1.5 }}>
+                          <strong style={{ color: "var(--warm-grey)" }}>{a.titel}</strong>
+                          <span style={{ color: "var(--warm-grey-dim)" }}> – {a.text}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="flex flex-wrap gap-3">
+                    <AnfrageKnopf text="Pläne schicken – erstes Objekt geschenkt" />
+                    <WhatsAppKnopf nachricht={WHATSAPP_TEXT} quelle="Bauträger DE: Erklärvideo" />
+                  </div>
+                </div>
+              </div>
               {/* Gleicher Vergleich wie im Voiceover von Reel 16 („Früher hieß das …“), das auf #plaene landet */}
               <div className="grid gap-4 md:grid-cols-2" style={{ marginBottom: 40 }}>
                 <div className="rounded-xl p-6" style={{ border: "1px solid var(--hairline)", background: "var(--near-black-2)" }}>
@@ -384,6 +435,7 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
         rolle="Bauträger / Bauunternehmen"
         objektBeispiel={m.objektBeispiel}
         auswahl={["zeitraffer", "einrichtung", "rundgang", "projektseite", "anzeigen", "rundflug"]}
+        whatsapp={markt === "de" ? WHATSAPP_TEXT : undefined}
       />
 
       <Fragen
