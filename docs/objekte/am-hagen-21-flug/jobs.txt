@@ -18,3 +18,16 @@ w4c 6784d6d4-85ef-4e00-a97b-a257abef1878 glas->balkon
 w5a 12bc49e7-68a3-497f-a868-ff5e2c664fa9 flur->wohnen
 w5b adabf1ab-e376-4beb-8565-8ff338b7b1e6 wohnen->essen
 w5c 3e88885f-8ced-4b4c-9330-6f9c0c59ad34 essen->terrasse
+# 02.12. nach Umfärbung: W4 neu (ersetzen w4a/w4b/w4c oben)
+w4a b5c34bc4-034d-4869-9ab4-b78edd4b7abf flur->wohnen
+w4b dfdd2922-c696-48ee-9b82-5bdd94bdb141 wohnen->glas
+w4c 5bb80c0b-03c7-4149-9528-ae5d18f8c5df glas->balkon
+# 02.12. Haupträume als echte Kamerafahrt (nur start_image): ersetzen die Standbild-Kapitel gleichen Namens
+w1-schlafen 2dc8459a-087b-4f50-ad2a-8e08fd15778e
+w2-schlafen 02b96765-8621-4f95-a1b0-039610bd5dee
+w3-schlafen 76235f13-cad1-46f5-834d-39aff26369c7
+w4-schlafen ac1180b3-7441-4bfe-abc1-aaddbb320940
+w5-schlafen a9a71cf4-0755-4a8f-b3f2-50fc45b68bb1
+w4-kueche c48e9169-c7f8-4d75-9959-3e42bdba0619
+w5-kueche c0f3dc29-8e13-44cc-a2a9-11ad25c20051
+w3-wohnen 2b2df1db-cc46-4873-896a-a225241d3dee
