@@ -251,7 +251,7 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
                     />
                   </div>
                   <figcaption className="mono" style={{ fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--warm-grey-faint)", marginTop: 10, textAlign: "center" }}>
-                    Erklärvideo · 35 Sekunden · mit Ton · Beispielprojekt, KI-Visualisierung
+                    Erklärvideo · 35 Sekunden · mit Ton · Beispiele, KI-Visualisierung
                   </figcaption>
                 </figure>
                 <div>
