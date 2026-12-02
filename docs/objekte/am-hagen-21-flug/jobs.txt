@@ -34,3 +34,39 @@ w3-wohnen 2b2df1db-cc46-4873-896a-a225241d3dee
 # 02.12. überall Tageslicht: w2-balkon (Bild 08485651-17e5-44f2-b038-18872bf6a788), w5-terrasse (Bild 220b9242-b4c8-41d5-98a6-d097b3e94a1e); Clips neu:
 w2c 20c1abb3-807b-4a9a-8252-28d07969506d glas->balkon (Tag)
 w5c 18426433-c487-406e-8025-fbbbf932cea9 essen->terrasse (Tag)
+# 02.12. neuer Ausblick nach Marvins Fotos (blick3): 15 Clips neu, ersetzen alle gleichnamigen oben
+w2a 55b1929e-5de4-4432-b1aa-cad1d4116aa0
+w2b 1cb144b0-324f-484c-a05c-0ab96cecdfd7
+w2c 8f1e1520-d382-49c4-b659-0f2dbcd3ef57
+w3a 2ba35470-08a9-454d-a5e6-45862d455e57
+w3b 3e99c1f5-6d36-4c03-adec-950e2910b32c
+w1a 26c2f75b-ad46-47a9-92ad-f1faacae9c45
+w1b 2e0b0b92-80da-483c-a791-f0c2c49e71de
+w1c 147767c0-88e0-4d88-8ac1-34f15864b778
+w1d f7329501-28fb-402b-b884-314e71319954
+w4a f1d8d1b0-77ee-4cc3-b27d-8d71ff75431b
+w4b 6126294a-0f2d-4391-bcdf-52d201ca77f0
+w4c 1f51570a-1996-406e-b035-d30617e5b7b0
+w5a aa774b6f-ce94-4f87-b815-320b02d82ad3
+w5b 25a91b59-89a1-4ba6-a194-4835a4be14a3
+w5c ae550fc8-bd3d-418a-af2b-64c400c084eb
+# Bilder mit neuem Ausblick (Bild-Jobs):
+w1-wohnen 9b5bc4c1-e3a9-4a17-9aeb-8219a182d731
+w1-glas 5db59787-8c2a-4ce6-8d03-74ff8c5f16ba
+w1-kochen bcb93c51-109e-414c-b384-28bc8987e7c0
+w1-terrasse ee7c3456-a27f-43f0-9db6-8b02373b1280
+w1-kind1 a08ff389-fab6-4f96-889e-34223b4c56e2
+w2-wohnen 854b268d-f40b-4e0d-81de-db9cb261a0ff
+w2-glas 5f091c78-98e9-49ee-b382-e588ac09fe46
+w2-essen 748390e8-acba-4567-8fef-4b59e87073aa
+w2-balkon 02cd4a17-9bfe-4ac5-ba10-83b91e1528bc
+w3-arbeiten b2c2fb8e-30b5-44db-953e-57af297e5a77
+w3-balkon e12b4bb9-fa89-45a9-a491-02d1eca10e20
+w4-wohnen d7b6e6c7-1e33-4a92-9b4a-1cba37f80805
+w4-essen bc5b470e-7410-44f1-8447-0cdcd2852f16
+w4-balkon 2ce9df9e-b979-4977-8eda-e5600b422fcf
+w4-kind2 e1728941-9776-469d-bd47-ff94acdc8fab
+w5-wohnen 95b843f5-bed5-41ac-98a8-281ab75ccf54
+w5-essen 93482ae8-3f57-4c98-994b-c4185715b24a
+w5-terrasse 5004411d-a564-466b-9227-292b08831c34
+w4-glas 9f08e14f-de81-4978-b7db-0a62051e9d6d

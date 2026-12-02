@@ -115,7 +115,8 @@ a{color:inherit}
 
   const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const N = KAPITEL.length;
-  const LAENGE = KAPITEL.map((k) => Math.max(0.45, k.n / 42));
+  const HALT = 0.55; // so lange (in Einheiten) bleibt der Flug vor einer Glasfront stehen (Kapitel mit h: 1)
+  const LAENGE = KAPITEL.map((k) => Math.max(0.45, k.n / 42) + (k.h ? HALT : 0));
   const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
   const SUMME = GRENZE[N];
   document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));
@@ -186,7 +187,8 @@ a{color:inherit}
     const r = bahn.getBoundingClientRect(), gesamt = bahn.offsetHeight - innerHeight;
     const p = Math.min(Math.max(-r.top / gesamt, 0), 0.99999), u = p * SUMME;
     let i = 0; while (i < N - 1 && u >= GRENZE[i + 1]) i++;
-    const t = (u - GRENZE[i]) / LAENGE[i];
+    const fahrt = LAENGE[i] - (KAPITEL[i].h ? HALT : 0);
+    const t = Math.min((u - GRENZE[i]) / fahrt, 1);
     if (i !== zuletzt) {
       const k = KAPITEL[i];
       sOben.textContent = k.o; sUnten.textContent = k.u;
@@ -200,7 +202,7 @@ a{color:inherit}
       maleKapitel(i, 0, glatt(x / BLENDE));
     } else {
       // nach einer Überblendung läuft das Kapitel erst danach los
-      const t2 = k.s && i > 0 ? (x - BLENDE) / (LAENGE[i] - BLENDE) : t;
+      const t2 = k.s && i > 0 ? Math.min((x - BLENDE) / (fahrt - BLENDE), 1) : t;
       maleKapitel(i, t2);
     }
     balken.style.width = `${(p * 100).toFixed(2)}%`;
