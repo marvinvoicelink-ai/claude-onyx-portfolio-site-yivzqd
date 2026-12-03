@@ -117,3 +117,4 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Ali darf alle Bilder verwenden. ONYX darf die Seite als Referenz benutzen.
 - Seite bleibt noindex, bis Marvin sagt, dass sie öffentlich auffindbar sein soll.
 - Danach offen: Rechnung (Vertriebs-Chat; Steuersatz im CRM klären), Leitfaden für Bauträger-Objekte (Drive, ONYX Studio), zwei weitere Objekte von Ali.
+- Marvin 03.12.: Übergabetermin mit Ali am Montag (07.12.2026), dort auch Zahlung. Danach entscheidet Ali über Objekt 2. Der Bau-Zeitraffer am Anfang der Seite war bewusst ein Extra, um ihn bei den nächsten Objekten als eigenen Posten zu verkaufen.
