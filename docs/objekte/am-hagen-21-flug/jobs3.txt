@@ -28,3 +28,5 @@ w4a a4d11df0-beb5-4205-8fb5-377ea0989fce flur(neu)->wohnen
 w2a 21074c8f-c78e-4a70-9f5e-e6929c022441 | w1a e11d4dd6-1fe9-4d56-87a9-1369464f580b | w4-essen 2e2515a3-706b-48c5-89a1-9e8b5609db52
 bild aufbau-leer cb4ca48d-21f0-4413-bead-55738d550961 | aufbau-rohbau ed2f80d5-63c8-41ad-961b-e62380b0f391 (aus Sued-Keyframe 69883fb3)
 aufbau1 556911a6-9044-4292-bc3d-2b39cbc8a270 leer->rohbau | aufbau2 7b2e0068-b393-47ed-abbc-3b5dd663e20d rohbau->fertig
+bild w5-arbeiten 7cdaaa90-8a6f-44f0-b7bc-0553b65ddf61 | w5-bad 01ca9ef5-b5ee-4ab0-8a2c-7145beb56321 | w1-elternbad 9e4be808-43e9-49e5-9dc7-b2a26b374a1b (neuer Ausblick, Tag)
+bild w3-bad 7616eb16-a50e-478c-9351-25d717eeec20 (w1-elternbad 9e4be808 NICHT verwendet, Original war in Ordnung)
