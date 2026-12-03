@@ -101,3 +101,4 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Hinweis: Auf dem Grundstück steht heute ein Altbau; das leere Baufeld ist KI-Visualisierung.
 - Nachtrag 03.12.: Sprungleiste und Abspielen-Knopf auf Marvins Wunsch ausgeblendet (CSS in der Vorlage, Elemente bleiben im HTML). Sichtbar sind nur noch das kleine Schild und der KI-Hinweis.
 - Schlussprüfung 03.12. (alle 53 Kapitel als Übersicht): Arbeiten W5, Bad W5 und Bad W3 zeigten noch den alten dunstigen Ausblick mit tiefer Sonne → neu mit Talblick bei Tag.
+- Nachtrag 03.12.: Sprungleiste auf Marvins Wunsch wieder eingeblendet (kleiner), Abspielen-Knopf bleibt aus. Alle sechs Sprünge getestet (Desktop + iPhone).

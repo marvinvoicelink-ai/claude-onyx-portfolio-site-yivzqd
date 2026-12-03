@@ -34,14 +34,14 @@ a{color:inherit}
 
 .glas{background:rgba(255,255,255,.82);border:1px solid var(--linie);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   box-shadow:0 6px 22px rgba(38,48,42,.12)}
-/* Marvin 03.12.: nur das Objekt – Sprungleiste und Abspielen-Knopf ausgeblendet */
-.wahl,.spiel{display:none !important}
+/* Marvin 03.12.: nur das Objekt – Abspielen-Knopf ausgeblendet, Sprungleiste klein */
+.spiel{display:none !important}
 .marke{display:none;position:absolute;left:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;border-radius:14px;padding:9px 14px 8px;
   font:600 20px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
 .marke small{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--tinte-2);margin-top:3px}
 
 .wahl{position:absolute;right:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;display:flex;gap:4px;border-radius:999px;padding:4px;margin:0;list-style:none}
-.wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 13px;font:600 12.5px/1 var(--sans);letter-spacing:.02em;color:var(--tinte-2);transition:background .25s,color .25s;white-space:nowrap}
+.wahl button{all:unset;cursor:pointer;border-radius:999px;padding:6px 11px;font:600 11.5px/1 var(--sans);letter-spacing:.02em;color:var(--tinte-2);transition:background .25s,color .25s;white-space:nowrap}
 .wahl button:hover{color:var(--tinte)}
 .wahl button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
 .wahl button[aria-current="true"]{background:var(--gruen);color:#fff}
@@ -72,7 +72,7 @@ a{color:inherit}
   .marke{display:none}
   .wahl{left:var(--rand);justify-content:space-between}
   .ki-lang{display:none}
-  .wahl button{padding:8px 10px;font-size:12px}
+  .wahl button{padding:7px 10px;font-size:11.5px}
   .wahl .lang{display:none}.wahl .kurz{display:inline}
   .unten{flex-direction:column;align-items:flex-start;gap:8px}
   .rechts{flex-direction:row;align-items:center}
