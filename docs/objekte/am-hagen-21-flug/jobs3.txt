@@ -15,3 +15,12 @@ w5b 25a91b59-89a1-4ba6-a194-4835a4be14a3
 w5c ae550fc8-bd3d-418a-af2b-64c400c084eb
 w2c d3d9d71b-6e1a-4ed2-b96f-2541078ba534 balkon mit Glasgelaender (nur start_image 9c007840)
 bild w2-balkon 9c007840-1458-49b9-98c2-36528bfd4348 | w5-flur 89872973-9d55-42d1-92a1-d3ddbca3cbed | w2-flur 3a7fdf8e-45b8-4334-beba-7998fb78b2cd
+# 03.12. Rundfahrt-Ausbau (459 Credits geladen)
+bild w1-flur d3f6a652-3315-49cc-af3b-128ec9bbf2ad | w4-flur 36b69b31-d93a-4ebf-bc6a-98efcd26583b | w3-flur afb5eb4d-227c-463a-bff2-02fede649e7d
+w2a b45be137-5582-4765-91c0-7cacbeeaa912 flur(neu)->wohnen
+w5a e3098fa5-dfa4-4860-8d28-fc42a6189a7b flur(neu)->wohnen
+w2-essen b5a774c1-867e-4427-aa18-86df2f19538d nur start
+w4-essen ab4acf3c-f155-4d38-9913-50aff91f96a9 nur start
+w1a d4cb8410-50c1-4935-ad0d-e29d39c6a62d flur(neu)->kochen
+w3a e9d063d1-320c-45a1-acfb-a0432827111a flur(neu)->arbeiten
+w4a a4d11df0-beb5-4205-8fb5-377ea0989fce flur(neu)->wohnen

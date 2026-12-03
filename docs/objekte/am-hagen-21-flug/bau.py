@@ -18,8 +18,9 @@ K = [
  ("x3", 0, "Das Haus", "Dach mit Photovoltaik", "clip", 0),
  ("x4", 0, "Das Haus", "Straßenseite", "clip", 0),
  ("x5", 1, W[1], "Eingang", "clip", 0),
- ("w2-flur", 1, W[1], "Flur", "w2-flur", 1),
- ("w2-essen", 1, W[1], "Essplatz", "w2-essen", 1),
+ ("w2a", 1, W[1], "Flur", "clip", 1),
+ ("w2a2", 1, W[1], "Wohnen · Essen · Kochen", "clip", 1),
+ ("w2-essen", 1, W[1], "Essplatz", "clip", 1),
  ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
  ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
  ("w2-kind", 1, W[1], "Kind", "w2-kind", 1),
@@ -35,7 +36,7 @@ K = [
  ("w3b", 2, W[2], "Balkon", "clip", 1),
 
  ("w1a", 3, W[3], "Flur", "clip", 1),
- ("w1b", 3, W[3], "Kochen · Essen · Wohnen", "clip", 0),
+ ("w1b", 3, W[3], "Kochen · Essen · Wohnen", "clip", 1),
  ("w1-schlafen", 3, W[3], "Schlafen", "clip", 1),
  ("w1-elternbad", 3, W[3], "Elternbad", "w1-elternbad", 1),
  ("w1-kind1", 3, W[3], "Kind 1", "w1-kind1", 1),
@@ -45,7 +46,7 @@ K = [
  ("w1d", 3, W[3], "Terrasse", "clip", 0),
 
  ("w4a", 4, W[4], "Flur", "clip", 1),
- ("w4-essen", 4, W[4], "Essplatz", "w4-essen", 1),
+ ("w4-essen", 4, W[4], "Essplatz", "clip", 1),
  ("w4-kueche", 4, W[4], "Küche", "clip", 1),
  ("w4-schlafen", 4, W[4], "Schlafen", "clip", 1),
  ("w4-elternbad", 4, W[4], "Elternbad", "w4-elternbad", 1),
@@ -57,8 +58,7 @@ K = [
  ("w4b", 4, W[4], "Glasfront zum Tal", "clip", 1),
  ("w4c", 4, W[4], "Balkon", "clip", 0),
 
- ("w5-flur", 5, W[5], "Flur", "w5-flur", 1),
- ("w5a", 5, W[5], "Wohnen", "clip", 1),
+ ("w5a", 5, W[5], "Flur", "clip", 1),
  ("w5-kueche", 5, W[5], "Kochen", "clip", 1),
  ("w5-schlafen", 5, W[5], "Schlafen", "clip", 1),
  ("w5-elternbad", 5, W[5], "Elternbad", "w5-elternbad", 1),
@@ -75,7 +75,7 @@ HALT = {"w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x1": (4.9, 6.6), "w5a": (2.0, 6.6), "w3a": (0, 2.9), "w3-wohnen": (0, 3.6)}
+TRIM = {"x1": (4.9, 6.6), "w2a": (0, 2.9), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.9), "w3-wohnen": (0, 3.6)}
 
 def still(bild, out):
     return STILL_N

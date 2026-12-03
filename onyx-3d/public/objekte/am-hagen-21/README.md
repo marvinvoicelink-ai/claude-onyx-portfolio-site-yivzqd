@@ -88,3 +88,8 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Live-Stand (Fahrten x3/x4) zeigt das Band bereits durchgehend. Marvin: nichts erneuern, solange es dem Plan entspricht.
 - Offen bei Ali: Band als Glasgeländer (so gerendert) oder geschlossene Brüstung (so im Plan gezeichnet)? Vor neuen Außenfahrten klären.
 - Marvin lädt am 03.12. Higgsfield-Credits auf (Empfehlung 300–400). Dann: Planabweichungen außen, Flur-Fahrten für alle 5 Wohnungen, durchgehende Fahrten statt Überblendungen.
+
+## 03.12.2026: Rundfahrt innen ausgebaut (459 Credits geladen)
+- Flurbilder W1, W3, W4 mit neuem Talblick; alle fünf Flure sind wieder echte Fahrten vom Eingang in den Wohnraum (w1a–w5a neu). W3, W4, W5 laufen ohne Schnitt; W2 springt bei 3,3 s (zwei Kapitel w2a 0–2,9 s und w2a2 ab 3,7 s mit Überblendung), W1 bei 4,2 s (0–3,9 s, dann Überblendung in w1b).
+- Essplatz W2 und W4 sind jetzt Kamerafahrten (W2 nur 0–3,8 s, danach wächst eine Pflanze ins Bild).
+- Außen noch unverändert: wartet auf Alis Antwort Glasgeländer oder geschlossene Brüstung.
