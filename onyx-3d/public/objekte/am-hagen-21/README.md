@@ -93,3 +93,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Flurbilder W1, W3, W4 mit neuem Talblick; alle fünf Flure sind wieder echte Fahrten vom Eingang in den Wohnraum (w1a–w5a neu). W3, W4, W5 laufen ohne Schnitt; W2 springt bei 3,3 s (zwei Kapitel w2a 0–2,9 s und w2a2 ab 3,7 s mit Überblendung), W1 bei 4,2 s (0–3,9 s, dann Überblendung in w1b).
 - Essplatz W2 und W4 sind jetzt Kamerafahrten (W2 nur 0–3,8 s, danach wächst eine Pflanze ins Bild).
 - Außen noch unverändert: wartet auf Alis Antwort Glasgeländer oder geschlossene Brüstung.
+
+## 03.12.2026 mittags: Aufbau des Hauses am Anfang, Seite nur noch Objekt
+- Marvin: vor dem Drohnenflug soll das Haus „von 0“ entstehen, wie ein Zeitraffer, nur schneller. Umsetzung: aus dem Süd-Keyframe (69883fb3) zwei Bilder (leeres Baufeld cb4ca48d, Rohbau ed2f80d5), zwei Clips mit fester Kamera (aufbau1 leer→Rohbau, aufbau2 Rohbau→fertig). Reihenfolge: Talfoto → Aufbau → x2 … (x1 entfällt). Tempo 0,6 (`TEMPO` in bau.py), Handy-Ausschnitt aufs Haus (`CX`, drittes Argument von frames2.sh).
+- Marvin: „Auf der Seite soll wirklich nur das Objekt sein“, höchstens klein Wohnung/m²/Raum. Schriftzug oben links ausgeblendet, Schild klein („Wohnung 2 · 160 m²“ + Raum), keine Geschossnamen mehr. Sprungleiste, Abspielen-Knopf und KI-Hinweis bleiben.
+- Flur W2 neu ohne Sprung (nur Startbild), Flur W1 neu (0–3,8 s), Essplatz W4 mit mehr Bewegung.
+- Hinweis: Auf dem Grundstück steht heute ein Altbau; das leere Baufeld ist KI-Visualisierung.

@@ -34,7 +34,7 @@ a{color:inherit}
 
 .glas{background:rgba(255,255,255,.82);border:1px solid var(--linie);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   box-shadow:0 6px 22px rgba(38,48,42,.12)}
-.marke{position:absolute;left:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;border-radius:14px;padding:9px 14px 8px;
+.marke{display:none;position:absolute;left:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:4;border-radius:14px;padding:9px 14px 8px;
   font:600 20px/1 var(--serif);letter-spacing:.02em;text-decoration:none}
 .marke small{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--tinte-2);margin-top:3px}
 
@@ -47,9 +47,10 @@ a{color:inherit}
 
 .unten{position:absolute;left:var(--rand);right:var(--rand);bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
 .unten > *{pointer-events:auto}
-.schild{border-radius:16px;padding:10px 16px 11px;transition:opacity .3s}
-.schild b{display:block;font:600 clamp(20px,2.6vw,28px)/1.1 var(--serif);letter-spacing:.01em}
-.schild span{display:block;font:600 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gruen);margin-bottom:3px}
+.schild{border-radius:12px;padding:7px 12px 8px;transition:opacity .3s}
+.schild b{display:block;font:500 13px/1.25 var(--sans);letter-spacing:.01em}
+.schild b:empty{display:none}
+.schild span{display:block;font:600 9.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gruen);margin-bottom:1px}
 .rechts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .ki{border-radius:999px;padding:6px 11px;font-size:10.5px;letter-spacing:.06em;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .ki i{width:6px;height:6px;border-radius:50%;background:var(--salbei);display:block}
@@ -116,7 +117,7 @@ a{color:inherit}
   const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const N = KAPITEL.length;
   const HALT = 0.55; // so lange (in Einheiten) bleibt der Flug vor einer Glasfront stehen (Kapitel mit h: 1)
-  const LAENGE = KAPITEL.map((k) => Math.max(0.45, k.n / 42) + (k.h ? HALT : 0));
+  const LAENGE = KAPITEL.map((k) => Math.max(0.45, (k.n / 42) * (k.t || 1)) + (k.h ? HALT : 0));
   const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
   const SUMME = GRENZE[N];
   document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));

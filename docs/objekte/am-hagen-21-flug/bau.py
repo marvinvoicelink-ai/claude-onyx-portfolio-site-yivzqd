@@ -7,16 +7,17 @@ S = os.path.dirname(os.path.abspath(__file__))
 Z = "/home/user/claude-onyx-portfolio-site-yivzqd/onyx-3d/public/objekte/am-hagen-21"
 
 GRUPPEN = [("Haus", "Haus"), ("Wohnung 2", "W2"), ("Wohnung 3", "W3"), ("Wohnung 1", "W1"), ("Wohnung 4", "W4"), ("Wohnung 5", "W5")]
-W = {1: "Wohnung 2 · Erdgeschoss · 160 m²", 2: "Wohnung 3 · Erdgeschoss · 129 m²", 3: "Wohnung 1 · Gartengeschoss · 197 m²",
-     4: "Wohnung 4 · Obergeschoss · 261 m²", 5: "Wohnung 5 · Penthouse · 238 m²"}
+W = {1: "Wohnung 2 · 160 m²", 2: "Wohnung 3 · 129 m²", 3: "Wohnung 1 · 197 m²",
+     4: "Wohnung 4 · 261 m²", 5: "Wohnung 5 · 238 m²"}
 
 # (id, gruppe, oben, unten, quelle, schnitt)   quelle: "clip" oder Bildname in img/r
 K = [
- ("tal", 0, "Gevelsberg · Originalfoto vom Grundstück", "Am Hagen 21", "tal-original", 0),
- ("x1", 0, "Das Haus", "Talseite", "clip", 1),
- ("x2", 0, "Das Haus", "Talseite", "clip", 0),
- ("x3", 0, "Das Haus", "Dach mit Photovoltaik", "clip", 0),
- ("x4", 0, "Das Haus", "Straßenseite", "clip", 0),
+ ("tal", 0, "Am Hagen 21 · Gevelsberg", "Originalfoto vom Grundstück", "tal-original", 0),
+ ("aufbau1", 0, "Am Hagen 21", "", "clip", 1),
+ ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
+ ("x2", 0, "Am Hagen 21", "", "clip", 0),
+ ("x3", 0, "Am Hagen 21", "", "clip", 0),
+ ("x4", 0, "Am Hagen 21", "", "clip", 0),
  ("x5", 1, W[1], "Eingang", "clip", 0),
  ("w2a", 1, W[1], "Flur", "clip", 1),
  ("w2a2", 1, W[1], "Wohnen · Essen · Kochen", "clip", 1),
@@ -75,7 +76,11 @@ HALT = {"w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x1": (4.9, 6.6), "w2a": (0, 2.9), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.9), "w3-wohnen": (0, 3.6)}
+TRIM = {"x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+
+# Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
+CX = {"aufbau1": 0.65, "aufbau2": 0.65}
+TEMPO = {"aufbau1": 0.6, "aufbau2": 0.6}
 
 def still(bild, out):
     return STILL_N
@@ -86,7 +91,7 @@ def clip(cid, out):
     if cid in TRIM:
         a, b = TRIM[cid]; v2 = f"{S}/clips/{cid}-schnitt.mp4"
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-i", v, "-t", str(b - a), "-an", "-c:v", "libx264", "-crf", "12", v2]); v = v2
-    r = subprocess.check_output(["bash", f"{S}/frames2.sh", v, out]).decode()
+    r = subprocess.check_output(["bash", f"{S}/frames2.sh", v, out, str(CX.get(cid, 0.5))]).decode()
     return len(os.listdir(f"{out}/d"))
 
 nur = None
@@ -102,6 +107,7 @@ for cid, g, o, u, q, s in K:
     e = {"id": cid, "n": n, "g": g, "o": o, "u": u, "s": s}
     if q != "clip": e["b"] = q
     if cid in HALT: e["h"] = 1
+    if cid in TEMPO: e["t"] = TEMPO[cid]
     kap.append(e)
 if kap: kap[0]["s"] = 0
 # alte Kapitelordner, die nicht mehr gebraucht werden, melden (nicht löschen)

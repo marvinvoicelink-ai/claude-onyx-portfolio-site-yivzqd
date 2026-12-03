@@ -24,3 +24,7 @@ w4-essen ab4acf3c-f155-4d38-9913-50aff91f96a9 nur start
 w1a d4cb8410-50c1-4935-ad0d-e29d39c6a62d flur(neu)->kochen
 w3a e9d063d1-320c-45a1-acfb-a0432827111a flur(neu)->arbeiten
 w4a a4d11df0-beb5-4205-8fb5-377ea0989fce flur(neu)->wohnen
+# 03.12. Nachbesserung (nur start_image)
+w2a 21074c8f-c78e-4a70-9f5e-e6929c022441 | w1a e11d4dd6-1fe9-4d56-87a9-1369464f580b | w4-essen 2e2515a3-706b-48c5-89a1-9e8b5609db52
+bild aufbau-leer cb4ca48d-21f0-4413-bead-55738d550961 | aufbau-rohbau ed2f80d5-63c8-41ad-961b-e62380b0f391 (aus Sued-Keyframe 69883fb3)
+aufbau1 556911a6-9044-4292-bc3d-2b39cbc8a270 leer->rohbau | aufbau2 7b2e0068-b393-47ed-abbc-3b5dd663e20d rohbau->fertig
