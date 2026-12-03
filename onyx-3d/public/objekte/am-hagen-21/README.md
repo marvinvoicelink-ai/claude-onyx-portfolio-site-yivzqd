@@ -110,3 +110,10 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Wichtig: Die Pläne heißen „Umbau und Erweiterung eines Wohnhauses“ (orange architektur, Plan 4023, 23.11.2026; Legende Neu/Abriss, gestricheltes altes Satteldach). Der Altbau wird also nicht komplett abgerissen. Der Zeitraffer mit Komplettabriss (aufbau0 + aufbau1) wurde deshalb ersetzt durch aufbau01 (Job b23eb734): Altbau wird eingerüstet, Dach kommt runter, Neubau wächst um den Bestand. Danach aufbau2 (Rohbau → fertig). Alte Clips liegen noch in scratchpad/flug/clips.
 - Südansicht gegen Plan geprüft: Geschosse, Fensterraster, Garagen, Carport, Terrassenstaffelung stimmen. Kleine Abweichungen (oberstes Balkonband läuft rechts etwas weiter, links mehr Stützen als gezeichnet) bleiben, Neurendern lohnt nicht.
 - Marvin: „Es muss perfekt sein, damit er weitere Immobilien bei uns bucht, für einen höheren Preis.“
+
+## 03.12.2026: Rückmeldung Ali (über Marvin) – inhaltlich abgenommen
+- Der Altbau wird saniert, der Neubau laut Plan wird an den Altbau angebaut, sodass ein einheitliches Objekt entsteht – „so wie du es schon gemacht hast“. Der Anfang (aufbau01 + aufbau2) bleibt so.
+- Glasgeländer und Wohnflächen stimmen. Der Einrichtungsstil gefällt ihm.
+- Ali darf alle Bilder verwenden. ONYX darf die Seite als Referenz benutzen.
+- Seite bleibt noindex, bis Marvin sagt, dass sie öffentlich auffindbar sein soll.
+- Danach offen: Rechnung (Vertriebs-Chat; Steuersatz im CRM klären), Leitfaden für Bauträger-Objekte (Drive, ONYX Studio), zwei weitere Objekte von Ali.
