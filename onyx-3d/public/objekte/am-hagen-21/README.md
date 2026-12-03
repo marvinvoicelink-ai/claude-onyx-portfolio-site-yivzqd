@@ -99,3 +99,4 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Marvin: „Auf der Seite soll wirklich nur das Objekt sein“, höchstens klein Wohnung/m²/Raum. Schriftzug oben links ausgeblendet, Schild klein („Wohnung 2 · 160 m²“ + Raum), keine Geschossnamen mehr. Sprungleiste, Abspielen-Knopf und KI-Hinweis bleiben.
 - Flur W2 neu ohne Sprung (nur Startbild), Flur W1 neu (0–3,8 s), Essplatz W4 mit mehr Bewegung.
 - Hinweis: Auf dem Grundstück steht heute ein Altbau; das leere Baufeld ist KI-Visualisierung.
+- Nachtrag 03.12.: Sprungleiste und Abspielen-Knopf auf Marvins Wunsch ausgeblendet (CSS in der Vorlage, Elemente bleiben im HTML). Sichtbar sind nur noch das kleine Schild und der KI-Hinweis.
