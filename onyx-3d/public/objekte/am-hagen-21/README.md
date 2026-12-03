@@ -104,3 +104,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Nachtrag 03.12.: Sprungleiste auf Marvins Wunsch wieder eingeblendet (kleiner), Abspielen-Knopf bleibt aus. Alle sechs Sprünge getestet (Desktop + iPhone).
 - Nachtrag 03.12.: Auf Marvins Wunsch beginnt der Aufbau mit dem heutigen Altbau: Bild aus dem Baufeld-Bild + zwei echten Fotos des Altbaus (ca190a6d), Clip aufbau0 Altbau→Baufeld (Abriss, Job 031e73b0), dann aufbau1/aufbau2 wie bisher. Am Ende steht nur das neue Haus.
 - Marvin 03.12.: Ali Oduncu ist weiterhin Geschäftsführer der Grünovia GmbH (die Meldung aus Registerauskunftsseiten trifft laut Marvin nicht zu). Freigabe und Referenz-Erlaubnis kommen also von ihm. Fragen an Ali (Geländer Glas/Brüstung, Flächen, Einrichtungsstil, Planabweichungen, Freigabe + Referenz) hat Marvin als WhatsApp-Entwurf erhalten; Antwort steht aus.
+
+## 03.12.2026 nachmittags: Antwort Ali, Anfang korrigiert auf „Umbau und Erweiterung“
+- Ali (über Marvin): Glasgeländer stimmen, Wohnflächen stimmen. Offen von ihm: Einrichtungsstil, sonstige Auffälligkeiten, Freigabe der Bilder, Erlaubnis als Referenz.
+- Wichtig: Die Pläne heißen „Umbau und Erweiterung eines Wohnhauses“ (orange architektur, Plan 4023, 23.11.2026; Legende Neu/Abriss, gestricheltes altes Satteldach). Der Altbau wird also nicht komplett abgerissen. Der Zeitraffer mit Komplettabriss (aufbau0 + aufbau1) wurde deshalb ersetzt durch aufbau01 (Job b23eb734): Altbau wird eingerüstet, Dach kommt runter, Neubau wächst um den Bestand. Danach aufbau2 (Rohbau → fertig). Alte Clips liegen noch in scratchpad/flug/clips.
+- Südansicht gegen Plan geprüft: Geschosse, Fensterraster, Garagen, Carport, Terrassenstaffelung stimmen. Kleine Abweichungen (oberstes Balkonband läuft rechts etwas weiter, links mehr Stützen als gezeichnet) bleiben, Neurendern lohnt nicht.
+- Marvin: „Es muss perfekt sein, damit er weitere Immobilien bei uns bucht, für einen höheren Preis.“

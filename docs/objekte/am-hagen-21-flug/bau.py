@@ -13,8 +13,7 @@ W = {1: "Wohnung 2 · 160 m²", 2: "Wohnung 3 · 129 m²", 3: "Wohnung 1 · 197 
 # (id, gruppe, oben, unten, quelle, schnitt)   quelle: "clip" oder Bildname in img/r
 K = [
  ("tal", 0, "Am Hagen 21 · Gevelsberg", "Originalfoto vom Grundstück", "tal-original", 0),
- ("aufbau0", 0, "Am Hagen 21", "", "clip", 1),
- ("aufbau1", 0, "Am Hagen 21", "", "clip", 0),
+ ("aufbau01", 0, "Am Hagen 21", "", "clip", 1),
  ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
  ("x2", 0, "Am Hagen 21", "", "clip", 0),
  ("x3", 0, "Am Hagen 21", "", "clip", 0),
@@ -80,8 +79,8 @@ STILL_N, ZOOM = 22, 0.09
 TRIM = {"x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
-CX = {"aufbau0": 0.65, "aufbau1": 0.65, "aufbau2": 0.65}
-TEMPO = {"aufbau0": 0.6, "aufbau1": 0.6, "aufbau2": 0.6}
+CX = {"aufbau01": 0.65, "aufbau2": 0.65}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6}
 
 def still(bild, out):
     return STILL_N
