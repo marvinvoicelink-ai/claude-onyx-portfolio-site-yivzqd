@@ -30,3 +30,5 @@ bild aufbau-leer cb4ca48d-21f0-4413-bead-55738d550961 | aufbau-rohbau ed2f80d5-6
 aufbau1 556911a6-9044-4292-bc3d-2b39cbc8a270 leer->rohbau | aufbau2 7b2e0068-b393-47ed-abbc-3b5dd663e20d rohbau->fertig
 bild w5-arbeiten 7cdaaa90-8a6f-44f0-b7bc-0553b65ddf61 | w5-bad 01ca9ef5-b5ee-4ab0-8a2c-7145beb56321 | w1-elternbad 9e4be808-43e9-49e5-9dc7-b2a26b374a1b (neuer Ausblick, Tag)
 bild w3-bad 7616eb16-a50e-478c-9351-25d717eeec20 (w1-elternbad 9e4be808 NICHT verwendet, Original war in Ordnung)
+bild aufbau-altbau ca190a6d-c69f-4ca3-999f-b9df624043bf (aus leer cb4ca48d + echte Altbau-Fotos b2ffe4c1, 5105f86a)
+aufbau0 031e73b0-b2a5-42f8-a95f-ae5684c2dc55 altbau->leer (Abriss)

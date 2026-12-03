@@ -102,3 +102,4 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Nachtrag 03.12.: Sprungleiste und Abspielen-Knopf auf Marvins Wunsch ausgeblendet (CSS in der Vorlage, Elemente bleiben im HTML). Sichtbar sind nur noch das kleine Schild und der KI-Hinweis.
 - Schlussprüfung 03.12. (alle 53 Kapitel als Übersicht): Arbeiten W5, Bad W5 und Bad W3 zeigten noch den alten dunstigen Ausblick mit tiefer Sonne → neu mit Talblick bei Tag.
 - Nachtrag 03.12.: Sprungleiste auf Marvins Wunsch wieder eingeblendet (kleiner), Abspielen-Knopf bleibt aus. Alle sechs Sprünge getestet (Desktop + iPhone).
+- Nachtrag 03.12.: Auf Marvins Wunsch beginnt der Aufbau mit dem heutigen Altbau: Bild aus dem Baufeld-Bild + zwei echten Fotos des Altbaus (ca190a6d), Clip aufbau0 Altbau→Baufeld (Abriss, Job 031e73b0), dann aufbau1/aufbau2 wie bisher. Am Ende steht nur das neue Haus.
