@@ -133,3 +133,4 @@ Vor dem Einbauen jedes Bilds/Clips:
   - Scrollweg je Bild n/22 (vorher n/30), Standbilder mindestens 1,0 Einheit; W5-Wohnzimmer zusätzlich Tempo 1,3.
   - Desktop (Maus/Trackpad): Scroll-Bremse, höchstens 0,4 Einheiten/s, Ziel läuft max. 1,5 Einheiten voraus. Gemessen bei schnellem Dauerscrollen: Standbild ca. 2,5 s, Kamerafahrt ca. 5 s, lange Wohnzimmerfahrt ca. 8–9 s. Handy unverändert (natürliches Wischen).
   - Browser-Cache: Bilder werden 7 Tage gecacht (vercel.json). Bildpfade tragen jetzt ?v=<Hash je Kapitel>, damit neu erzeugte Fahrten sofort geladen werden.
+- Nachtrag 04.12.: Drohnenflug langsamer (Marvin: Haus und Umgebung besser sehen). TEMPO x2 2,0, x3 2,0, x4 1,8, x5 1,3. Gemessen Desktop bei schnellem Scrollen: x2 ca. 10 s, x3 ca. 10 s, x4 ca. 9 s, x5 ca. 7 s.

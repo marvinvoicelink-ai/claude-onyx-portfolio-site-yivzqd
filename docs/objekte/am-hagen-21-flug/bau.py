@@ -75,7 +75,7 @@ TRIM = {"w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": 
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
-TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "x2": 2.0, "x3": 2.0, "x4": 1.8, "x5": 1.3}
 
 def still(bild, out):
     return STILL_N
