@@ -148,7 +148,7 @@ a{color:inherit}
   const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
   const SUMME = GRENZE[N];
   document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));
-  const BLENDE = 0.5; // Länge der Überblendung in Einheiten (Marvin 04.12.: weicher, Fahrt läuft weiter)
+  const BLENDE = 0.6; // Länge der Überblendung in Einheiten (Marvin 04.12.: weicher, Fahrt läuft weiter)
   let satz = innerWidth / innerHeight < 0.9 ? "m" : "d";
 
   /* Sprungleiste */
@@ -302,9 +302,9 @@ a{color:inherit}
     const k = KAPITEL[i], x = u - GRENZE[i];
     if (k.s && i > 0 && x < BLENDE) {
       // weiche Überblendung: das vorige Bild fährt langsam weiter (leichte Zufahrt), das neue läuft schon los
-      const v = x / BLENDE;
+      const v = x / BLENDE, w = glatt(glatt(v)); // sehr weicher Verlauf
       maleKapitel(i - 1, 1, 1, ruhig ? 1 : 1 + 0.05 * v);
-      maleKapitel(i, t, glatt(v));
+      maleKapitel(i, t, w, ruhig ? 1 : 1.035 - 0.035 * w); // neues Bild zieht sich beim Einblenden leicht zurecht
     } else {
       maleKapitel(i, t);
     }
@@ -316,20 +316,34 @@ a{color:inherit}
      Immobilienvideos ändern (Marvin 04.12., Referenz ca. 3 s pro Szene). Handy bleibt unverändert. */
   if (matchMedia("(pointer: fine)").matches && !ruhig) {
     const MAX = 0.4;   // höchstens so viele Einheiten pro Sekunde (Standbild = 1 Einheit ≈ 2,5 s)
-    const VORLAUF = 1.5; // so weit darf das Ziel vorauslaufen (Einheiten), dann rollt es nicht ewig nach
+    const VORLAUF = 0.22; // so weit darf das Ziel vorauslaufen (Einheiten): nach dem Loslassen steht das Bild nach spätestens ~0,5 s (Marvin 04.12.)
     const proEinheit = () => (bahn.offsetHeight - innerHeight) / SUMME;
-    let ziel = scrollY, ist = scrollY, aktiv = false, zeit = 0;
+    let ziel = scrollY, ist = scrollY, aktiv = false, zeit = 0, eilig = false;
     const schritt = (jetzt) => {
       const dt = Math.min((jetzt - zeit) / 1000, 0.05); zeit = jetzt;
       const pe = proEinheit(), d = ziel - ist;
-      ist += Math.sign(d) * Math.min(Math.abs(d) * 4, MAX * pe) * dt;
-      if (Math.abs(ziel - ist) < 0.5) ist = ziel;
+      ist += Math.sign(d) * Math.min(Math.abs(d) * (eilig ? 14 : 12), (eilig ? 1.6 : MAX) * pe) * dt;
+      if (Math.abs(ziel - ist) < 2) ist = ziel;
       scrollTo(0, ist);
-      if (ist !== ziel) requestAnimationFrame(schritt); else aktiv = false;
+      if (ist !== ziel) requestAnimationFrame(schritt); else { aktiv = false; eilig = false; }
+    };
+    // Bleibt man mitten in einer Überblendung stehen, läuft sie noch zu Ende (keine zwei halben Bilder)
+    let ruhe = 0;
+    const fertigBlenden = () => {
+      const start = bahn.getBoundingClientRect().top + scrollY, pe = proEinheit();
+      const u = (ziel - start) / pe;
+      let i = 0; while (i < N - 1 && u >= GRENZE[i + 1]) i++;
+      const x = u - GRENZE[i];
+      if (KAPITEL[i].s && i > 0 && x > 0 && x < BLENDE) {
+        ziel = start + (GRENZE[i] + (x < BLENDE * 0.35 ? 0 : BLENDE) + (x < BLENDE * 0.35 ? -0.001 : 0.01)) * pe;
+        eilig = true; // Blende zügig fertig machen, nicht im Bremstempo
+        if (!aktiv) { aktiv = true; zeit = performance.now(); requestAnimationFrame(schritt); }
+      }
     };
     addEventListener("wheel", (e) => {
       if (e.ctrlKey) return; // Zoomen nicht anfassen
       e.preventDefault();
+      clearTimeout(ruhe); ruhe = setTimeout(fertigBlenden, 160); eilig = false;
       const pe = proEinheit(), max = document.documentElement.scrollHeight - innerHeight;
       ziel += e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
       ziel = Math.min(Math.max(ziel, ist - VORLAUF * pe, 0), ist + VORLAUF * pe, max);
