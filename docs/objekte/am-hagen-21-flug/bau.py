@@ -13,7 +13,8 @@ W = {1: "Wohnung 2 · 160 m²", 2: "Wohnung 3 · 129 m²", 3: "Wohnung 1 · 197 
 # (id, gruppe, oben, unten, quelle, schnitt)   quelle: "clip" oder Bildname in img/r
 K = [
  ("tal", 0, "Am Hagen 21 · Gevelsberg", "Originalfoto vom Grundstück", "tal-original", 0),
- ("aufbau01", 0, "Am Hagen 21", "", "clip", 1),
+ ("altbau", 0, "Am Hagen 21", "Bestand heute", "altbau", 1),
+ ("aufbau01", 0, "Am Hagen 21", "", "clip", 0),
  ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
  ("x2", 0, "Am Hagen 21", "", "clip", 0),
  ("x3", 0, "Am Hagen 21", "", "clip", 0),
@@ -67,7 +68,7 @@ K = [
 ]
 
 # Vor diesen Kapiteln (Glasfront) hält der Scrollflug am Ende an (Marvin 02.12.)
-HALT = {"w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
+HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
@@ -75,7 +76,7 @@ TRIM = {"w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": 
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
-TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "x2": 2.0, "x3": 2.0, "x4": 1.8, "x5": 1.3}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "x2": 1.6, "x3": 1.6, "x4": 1.5, "x5": 1.1}
 
 def still(bild, out):
     return STILL_N
