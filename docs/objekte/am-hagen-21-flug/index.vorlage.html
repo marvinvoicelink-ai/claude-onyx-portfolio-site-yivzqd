@@ -90,6 +90,10 @@ a{color:inherit}
 .rund .ki{position:absolute;right:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
 .rund .lade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 12px/1 var(--sans);color:var(--tinte-2)}
 .wahl .rundum{color:var(--gruen)}
+.rund-wahl{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2;display:flex;gap:4px;border-radius:999px;padding:4px}
+.rund-wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 16px;font:600 12.5px/1 var(--sans);color:var(--tinte-2)}
+.rund-wahl button[aria-pressed="true"]{background:var(--gruen);color:#fff}
+.rund-wahl button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -114,6 +118,7 @@ a{color:inherit}
 <div class="rund" id="rund" role="dialog" aria-modal="true" aria-label="Haus drehen: mit der Maus oder dem Finger ziehen" tabindex="-1">
   <canvas id="rund-leinwand"></canvas>
   <p class="lade" id="rund-lade">Lädt …</p>
+  <div class="rund-wahl glas" id="rund-wahl" role="group" aria-label="Welches Haus"></div>
   <button class="zu glas" id="rund-zu" type="button" aria-label="Drehansicht schließen">×</button>
   <p class="tipp glas" id="rund-tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Ziehen, um das Haus zu drehen</p>
   <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung</p>
@@ -177,45 +182,53 @@ a{color:inherit}
     for (const n of folge) { bilder[n].decoding = "async"; bilder[n].onload = anfordern; bilder[n].src = k.b ? `img/r/${k.b}.webp?v=${k.v || 1}` : pfad(k, n); }
     frames[k.id] = { satz, bilder };
   }
-  /* 360°-Ansicht: Bildfolge f/orbit/{d,m}, Ziehen nach links/rechts dreht ums Haus */
-  const ORBIT = /*ORBIT*/0/*ENDE*/;
-  if (ORBIT) {
-    const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade");
-    let rb = null, rsatz = null, pos = Math.round(ORBIT.n * 0.4), ziehe = false, x0 = 0, p0 = 0, zuvor = null;
-    const ladeOrbit = () => {
+  /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
+  const ORBITS = /*ORBIT*/0/*ENDE*/;
+  if (ORBITS && ORBITS.length) {
+    const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
+    const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
+    let akt = zustand[0], ziehe = false, x0 = 0, p0 = 0, zuvor = null;
+    const ladeOrbit = (z) => {
       const s = innerWidth / innerHeight < 0.9 ? "m" : "d";
-      if (rb && rsatz === s) return; rsatz = s;
-      rb = Array.from({ length: ORBIT.n }, (_, n) => { const im = new Image(); im.decoding = "async"; im.onload = male360; im.src = `f/orbit/${s}/${String(n + 1).padStart(4, "0")}.webp?v=${ORBIT.v}`; return im; });
+      if (z.rb && z.satz === s) return; z.satz = s;
+      z.rb = Array.from({ length: z.o.n }, (_, n) => { const im = new Image(); im.decoding = "async"; im.onload = () => { if (z === akt) male360(); }; im.src = `f/${z.o.id}/${s}/${String(n + 1).padStart(4, "0")}.webp?v=${z.o.v}`; return im; });
     };
     function male360() {
       const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
       if (rl.width !== W || rl.height !== H) { rl.width = W; rl.height = H; }
-      const N = ORBIT.n;
-      // keine volle Runde: an den Enden stehen bleiben
-      if (!ORBIT.rund) pos = Math.min(Math.max(pos, 0), N - 1);
-      let k = Math.round(pos) % N; if (k < 0) k += N;
-      let img = rb[k];
-      for (let d = 1; !(img && img.complete && img.naturalWidth) && d < N; d++) img = rb[k - d] || rb[k + d];
-      if (!img || !img.naturalWidth) return;
+      const N = akt.o.n;
+      akt.pos = Math.min(Math.max(akt.pos, 0), N - 1); // keine volle Runde: an den Enden stehen bleiben
+      const k = Math.round(akt.pos);
+      let img = akt.rb && akt.rb[k];
+      for (let d = 1; akt.rb && !(img && img.complete && img.naturalWidth) && d < N; d++) img = akt.rb[k - d] || akt.rb[k + d];
+      if (!img || !img.naturalWidth) { ladeHinweis.style.display = ""; return; }
       ladeHinweis.style.display = "none";
       const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
       rctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
     }
-    const oeffne = () => { halt(); zuvor = document.activeElement; ladeOrbit(); rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); male360(); };
+    const waehle = (z) => { akt = z; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
+    ORBITS.forEach((o, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o.label; b.addEventListener("click", () => waehle(zustand[i])); umsch.appendChild(b); });
+    if (ORBITS.length < 2) umsch.style.display = "none";
+    const oeffne = () => {
+      halt(); zuvor = document.activeElement;
+      // beim alten Haus oder im Umbau geöffnet: mit „Heute“ beginnen, sonst mit dem fertigen Haus
+      const kid = KAPITEL[Math.max(zuletzt, 0)].id, alt = kid === "altbau" || kid === "aufbau01" || kid === "tal";
+      const z = zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "orbit")) || zustand[0];
+      rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); waehle(z);
+    };
     const schliesse = () => { rund.classList.remove("offen"); document.documentElement.style.overflow = ""; if (zuvor) zuvor.focus(); };
-    const schritt = () => ORBIT.n / Math.max(innerWidth * 0.9, 300); // eine Bildschirmbreite ziehen ≈ ganze Aufnahme
-    rund.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; ziehe = true; x0 = e.clientX; p0 = pos; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0; });
-    rund.addEventListener("pointermove", (e) => { if (!ziehe) return; pos = p0 - (e.clientX - x0) * schritt(); male360(); });
+    const schritt = () => akt.o.n / Math.max(innerWidth * 0.9, 300); // eine Bildschirmbreite ziehen ≈ ganze Aufnahme
+    rund.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; ziehe = true; x0 = e.clientX; p0 = akt.pos; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0; });
+    rund.addEventListener("pointermove", (e) => { if (!ziehe) return; akt.pos = p0 - (e.clientX - x0) * schritt(); male360(); });
     const los = () => { ziehe = false; rund.classList.remove("zieht"); };
     rund.addEventListener("pointerup", los); rund.addEventListener("pointercancel", los);
-    rund.addEventListener("wheel", (e) => { e.preventDefault(); pos += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * schritt() * 0.6; tipp.style.opacity = 0; male360(); }, { passive: false });
+    rund.addEventListener("wheel", (e) => { e.preventDefault(); akt.pos += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * schritt() * 0.6; tipp.style.opacity = 0; male360(); }, { passive: false });
     rund.addEventListener("keydown", (e) => {
       if (e.key === "Escape") schliesse();
-      else if (e.key === "ArrowRight") { pos += 2; male360(); } else if (e.key === "ArrowLeft") { pos -= 2; male360(); }
-      else if (e.key === "Tab") { e.preventDefault(); $("#rund-zu").focus(); }
+      else if (e.key === "ArrowRight") { akt.pos += 2; male360(); } else if (e.key === "ArrowLeft") { akt.pos -= 2; male360(); }
     });
     $("#rund-zu").addEventListener("click", schliesse);
-    addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(); male360(); } });
+    addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(akt); male360(); } });
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">Ums Haus drehen</span><span class="kurz">Drehen</span>';
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
