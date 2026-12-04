@@ -117,5 +117,23 @@ t = open(f"{S}/index.vorlage.html").read()
 assert t.count("/*GRUPPEN*/[]/*ENDE*/") == 1 and t.count("/*KAPITEL*/[]/*ENDE*/") == 1
 t = t.replace("/*GRUPPEN*/[]/*ENDE*/", json.dumps([{"lang": a, "kurz": b} for a, b in GRUPPEN], ensure_ascii=False))
 t = t.replace("/*KAPITEL*/[]/*ENDE*/", json.dumps(kap, ensure_ascii=False))
+# 360°-Ansicht: Umrundung als Bildfolge (10 Bilder/s für weiches Drehen); ORBIT_SCHNITT kürzt, ORBIT_RUND=1 bei voller Runde
+ORBIT_SCHNITT, ORBIT_RUND = (7.6, 15.1), 0  # 0–7,5 s: erfundene Berge im Hintergrund, Kamera schwenkt zurück
+orbit = 0
+ov = f"{S}/clips/orbit.mp4"
+if os.path.exists(ov):
+    od = f"{Z}/f/orbit"
+    if nur is None or "orbit" in nur or not os.path.isdir(f"{od}/d"):
+        for s in ("d", "m"):
+            shutil.rmtree(f"{od}/{s}", ignore_errors=True); os.makedirs(f"{od}/{s}")
+        cut = ["-ss", str(ORBIT_SCHNITT[0]), "-t", str(ORBIT_SCHNITT[1] - ORBIT_SCHNITT[0])] if ORBIT_SCHNITT else []
+        subprocess.check_call(["ffmpeg", "-v", "error", *cut, "-i", ov, "-vf", "fps=10,scale=1600:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "60", "-compression_level", "6", f"{od}/d/%04d.webp"])
+        subprocess.check_call(["ffmpeg", "-v", "error", *cut, "-i", ov, "-vf", "fps=10,crop=ih*4/5:ih,scale=768:960:flags=lanczos", "-c:v", "libwebp", "-quality", "56", "-compression_level", "6", f"{od}/m/%04d.webp"])
+    on = len(os.listdir(f"{od}/d"))
+    h = hashlib.md5(str(on).encode()); h.update(open(f"{od}/d/0001.webp", "rb").read()); h.update(open(f"{od}/d/{on:04d}.webp", "rb").read())
+    orbit = {"n": on, "v": h.hexdigest()[:8], "rund": ORBIT_RUND}
+assert t.count("/*ORBIT*/0/*ENDE*/") == 1
+t = t.replace("/*ORBIT*/0/*ENDE*/", json.dumps(orbit))
+
 open(f"{Z}/index.html", "w").write(t)
 print(len(kap), "Kapitel,", sum(k["n"] for k in kap), "Bilder; nicht mehr gebraucht:", alt)

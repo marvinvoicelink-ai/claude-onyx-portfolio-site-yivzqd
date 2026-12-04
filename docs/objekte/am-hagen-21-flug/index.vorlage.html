@@ -79,6 +79,17 @@ a{color:inherit}
   .scrollhinweis{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.scrollhinweis i{animation:none}}
+/* 360°-Ansicht: Haus mit Zeiger/Finger drehen (Marvin 04.12.) */
+.rund{position:fixed;inset:0;z-index:20;background:#e9ebe6;display:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rund.offen{display:block}.rund.zieht{cursor:grabbing}
+.rund canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rund .zu{position:absolute;right:var(--rand);top:calc(14px + env(safe-area-inset-top));z-index:2;appearance:none;-webkit-appearance:none;cursor:pointer;border-radius:999px;width:42px;height:42px;font:500 22px/1 var(--sans);color:var(--tinte);display:grid;place-items:center}
+.rund .zu:focus-visible{outline:2px solid var(--gruen);outline-offset:2px}
+.rund .tipp{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;border-radius:999px;padding:9px 16px;font:600 12.5px/1 var(--sans);color:var(--tinte);white-space:nowrap;transition:opacity .4s;display:flex;gap:9px;align-items:center}
+.rund .tipp svg{width:16px;height:16px;stroke:var(--gruen);fill:none;stroke-width:2}
+.rund .ki{position:absolute;right:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
+.rund .lade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 12px/1 var(--sans);color:var(--tinte-2)}
+.wahl .rundum{color:var(--gruen)}
 </style>
 </head>
 <body>
@@ -99,6 +110,14 @@ a{color:inherit}
     </div>
   </div>
 </main>
+
+<div class="rund" id="rund" role="dialog" aria-modal="true" aria-label="Haus drehen: mit der Maus oder dem Finger ziehen" tabindex="-1">
+  <canvas id="rund-leinwand"></canvas>
+  <p class="lade" id="rund-lade">Lädt …</p>
+  <button class="zu glas" id="rund-zu" type="button" aria-label="Drehansicht schließen">×</button>
+  <p class="tipp glas" id="rund-tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Ziehen, um das Haus zu drehen</p>
+  <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung</p>
+</div>
 
 <footer class="fuss">
   <p>Gebäude, Räume und Kamerafahrten sind KI-Visualisierungen auf Grundlage der Entwurfsplanung der Architektin; Einrichtung unverbindlich. Landschaft und Ausblick beruhen auf Originalfotos vom Grundstück.</p>
@@ -158,6 +177,52 @@ a{color:inherit}
     for (const n of folge) { bilder[n].decoding = "async"; bilder[n].onload = anfordern; bilder[n].src = k.b ? `img/r/${k.b}.webp?v=${k.v || 1}` : pfad(k, n); }
     frames[k.id] = { satz, bilder };
   }
+  /* 360°-Ansicht: Bildfolge f/orbit/{d,m}, Ziehen nach links/rechts dreht ums Haus */
+  const ORBIT = /*ORBIT*/0/*ENDE*/;
+  if (ORBIT) {
+    const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade");
+    let rb = null, rsatz = null, pos = Math.round(ORBIT.n * 0.4), ziehe = false, x0 = 0, p0 = 0, zuvor = null;
+    const ladeOrbit = () => {
+      const s = innerWidth / innerHeight < 0.9 ? "m" : "d";
+      if (rb && rsatz === s) return; rsatz = s;
+      rb = Array.from({ length: ORBIT.n }, (_, n) => { const im = new Image(); im.decoding = "async"; im.onload = male360; im.src = `f/orbit/${s}/${String(n + 1).padStart(4, "0")}.webp?v=${ORBIT.v}`; return im; });
+    };
+    function male360() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
+      if (rl.width !== W || rl.height !== H) { rl.width = W; rl.height = H; }
+      const N = ORBIT.n;
+      // keine volle Runde: an den Enden stehen bleiben
+      if (!ORBIT.rund) pos = Math.min(Math.max(pos, 0), N - 1);
+      let k = Math.round(pos) % N; if (k < 0) k += N;
+      let img = rb[k];
+      for (let d = 1; !(img && img.complete && img.naturalWidth) && d < N; d++) img = rb[k - d] || rb[k + d];
+      if (!img || !img.naturalWidth) return;
+      ladeHinweis.style.display = "none";
+      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      rctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    }
+    const oeffne = () => { halt(); zuvor = document.activeElement; ladeOrbit(); rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); male360(); };
+    const schliesse = () => { rund.classList.remove("offen"); document.documentElement.style.overflow = ""; if (zuvor) zuvor.focus(); };
+    const schritt = () => ORBIT.n / Math.max(innerWidth * 0.9, 300); // eine Bildschirmbreite ziehen ≈ ganze Aufnahme
+    rund.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; ziehe = true; x0 = e.clientX; p0 = pos; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0; });
+    rund.addEventListener("pointermove", (e) => { if (!ziehe) return; pos = p0 - (e.clientX - x0) * schritt(); male360(); });
+    const los = () => { ziehe = false; rund.classList.remove("zieht"); };
+    rund.addEventListener("pointerup", los); rund.addEventListener("pointercancel", los);
+    rund.addEventListener("wheel", (e) => { e.preventDefault(); pos += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * schritt() * 0.6; tipp.style.opacity = 0; male360(); }, { passive: false });
+    rund.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") schliesse();
+      else if (e.key === "ArrowRight") { pos += 2; male360(); } else if (e.key === "ArrowLeft") { pos -= 2; male360(); }
+      else if (e.key === "Tab") { e.preventDefault(); $("#rund-zu").focus(); }
+    });
+    $("#rund-zu").addEventListener("click", schliesse);
+    addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(); male360(); } });
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">Ums Haus drehen</span><span class="kurz">Drehen</span>';
+    b.setAttribute("aria-label", "Selbst ums Haus drehen");
+    b.addEventListener("click", oeffne);
+    li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);
+  }
+
   lade(0); lade(1);
 
   function groesse() {
