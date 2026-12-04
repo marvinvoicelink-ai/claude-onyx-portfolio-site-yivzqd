@@ -1,6 +1,6 @@
 # bau.py [--nur id,id]  -> erzeugt f/<id>/{d,m} und index.html aus index.vorlage.html
 # Clips: flug/clips/<id>.mp4 (8 Bilder/s).  Standbilder: img/r/<bild>.webp, langsame Zufahrt (lokal, ohne KI).
-import json, os, subprocess, sys, shutil
+import json, os, subprocess, sys, shutil, hashlib
 from PIL import Image
 
 S = os.path.dirname(os.path.abspath(__file__))
@@ -75,7 +75,7 @@ TRIM = {"w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": 
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
-TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3}
 
 def still(bild, out):
     return STILL_N
@@ -103,6 +103,11 @@ for cid, g, o, u, q, s in K:
     if q != "clip": e["b"] = q
     if cid in HALT: e["h"] = 1
     if cid in TEMPO: e["t"] = TEMPO[cid]
+    # Version für den Browser-Cache: ändert sich, sobald sich Bilder des Kapitels ändern
+    h = hashlib.md5(str(n).encode())
+    for fn in ([f"{Z}/img/r/{q}.webp"] if q != "clip" else [f"{out}/d/0001.webp", f"{out}/d/{n:04d}.webp", f"{out}/m/0001.webp"]):
+        if os.path.exists(fn): h.update(open(fn, "rb").read())
+    e["v"] = h.hexdigest()[:8]
     kap.append(e)
 if kap: kap[0]["s"] = 0
 # alte Kapitelordner, die nicht mehr gebraucht werden, melden (nicht löschen)

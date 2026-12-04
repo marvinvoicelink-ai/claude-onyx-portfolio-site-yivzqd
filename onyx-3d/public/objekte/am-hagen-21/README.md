@@ -129,3 +129,7 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Fehler behoben: Sprungleiste landete mitten in der Überblendung (man sah kurz den Balkon der vorigen Wohnung). Sprungziel liegt jetzt hinter der Überblendung.
 - Nachtrag 04.12.: Marvin: Fahrten sollen nicht direkt wechseln, sondern weiterfahren. Überblendung 0,16 → 0,5 Einheiten; währenddessen fährt das vorige Bild mit leichter Zufahrt (bis 5 %) weiter, die neue Fahrt läuft schon los (vorher stand sie bis zum Ende der Überblendung still).
 - Nachtrag 04.12.: Marvin: Wohnzimmer W5 länger zeigen, ganzer Raum. Neue Fahrt w5-lang (Job 43ae8854, 15 s, bleibt im Raum, langsamer Schwenk über Sofa, Glasecke, Essplatz), ohne Schnitt. Alte 12-s-Fahrt liegt in scratchpad/flug/clips/alt3.
+- Nachtrag 04.12. (Desktop): Marvin: Szenen sollen sich nicht so schnell ändern, Tempo wie in seinem Referenzvideo (63 s, ca. 22 Szenen ≈ 3 s je Szene; nur als Tempo-Maß genutzt, kein Material übernommen).
+  - Scrollweg je Bild n/22 (vorher n/30), Standbilder mindestens 1,0 Einheit; W5-Wohnzimmer zusätzlich Tempo 1,3.
+  - Desktop (Maus/Trackpad): Scroll-Bremse, höchstens 0,4 Einheiten/s, Ziel läuft max. 1,5 Einheiten voraus. Gemessen bei schnellem Dauerscrollen: Standbild ca. 2,5 s, Kamerafahrt ca. 5 s, lange Wohnzimmerfahrt ca. 8–9 s. Handy unverändert (natürliches Wischen).
+  - Browser-Cache: Bilder werden 7 Tage gecacht (vercel.json). Bildpfade tragen jetzt ?v=<Hash je Kapitel>, damit neu erzeugte Fahrten sofort geladen werden.

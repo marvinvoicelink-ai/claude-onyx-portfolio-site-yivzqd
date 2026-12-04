@@ -119,8 +119,8 @@ a{color:inherit}
   const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const N = KAPITEL.length;
   const HALT = 0.55; // so lange (in Einheiten) bleibt der Flug vor einer Glasfront stehen (Kapitel mit h: 1)
-  // Marvin 04.12.: langsamer – mehr Scrollweg je Bild (vorher n / 42)
-  const LAENGE = KAPITEL.map((k) => Math.max(0.6, (k.n / 30) * (k.t || 1)) + (k.h ? HALT : 0));
+  // Marvin 04.12.: langsamer – mehr Scrollweg je Bild (vorher n / 42, dann n / 30); Standbilder mindestens 1,0
+  const LAENGE = KAPITEL.map((k) => Math.max(1.0, (k.n / 22) * (k.t || 1)) + (k.h ? HALT : 0));
   const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
   const SUMME = GRENZE[N];
   document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));
@@ -146,7 +146,8 @@ a{color:inherit}
 
   /* Bilder laden */
   const frames = {};
-  const pfad = (k, n) => `f/${k.id}/${satz}/${String(n + 1).padStart(4, "0")}.webp`;
+  // ?v= ändert sich, wenn ein Kapitel neu erzeugt wird – sonst zeigt der Browser bis zu 7 Tage alte Bilder
+  const pfad = (k, n) => `f/${k.id}/${satz}/${String(n + 1).padStart(4, "0")}.webp?v=${k.v || 1}`;
   function lade(i) {
     const k = KAPITEL[i];
     if (!k || (frames[k.id] && frames[k.id].satz === satz)) return;
@@ -154,7 +155,7 @@ a{color:inherit}
     const bilder = Array.from({ length: anzahl }, () => new Image());
     const folge = [0, anzahl - 1];
     for (const s of [8, 4, 2, 1]) for (let n = 0; n < anzahl; n += s) if (!folge.includes(n)) folge.push(n);
-    for (const n of folge) { bilder[n].decoding = "async"; bilder[n].onload = anfordern; bilder[n].src = k.b ? `img/r/${k.b}.webp` : pfad(k, n); }
+    for (const n of folge) { bilder[n].decoding = "async"; bilder[n].onload = anfordern; bilder[n].src = k.b ? `img/r/${k.b}.webp?v=${k.v || 1}` : pfad(k, n); }
     frames[k.id] = { satz, bilder };
   }
   lade(0); lade(1);
@@ -233,6 +234,33 @@ a{color:inherit}
     hinweis.style.opacity = p < 0.004 ? 1 : 0;
     if (p >= 0.9999) halt();
   }
+  /* Desktop (Maus/Trackpad): Scrollen wird gebremst, damit sich die Szenen ungefähr im Tempo eines
+     Immobilienvideos ändern (Marvin 04.12., Referenz ca. 3 s pro Szene). Handy bleibt unverändert. */
+  if (matchMedia("(pointer: fine)").matches && !ruhig) {
+    const MAX = 0.4;   // höchstens so viele Einheiten pro Sekunde (Standbild = 1 Einheit ≈ 2,5 s)
+    const VORLAUF = 1.5; // so weit darf das Ziel vorauslaufen (Einheiten), dann rollt es nicht ewig nach
+    const proEinheit = () => (bahn.offsetHeight - innerHeight) / SUMME;
+    let ziel = scrollY, ist = scrollY, aktiv = false, zeit = 0;
+    const schritt = (jetzt) => {
+      const dt = Math.min((jetzt - zeit) / 1000, 0.05); zeit = jetzt;
+      const pe = proEinheit(), d = ziel - ist;
+      ist += Math.sign(d) * Math.min(Math.abs(d) * 4, MAX * pe) * dt;
+      if (Math.abs(ziel - ist) < 0.5) ist = ziel;
+      scrollTo(0, ist);
+      if (ist !== ziel) requestAnimationFrame(schritt); else aktiv = false;
+    };
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return; // Zoomen nicht anfassen
+      e.preventDefault();
+      const pe = proEinheit(), max = document.documentElement.scrollHeight - innerHeight;
+      ziel += e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+      ziel = Math.min(Math.max(ziel, ist - VORLAUF * pe, 0), ist + VORLAUF * pe, max);
+      if (!aktiv) { aktiv = true; zeit = performance.now(); requestAnimationFrame(schritt); }
+    }, { passive: false });
+    // Sprungleiste, Tastatur oder Scrollbalken: Position übernehmen
+    addEventListener("scroll", () => { if (Math.abs(scrollY - ist) > 3) { ist = ziel = scrollY; } }, { passive: true });
+  }
+
   function anfordern() { if (!angefordert) { angefordert = true; requestAnimationFrame(aktualisiere); } }
   addEventListener("scroll", anfordern, { passive: true });
   addEventListener("resize", () => { const neu = innerWidth / innerHeight < 0.9 ? "m" : "d"; groesse(); if (neu !== satz) { satz = neu; zuletzt = -1; } anfordern(); });
