@@ -70,8 +70,10 @@ Leitsatz Startseite: „Andere zeigen Bilder. Wir zeigen komplette Begehungen.�
 
 Grenzen der Aussage:
 - **Preise nie öffentlich** (Marvin, 22.11.2026): keine Beträge auf Website,
-  /beispiele, Mail oder Infoblatt. Öffentlich nur „erstes Objekt geschenkt“,
-  „bezahlt wird pro Objekt“, „kein Abo“. Die Preisliste steht intern im CRM
+  /beispiele, Mail oder Infoblatt. Öffentlich nur „bezahlt wird pro
+  Objekt“, „kein Abo“. Seit 04.12.2026 nichts mehr geschenkt (Marvin: „Wir
+  machen nichts mehr kostenlos.“) – kein „erstes Objekt geschenkt“ auf Seiten,
+  in Anzeigen oder Mails an neue Kontakte. Die Preisliste steht intern im CRM
   (Skript & Preise, Produkte) und in Marvins Drive.
 - Keine Zahlen („3x mehr Anfragen“), bis es eigene Kampagnen-Zahlen gibt.
   „Mehr Anfragen und mehr Verkäufe“ ja, „garantiert“ oder Prozente nein.

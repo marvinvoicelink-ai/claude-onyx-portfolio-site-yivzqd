@@ -68,8 +68,8 @@ const TEXT: Record<Lang, Text> = {
         text: "Die Anzeigen laufen in deinem eigenen Werbekonto, das Budget legst du selbst fest. Kein Abo, keine Laufzeit – bezahlt wird pro Objekt.",
       },
     ],
-    cta: "Erstes Objekt geschenkt – Platz anfragen",
-    ctaNote: "wenn du an einer Zusammenarbeit interessiert bist · 5 Plätze im Monat",
+    cta: "Objekt anfragen",
+    ctaNote: "Marvin ruft dich persönlich an",
   },
   es: {
     kicker: "Por qué funcionan nuestros anuncios",
@@ -105,8 +105,8 @@ const TEXT: Record<Lang, Text> = {
       { titel: "Todo de una sola mano", text: "Vídeo, web y anuncio vienen de nosotros y encajan. No un fotógrafo por aquí, un diseñador por allá y una agencia que solo pone anuncios." },
       { titel: "Tu cuenta, tus datos", text: "Los anuncios funcionan en tu propia cuenta publicitaria y el presupuesto lo decides tú. Sin suscripción ni permanencia: se paga por inmueble." },
     ],
-    cta: "Primer inmueble gratis – pedir plaza",
-    ctaNote: "si te interesa colaborar · 5 plazas al mes",
+    cta: "Consultar mi inmueble",
+    ctaNote: "Marvin te llama personalmente",
   },
 };
 

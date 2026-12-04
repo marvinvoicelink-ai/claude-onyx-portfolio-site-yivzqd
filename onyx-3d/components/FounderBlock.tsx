@@ -37,7 +37,7 @@ const TEXT: Record<
     info: "Infogespräch vereinbaren",
     immo: {
       p2: "Ich habe zu oft gesehen, wie gute Objekte auf den Portalen untergehen – zwischen Hunderten anderen, mit ein paar Fotos. Deshalb zeige ich jedes Objekt komplett, vom Rohbau bis fertig eingerichtet, und bringe es per Anzeige zu Menschen, die gerade suchen. Video, Website und Anzeige aus einer Hand – und du redest immer mit mir.",
-      p3: "Schreib mir, und ich melde mich persönlich. Kein Verkaufsgespräch, kein Foliensatz — wir machen dein erstes Objekt fertig, vom Rohbau bis zur Website, und du entscheidest dann.",
+      p3: "Schreib mir, und ich melde mich persönlich. Kein Foliensatz — wir schauen uns dein Objekt an, und du entscheidest, womit wir anfangen: vom Zeitraffer bis zur Website.",
     },
   },
   es: {
@@ -55,7 +55,7 @@ const TEXT: Record<
     info: "Reservar llamada informativa",
     immo: {
       p2: "He visto demasiadas veces cómo buenos inmuebles se pierden en los portales, entre cientos de otros y con unas pocas fotos. Por eso muestro cada inmueble por completo, de la obra a la vivienda amueblada, y lo llevo con anuncios a personas que están buscando. Vídeo, web y anuncio de una sola mano, y siempre hablas conmigo.",
-      p3: "Escríbeme y te contacto personalmente. Sin discursos de venta ni presentaciones: preparamos tu primer inmueble, de la obra a la web, y después decides.",
+      p3: "Escríbeme y te contacto personalmente. Sin presentaciones: vemos tu inmueble juntos y tú decides por dónde empezamos, del timelapse a la web.",
     },
   },
 };
