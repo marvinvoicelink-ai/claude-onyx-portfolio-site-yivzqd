@@ -1,0 +1,50 @@
+w2a 55b1929e-5de4-4432-b1aa-cad1d4116aa0
+w2b 1cb144b0-324f-484c-a05c-0ab96cecdfd7
+w2c 8f1e1520-d382-49c4-b659-0f2dbcd3ef57
+w3a 2ba35470-08a9-454d-a5e6-45862d455e57
+w3b 3e99c1f5-6d36-4c03-adec-950e2910b32c
+w1a 26c2f75b-ad46-47a9-92ad-f1faacae9c45
+w1b 2e0b0b92-80da-483c-a791-f0c2c49e71de
+w1c 147767c0-88e0-4d88-8ac1-34f15864b778
+w1d f7329501-28fb-402b-b884-314e71319954
+w4a f1d8d1b0-77ee-4cc3-b27d-8d71ff75431b
+w4b 6126294a-0f2d-4391-bcdf-52d201ca77f0
+w4c 1f51570a-1996-406e-b035-d30617e5b7b0
+w5a aa774b6f-ce94-4f87-b815-320b02d82ad3
+w5b 25a91b59-89a1-4ba6-a194-4835a4be14a3
+w5c ae550fc8-bd3d-418a-af2b-64c400c084eb
+w2c d3d9d71b-6e1a-4ed2-b96f-2541078ba534 balkon mit Glasgelaender (nur start_image 9c007840)
+bild w2-balkon 9c007840-1458-49b9-98c2-36528bfd4348 | w5-flur 89872973-9d55-42d1-92a1-d3ddbca3cbed | w2-flur 3a7fdf8e-45b8-4334-beba-7998fb78b2cd
+# 03.12. Rundfahrt-Ausbau (459 Credits geladen)
+bild w1-flur d3f6a652-3315-49cc-af3b-128ec9bbf2ad | w4-flur 36b69b31-d93a-4ebf-bc6a-98efcd26583b | w3-flur afb5eb4d-227c-463a-bff2-02fede649e7d
+w2a b45be137-5582-4765-91c0-7cacbeeaa912 flur(neu)->wohnen
+w5a e3098fa5-dfa4-4860-8d28-fc42a6189a7b flur(neu)->wohnen
+w2-essen b5a774c1-867e-4427-aa18-86df2f19538d nur start
+w4-essen ab4acf3c-f155-4d38-9913-50aff91f96a9 nur start
+w1a d4cb8410-50c1-4935-ad0d-e29d39c6a62d flur(neu)->kochen
+w3a e9d063d1-320c-45a1-acfb-a0432827111a flur(neu)->arbeiten
+w4a a4d11df0-beb5-4205-8fb5-377ea0989fce flur(neu)->wohnen
+# 03.12. Nachbesserung (nur start_image)
+w2a 21074c8f-c78e-4a70-9f5e-e6929c022441 | w1a e11d4dd6-1fe9-4d56-87a9-1369464f580b | w4-essen 2e2515a3-706b-48c5-89a1-9e8b5609db52
+bild aufbau-leer cb4ca48d-21f0-4413-bead-55738d550961 | aufbau-rohbau ed2f80d5-63c8-41ad-961b-e62380b0f391 (aus Sued-Keyframe 69883fb3)
+aufbau1 556911a6-9044-4292-bc3d-2b39cbc8a270 leer->rohbau | aufbau2 7b2e0068-b393-47ed-abbc-3b5dd663e20d rohbau->fertig
+bild w5-arbeiten 7cdaaa90-8a6f-44f0-b7bc-0553b65ddf61 | w5-bad 01ca9ef5-b5ee-4ab0-8a2c-7145beb56321 | w1-elternbad 9e4be808-43e9-49e5-9dc7-b2a26b374a1b (neuer Ausblick, Tag)
+bild w3-bad 7616eb16-a50e-478c-9351-25d717eeec20 (w1-elternbad 9e4be808 NICHT verwendet, Original war in Ordnung)
+bild aufbau-altbau ca190a6d-c69f-4ca3-999f-b9df624043bf (aus leer cb4ca48d + echte Altbau-Fotos b2ffe4c1, 5105f86a)
+aufbau0 031e73b0-b2a5-42f8-a95f-ae5684c2dc55 altbau->leer (Abriss)
+aufbau01 b23eb734-733f-450a-8a6c-cea54720dd5c altbau->rohbau (Umbau statt Abriss)
+# 04.12. lange Weitwinkel-Fahrten (12 s, nur Startbild) durch den Wohnbereich, Marvin: „mehr Fläche sehen“
+w2-lang f3cfe98c-73b4-495d-ad94-bc63a9bbe9ee (start w2-wohnen 854b268d)
+w3-lang 83be254d-a7ce-4988-a265-57f5ad08b441 (start Bild 0 von w3-wohnen, Upload b3d38130)
+w1-lang 23139b91-7db7-40c1-8623-735fba348d6d (start w1-wohnen 9b5bc4c1)
+w4-lang 0fdc2045-4219-4cef-8bb2-2598c7acc362 (start w4-wohnen d7b6e6c7)
+w5-lang 4fc9edb5-8449-4a78-89fc-1b1510aac13a (start w5-wohnen 95b843f5)
+w5-lang2 43ae8854-1fdc-41ef-85c0-305d0d841696 (15 s, bleibt im Raum, Schwenk über den ganzen Wohnbereich, start w5-wohnen 95b843f5)
+drohne-a 636b1e16-2d68-4557-8e58-818bee0834f5 (15 s, sued 69883fb3 -> strasse a8da4b56) | drohne-b 57688e2e-7e2b-4088-a380-c22d65502c37 (15 s, nur sued, Orbit)
+orbit afe27b78-8389-48fa-ac5c-21261dbc0c8e (15 s, Umrundung, nur Start Süd 69883fb3)
+orbit-alt d4916ede-2db8-4f7b-9987-2967524b4d83 (15 s, Umrundung Altbau, Start ca190a6d)
+bild sued-korr 84573752-d874-4684-b4fc-6e8e202b5bc4 (4 Tore, 3 Eingaenge, Aufzug, 2 Aussenstellplaetze, Zufahrt; aus 69883fb3) | rohbau-4tore afa099d9-b300-498e-aa15-e996d7b9faa9
+bild sued-zufahrt 5b84c761-4a43-49ec-ab20-d9b26bdff15c (aus 84573752 + Zufahrt)
+bild rohbau2 a4796057-d02a-48a1-ad76-0255487b51df (aus 5b84c761) | drohne-b2 7dbfa447-6ffa-46d0-aa4e-683e9cac966a | orbit2 d26db50a-52e5-42da-b61b-e147da8e9034 (beide 15 s, Start 5b84c761)
+bild treppenhaus f0cbb089-9df5-438e-9c46-fb0eba92e020
+aufbau01-neu 34f4c781-cdcb-4c31-8691-4a042b2edf08 (altbau->rohbau2) | aufbau2-neu 52eb05a4-5944-459c-9624-db1173ffcd28 (rohbau2->5b84c761)

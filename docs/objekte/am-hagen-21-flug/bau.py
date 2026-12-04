@@ -1,0 +1,146 @@
+# bau.py [--nur id,id]  -> erzeugt f/<id>/{d,m} und index.html aus index.vorlage.html
+# Clips: flug/clips/<id>.mp4 (8 Bilder/s).  Standbilder: img/r/<bild>.webp, langsame Zufahrt (lokal, ohne KI).
+import json, os, subprocess, sys, shutil, hashlib
+from PIL import Image
+
+S = os.path.dirname(os.path.abspath(__file__))
+Z = "/home/user/claude-onyx-portfolio-site-yivzqd/onyx-3d/public/objekte/am-hagen-21"
+
+GRUPPEN = [("Haus", "Haus"), ("Wohnung 2", "W2"), ("Wohnung 3", "W3"), ("Wohnung 1", "W1"), ("Wohnung 4", "W4"), ("Wohnung 5", "W5")]
+W = {1: "Wohnung 2 · 160 m²", 2: "Wohnung 3 · 129 m²", 3: "Wohnung 1 · 197 m²",
+     4: "Wohnung 4 · 261 m²", 5: "Wohnung 5 · 238 m²"}
+
+# (id, gruppe, oben, unten, quelle, schnitt)   quelle: "clip" oder Bildname in img/r
+K = [
+ ("tal", 0, "Am Hagen 21 · Gevelsberg", "Originalfoto vom Grundstück", "tal-original", 0),
+ ("altbau", 0, "Am Hagen 21", "Bestand heute", "altbau", 1),
+ ("aufbau01", 0, "Am Hagen 21", "", "clip", 0),
+ ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
+ ("drohne-b", 0, "Am Hagen 21", "", "clip", 0),
+ ("x3", 0, "Am Hagen 21", "", "clip", 1),
+ ("x4", 0, "Am Hagen 21", "", "clip", 0),
+ ("x5", 1, W[1], "Eingang", "clip", 0),
+ ("w2-lang", 1, W[1], "Wohnen · Essen · Kochen", "clip", 1),
+ ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
+ ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
+ ("w2-kind", 1, W[1], "Kind", "w2-kind", 1),
+ ("w2-bad", 1, W[1], "Bad", "w2-bad", 1),
+ ("w2b", 1, W[1], "Glasfront zum Tal", "clip", 1),
+ ("w2c", 1, W[1], "Balkon", "clip", 1),
+
+ ("w3-lang", 2, W[2], "Wohnen · Kochen", "clip", 1),
+ ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
+ ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
+ ("w3-arbeiten", 2, W[2], "Zimmer zum Tal", "w3-arbeiten", 1),
+ ("w3b", 2, W[2], "Balkon", "clip", 1),
+
+ ("w1-lang", 3, W[3], "Kochen · Essen · Wohnen", "clip", 1),
+ ("w1-schlafen", 3, W[3], "Schlafen", "clip", 1),
+ ("w1-elternbad", 3, W[3], "Elternbad", "w1-elternbad", 1),
+ ("w1-kind1", 3, W[3], "Kind 1", "w1-kind1", 1),
+ ("w1-kind2", 3, W[3], "Kind 2", "w1-kind2", 1),
+ ("w1-bad", 3, W[3], "Bad", "w1-bad", 1),
+ ("w1c", 3, W[3], "Glasfront zum Tal", "clip", 1),
+ ("w1d", 3, W[3], "Terrasse", "clip", 0),
+
+ ("treppenhaus", 4, W[4], "Treppenhaus mit Aufzug", "treppenhaus", 1),
+ ("w4-lang", 4, W[4], "Wohnen · Essen", "clip", 1),
+ ("w4-kueche", 4, W[4], "Küche", "clip", 1),
+ ("w4-schlafen", 4, W[4], "Schlafen", "clip", 1),
+ ("w4-elternbad", 4, W[4], "Elternbad", "w4-elternbad", 1),
+ ("w4-kind1", 4, W[4], "Kind 1", "w4-kind1", 1),
+ ("w4-kind2", 4, W[4], "Kind 2", "w4-kind2", 1),
+ ("w4-kind3", 4, W[4], "Kind 3", "w4-kind3", 1),
+ ("w4-arbeiten", 4, W[4], "Arbeiten", "w4-arbeiten", 1),
+ ("w4-bad", 4, W[4], "Bad", "w4-bad", 1),
+ ("w4b", 4, W[4], "Glasfront zum Tal", "clip", 1),
+ ("w4c", 4, W[4], "Balkon", "clip", 0),
+
+ ("w5-lang", 5, W[5], "Wohnen · Essen · Kochen", "clip", 1),
+ ("w5-kueche", 5, W[5], "Kochen", "clip", 1),
+ ("w5-schlafen", 5, W[5], "Schlafen", "clip", 1),
+ ("w5-elternbad", 5, W[5], "Elternbad", "w5-elternbad", 1),
+ ("w5-kind1", 5, W[5], "Kind 1", "w5-kind1", 1),
+ ("w5-kind2", 5, W[5], "Kind 2", "w5-kind2", 1),
+ ("w5-arbeiten", 5, W[5], "Arbeiten", "w5-arbeiten", 1),
+ ("w5-bad", 5, W[5], "Bad", "w5-bad", 1),
+ ("w5b", 5, W[5], "Glasfront zum Tal", "clip", 1),
+ ("w5c", 5, W[5], "Dachterrasse", "clip", 0),
+]
+
+# Vor diesen Kapiteln (Glasfront) hält der Scrollflug am Ende an (Marvin 02.12.)
+HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
+STILL_N, ZOOM = 22, 0.09
+# Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
+# etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
+TRIM = {"drohne-b": (0, 7.0), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+
+# Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
+CX = {"aufbau01": 0.65, "aufbau2": 0.65}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "x3": 1.6, "x4": 1.5, "x5": 1.1}
+
+def still(bild, out):
+    return STILL_N
+
+def clip(cid, out):
+    v = f"{S}/clips/{cid}.mp4"
+    if not os.path.exists(v): return 0
+    if cid in TRIM:
+        a, b = TRIM[cid]; v2 = f"{S}/clips/{cid}-schnitt.mp4"
+        subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-i", v, "-t", str(b - a), "-an", "-c:v", "libx264", "-crf", "12", v2]); v = v2
+    r = subprocess.check_output(["bash", f"{S}/frames2.sh", v, out, str(CX.get(cid, 0.5))]).decode()
+    return len(os.listdir(f"{out}/d"))
+
+nur = None
+if "--nur" in sys.argv: nur = sys.argv[sys.argv.index("--nur") + 1].split(",")
+kap = []
+for cid, g, o, u, q, s in K:
+    out = f"{Z}/f/{cid}"
+    if nur is None or cid in nur:
+        n = clip(cid, out) if q == "clip" else still(q, out)
+    else:
+        n = STILL_N if q != "clip" else (len(os.listdir(f"{out}/d")) if os.path.isdir(f"{out}/d") else 0)
+    if not n: print("FEHLT", cid); continue
+    e = {"id": cid, "n": n, "g": g, "o": o, "u": u, "s": s}
+    if q != "clip": e["b"] = q
+    if cid in HALT: e["h"] = 1
+    if cid in TEMPO: e["t"] = TEMPO[cid]
+    # Version für den Browser-Cache: ändert sich, sobald sich Bilder des Kapitels ändern
+    h = hashlib.md5(str(n).encode())
+    for fn in ([f"{Z}/img/r/{q}.webp"] if q != "clip" else [f"{out}/d/0001.webp", f"{out}/d/{n:04d}.webp", f"{out}/m/0001.webp"]):
+        if os.path.exists(fn): h.update(open(fn, "rb").read())
+    e["v"] = h.hexdigest()[:8]
+    kap.append(e)
+if kap: kap[0]["s"] = 0
+# alte Kapitelordner, die nicht mehr gebraucht werden, melden (nicht löschen)
+alt = sorted(set(os.listdir(f"{Z}/f")) - {k[0] for k in K})
+t = open(f"{S}/index.vorlage.html").read()
+assert t.count("/*GRUPPEN*/[]/*ENDE*/") == 1 and t.count("/*KAPITEL*/[]/*ENDE*/") == 1
+t = t.replace("/*GRUPPEN*/[]/*ENDE*/", json.dumps([{"lang": a, "kurz": b} for a, b in GRUPPEN], ensure_ascii=False))
+t = t.replace("/*KAPITEL*/[]/*ENDE*/", json.dumps(kap, ensure_ascii=False))
+# Drehansicht: Umrundungen als Bildfolgen (10 Bilder/s für weiches Drehen)
+# (Datei, Ordner, Beschriftung, Schnitt (von, bis) oder None, Startposition 0..1)
+ORBITS = [
+    ("orbit-alt", "Heute", None, 0.0),
+    ("orbit", "Fertig", (0, 9.5), 0.0),  # Job d26db50a; ab ~10 s verändert die KI das Gebäude
+]
+orbits = []
+for oid, label, schnitt, start in ORBITS:
+    ov = f"{S}/clips/{oid}.mp4"
+    if not os.path.exists(ov): continue
+    od = f"{Z}/f/{oid}"
+    if nur is None or oid in nur or not os.path.isdir(f"{od}/d"):
+        for s in ("d", "m"):
+            shutil.rmtree(f"{od}/{s}", ignore_errors=True); os.makedirs(f"{od}/{s}")
+        cut = ["-ss", str(schnitt[0]), "-t", str(schnitt[1] - schnitt[0])] if schnitt else []
+        subprocess.check_call(["ffmpeg", "-v", "error", *cut, "-i", ov, "-vf", "fps=10,scale=1600:-2:flags=lanczos", "-c:v", "libwebp", "-quality", "60", "-compression_level", "6", f"{od}/d/%04d.webp"])
+        subprocess.check_call(["ffmpeg", "-v", "error", *cut, "-i", ov, "-vf", "fps=10,crop=ih*4/5:ih,scale=768:960:flags=lanczos", "-c:v", "libwebp", "-quality", "56", "-compression_level", "6", f"{od}/m/%04d.webp"])
+    on = len(os.listdir(f"{od}/d"))
+    h = hashlib.md5(str(on).encode()); h.update(open(f"{od}/d/0001.webp", "rb").read()); h.update(open(f"{od}/d/{on:04d}.webp", "rb").read())
+    orbits.append({"id": oid, "label": label, "n": on, "v": h.hexdigest()[:8], "start": start})
+orbit = orbits or 0
+assert t.count("/*ORBIT*/0/*ENDE*/") == 1
+t = t.replace("/*ORBIT*/0/*ENDE*/", json.dumps(orbit))
+
+open(f"{Z}/index.html", "w").write(t)
+print(len(kap), "Kapitel,", sum(k["n"] for k in kap), "Bilder; nicht mehr gebraucht:", alt)
