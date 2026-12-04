@@ -43,6 +43,7 @@ K = [
  ("w1c", 3, W[3], "Glasfront zum Tal", "clip", 1),
  ("w1d", 3, W[3], "Terrasse", "clip", 0),
 
+ ("ost-eingang", 4, W[4], "Eingang Obergeschosse · Aufzug", "ost-eingang", 1),
  ("treppenhaus", 4, W[4], "Treppenhaus mit Aufzug", "treppenhaus", 1),
  ("w4-lang", 4, W[4], "Wohnen · Essen", "clip", 1),
  ("w4-kueche", 4, W[4], "Küche", "clip", 1),
