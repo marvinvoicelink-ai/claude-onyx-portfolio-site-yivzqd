@@ -124,7 +124,7 @@ a{color:inherit}
   const GRENZE = LAENGE.reduce((a, l) => (a.push(a[a.length - 1] + l), a), [0]);
   const SUMME = GRENZE[N];
   document.documentElement.style.setProperty("--summe", SUMME.toFixed(3));
-  const BLENDE = 0.16; // Länge der Überblendung in Einheiten
+  const BLENDE = 0.5; // Länge der Überblendung in Einheiten (Marvin 04.12.: weicher, Fahrt läuft weiter)
   let satz = innerWidth / innerHeight < 0.9 ? "m" : "d";
 
   /* Sprungleiste */
@@ -187,7 +187,7 @@ a{color:inherit}
     }
     ctx.globalAlpha = 1;
   }
-  function maleKapitel(i, t, alpha = 1) {
+  function maleKapitel(i, t, alpha = 1, nach = 1) {
     const f = frames[KAPITEL[i].id];
     if (!f) return false;
     const n = f.bilder.length, pos = Math.min(Math.max(t, 0), 1) * (n - 1);
@@ -196,10 +196,10 @@ a{color:inherit}
     if (!fertig(A)) for (let d = 1; d < n; d++) { if (fertig(f.bilder[a - d])) { A = f.bilder[a - d]; break; } if (fertig(f.bilder[a + d])) { A = f.bilder[a + d]; break; } }
     if (!fertig(A)) return false;
     // Standbild-Kapitel: langsame Zufahrt, im Browser berechnet
-    if (KAPITEL[i].b) { male(A, alpha, ruhig ? 1 : 1 + 0.06 * Math.min(Math.max(t, 0), 1)); return true; }
-    male(A, alpha);
+    if (KAPITEL[i].b) { male(A, alpha, (ruhig ? 1 : 1 + 0.06 * Math.min(Math.max(t, 0), 1)) * nach); return true; }
+    male(A, alpha, nach);
     const B = f.bilder[b];
-    if (fertig(B) && B !== A && mix > 0.02) male(B, mix * alpha);
+    if (fertig(B) && B !== A && mix > 0.02) male(B, mix * alpha, nach);
     return true;
   }
 
@@ -222,12 +222,12 @@ a{color:inherit}
     }
     const k = KAPITEL[i], x = u - GRENZE[i];
     if (k.s && i > 0 && x < BLENDE) {
-      maleKapitel(i - 1, 1);
-      maleKapitel(i, 0, glatt(x / BLENDE));
+      // weiche Überblendung: das vorige Bild fährt langsam weiter (leichte Zufahrt), das neue läuft schon los
+      const v = x / BLENDE;
+      maleKapitel(i - 1, 1, 1, ruhig ? 1 : 1 + 0.05 * v);
+      maleKapitel(i, t, glatt(v));
     } else {
-      // nach einer Überblendung läuft das Kapitel erst danach los
-      const t2 = k.s && i > 0 ? Math.min((x - BLENDE) / (fahrt - BLENDE), 1) : t;
-      maleKapitel(i, t2);
+      maleKapitel(i, t);
     }
     balken.style.width = `${(p * 100).toFixed(2)}%`;
     hinweis.style.opacity = p < 0.004 ? 1 : 0;
