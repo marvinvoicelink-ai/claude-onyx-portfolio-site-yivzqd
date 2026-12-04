@@ -260,8 +260,8 @@ export default function LeistungenAnfrage({
 
       <label>
         <span style={label}>Um welches Objekt oder Projekt geht es? *</span>
-        {/* Pflicht (Marvin, 28.11.2026): Wer kein Objekt nennen kann, ist kein Kandidat
-            für „erstes Objekt geschenkt“ – filtert die „nur mal eingetragen“-Anfragen. */}
+        {/* Pflicht (Marvin, 28.11.2026): Wer kein Objekt nennen kann, ist noch kein
+            Kunde – filtert die „nur mal eingetragen“-Anfragen. */}
         <input name="objekt" required placeholder={objektBeispiel} className="w-full rounded-[10px] px-4 py-3" style={feld} />
       </label>
 

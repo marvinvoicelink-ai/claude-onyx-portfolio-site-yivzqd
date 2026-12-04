@@ -79,7 +79,7 @@ export function Wechselbild({ vorher, nachher, vorherAlt, nachherAlt, vorherText
   );
 }
 
-export function AnfrageKnopf({ text = "Erstes Objekt geschenkt – anfragen", href = "#anfrage-formular" }: { text?: string; href?: string }) {
+export function AnfrageKnopf({ text = "Jetzt anfragen", href = "#anfrage-formular" }: { text?: string; href?: string }) {
   return (
     <a href={href} className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
       {text} <span aria-hidden="true">→</span>
@@ -133,7 +133,7 @@ export function Gruender({ warum }: { warum: string }) {
           </p>
           <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.7, marginBottom: 12 }}>{warum}</p>
           <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.7, marginBottom: 22 }}>
-            Schreiben Sie mir, und ich rufe Sie persönlich an. Kein Verkaufsgespräch, kein Foliensatz – wir machen Ihr erstes Objekt fertig, und Sie entscheiden dann.
+            Schreiben Sie mir, und ich rufe Sie persönlich an. Kein Foliensatz – wir schauen uns Ihr Objekt an, und Sie entscheiden, womit wir anfangen.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <AnfrageKnopf />
@@ -170,8 +170,8 @@ export function Angebot({
     <section id="anfrage" className="py-16" style={{ background: "var(--near-black-2)", scrollMarginTop: 80 }}>
       <div className="mx-auto px-7 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" style={{ maxWidth: 1180 }}>
         <div className="text-left lg:sticky lg:top-28 self-start">
-          <Kicker>Ihr erstes Objekt</Kicker>
-          <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", marginBottom: 16 }}>Ihr erstes Objekt ist geschenkt.</h2>
+          <Kicker>Ihre Anfrage</Kicker>
+          <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", marginBottom: 16 }}>Erst ein Schritt. Dann entscheiden Sie.</h2>
           <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.65, marginBottom: 18 }}>{text}</p>
           <Haken punkte={["Bezahlt wird pro Objekt – kein Abo", "Videos, Bilder und Website gehören Ihnen", "Werbekonto und Daten bleiben bei Ihnen"]} style={{ color: "var(--warm-grey)", fontSize: "0.98rem" }} />
           {whatsapp && (
@@ -191,13 +191,13 @@ export function Angebot({
 
 /** Fragen, die auf beiden Seiten gleich beantwortet werden. */
 export const FRAGE = {
-  haken: {
-    f: "Wo ist der Haken beim geschenkten ersten Objekt?",
-    a: "Es gibt keinen. Wir möchten, dass Sie an einem echten Objekt sehen, was wir können, bevor Sie etwas bezahlen. Gefällt es Ihnen, machen wir die nächsten Objekte zusammen – bezahlt pro Objekt, ohne Abo. Gefällt es Ihnen nicht, ist nichts weiter zu tun.",
+  schritt: {
+    f: "Muss ich alles auf einmal nehmen?",
+    a: "Nein. Wir fangen mit dem an, was Ihr Objekt gerade braucht – zum Beispiel mit den fertigen Ansichten und eingerichteten Räumen. Danach entscheiden Sie, ob Zeitraffer, Website oder Anzeigen dazukommen. Bezahlt wird pro Objekt, ohne Abo.",
   },
   kosten: {
     f: "Was kostet das?",
-    a: "Bezahlt wird pro Objekt, ohne Abo. Den Preis nennen wir Ihnen im Gespräch, wenn wir wissen, was Sie brauchen. Ihr erstes Objekt ist geschenkt. Schalten Sie Anzeigen, zahlen Sie das Werbebudget direkt an Meta – aus Ihrem eigenen Werbekonto.",
+    a: "Bezahlt wird pro Objekt, ohne Abo. Den Preis nennen wir Ihnen im Gespräch, wenn wir wissen, was Sie brauchen. Schalten Sie Anzeigen, zahlen Sie das Werbebudget direkt an Meta – aus Ihrem eigenen Werbekonto.",
   },
   gehoert: {
     f: "Wem gehört das danach?",
