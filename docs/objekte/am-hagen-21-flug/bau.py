@@ -43,6 +43,7 @@ K = [
  ("w1c", 3, W[3], "Glasfront zum Tal", "clip", 1),
  ("w1d", 3, W[3], "Terrasse", "clip", 0),
 
+ ("treppenhaus", 4, W[4], "Treppenhaus mit Aufzug", "treppenhaus", 1),
  ("w4-lang", 4, W[4], "Wohnen · Essen", "clip", 1),
  ("w4-kueche", 4, W[4], "Küche", "clip", 1),
  ("w4-schlafen", 4, W[4], "Schlafen", "clip", 1),
@@ -72,11 +73,11 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+TRIM = {"drohne-b": (0, 7.0), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
-TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.0, "x3": 1.6, "x4": 1.5, "x5": 1.1}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "x3": 1.6, "x4": 1.5, "x5": 1.1}
 
 def still(bild, out):
     return STILL_N
@@ -121,7 +122,7 @@ t = t.replace("/*KAPITEL*/[]/*ENDE*/", json.dumps(kap, ensure_ascii=False))
 # (Datei, Ordner, Beschriftung, Schnitt (von, bis) oder None, Startposition 0..1)
 ORBITS = [
     ("orbit-alt", "Heute", None, 0.0),
-    ("orbit", "Fertig", (7.6, 15.1), 0.4),  # 0–7,5 s: erfundene Berge im Hintergrund, Kamera schwenkt zurück
+    ("orbit", "Fertig", (0, 9.5), 0.0),  # Job d26db50a; ab ~10 s verändert die KI das Gebäude
 ]
 orbits = []
 for oid, label, schnitt, start in ORBITS:

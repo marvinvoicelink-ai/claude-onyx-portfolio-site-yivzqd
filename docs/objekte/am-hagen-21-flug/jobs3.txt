@@ -43,3 +43,8 @@ w5-lang2 43ae8854-1fdc-41ef-85c0-305d0d841696 (15 s, bleibt im Raum, Schwenk üb
 drohne-a 636b1e16-2d68-4557-8e58-818bee0834f5 (15 s, sued 69883fb3 -> strasse a8da4b56) | drohne-b 57688e2e-7e2b-4088-a380-c22d65502c37 (15 s, nur sued, Orbit)
 orbit afe27b78-8389-48fa-ac5c-21261dbc0c8e (15 s, Umrundung, nur Start Süd 69883fb3)
 orbit-alt d4916ede-2db8-4f7b-9987-2967524b4d83 (15 s, Umrundung Altbau, Start ca190a6d)
+bild sued-korr 84573752-d874-4684-b4fc-6e8e202b5bc4 (4 Tore, 3 Eingaenge, Aufzug, 2 Aussenstellplaetze, Zufahrt; aus 69883fb3) | rohbau-4tore afa099d9-b300-498e-aa15-e996d7b9faa9
+bild sued-zufahrt 5b84c761-4a43-49ec-ab20-d9b26bdff15c (aus 84573752 + Zufahrt)
+bild rohbau2 a4796057-d02a-48a1-ad76-0255487b51df (aus 5b84c761) | drohne-b2 7dbfa447-6ffa-46d0-aa4e-683e9cac966a | orbit2 d26db50a-52e5-42da-b61b-e147da8e9034 (beide 15 s, Start 5b84c761)
+bild treppenhaus f0cbb089-9df5-438e-9c46-fb0eba92e020
+aufbau01-neu 34f4c781-cdcb-4c31-8691-4a042b2edf08 (altbau->rohbau2) | aufbau2-neu 52eb05a4-5944-459c-9624-db1173ffcd28 (rohbau2->5b84c761)
