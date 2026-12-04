@@ -20,8 +20,7 @@ K = [
  ("x4", 0, "Am Hagen 21", "", "clip", 0),
  ("x5", 1, W[1], "Eingang", "clip", 0),
  ("w2a", 1, W[1], "Flur", "clip", 1),
- ("w2a2", 1, W[1], "Wohnen · Essen · Kochen", "clip", 1),
- ("w2-essen", 1, W[1], "Essplatz", "clip", 1),
+ ("w2-lang", 1, W[1], "Wohnen · Essen · Kochen", "clip", 1),
  ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
  ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
  ("w2-kind", 1, W[1], "Kind", "w2-kind", 1),
@@ -30,14 +29,14 @@ K = [
  ("w2c", 1, W[1], "Balkon", "clip", 1),
 
  ("w3a", 2, W[2], "Flur", "clip", 1),
- ("w3-wohnen", 2, W[2], "Wohnen · Kochen", "clip", 1),
+ ("w3-lang", 2, W[2], "Wohnen · Kochen", "clip", 1),
  ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
  ("w3-arbeiten", 2, W[2], "Zimmer zum Tal", "w3-arbeiten", 1),
  ("w3b", 2, W[2], "Balkon", "clip", 1),
 
  ("w1a", 3, W[3], "Flur", "clip", 1),
- ("w1b", 3, W[3], "Kochen · Essen · Wohnen", "clip", 1),
+ ("w1-lang", 3, W[3], "Kochen · Essen · Wohnen", "clip", 1),
  ("w1-schlafen", 3, W[3], "Schlafen", "clip", 1),
  ("w1-elternbad", 3, W[3], "Elternbad", "w1-elternbad", 1),
  ("w1-kind1", 3, W[3], "Kind 1", "w1-kind1", 1),
@@ -47,7 +46,7 @@ K = [
  ("w1d", 3, W[3], "Terrasse", "clip", 0),
 
  ("w4a", 4, W[4], "Flur", "clip", 1),
- ("w4-essen", 4, W[4], "Essplatz", "clip", 1),
+ ("w4-lang", 4, W[4], "Wohnen · Essen", "clip", 1),
  ("w4-kueche", 4, W[4], "Küche", "clip", 1),
  ("w4-schlafen", 4, W[4], "Schlafen", "clip", 1),
  ("w4-elternbad", 4, W[4], "Elternbad", "w4-elternbad", 1),
@@ -60,6 +59,7 @@ K = [
  ("w4c", 4, W[4], "Balkon", "clip", 0),
 
  ("w5a", 5, W[5], "Flur", "clip", 1),
+ ("w5-lang", 5, W[5], "Wohnen · Essen · Kochen", "clip", 1),
  ("w5-kueche", 5, W[5], "Kochen", "clip", 1),
  ("w5-schlafen", 5, W[5], "Schlafen", "clip", 1),
  ("w5-elternbad", 5, W[5], "Elternbad", "w5-elternbad", 1),
@@ -67,7 +67,7 @@ K = [
  ("w5-kind2", 5, W[5], "Kind 2", "w5-kind2", 1),
  ("w5-arbeiten", 5, W[5], "Arbeiten", "w5-arbeiten", 1),
  ("w5-bad", 5, W[5], "Bad", "w5-bad", 1),
- ("w5b", 5, W[5], "Wohnen · Essen", "clip", 1),
+ ("w5b", 5, W[5], "Glasfront zum Tal", "clip", 1),
  ("w5c", 5, W[5], "Dachterrasse", "clip", 0),
 ]
 
@@ -76,7 +76,7 @@ HALT = {"w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+TRIM = {"w2-lang": (0, 11.0), "w5-lang": (0, 6.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}

@@ -33,3 +33,9 @@ bild w3-bad 7616eb16-a50e-478c-9351-25d717eeec20 (w1-elternbad 9e4be808 NICHT ve
 bild aufbau-altbau ca190a6d-c69f-4ca3-999f-b9df624043bf (aus leer cb4ca48d + echte Altbau-Fotos b2ffe4c1, 5105f86a)
 aufbau0 031e73b0-b2a5-42f8-a95f-ae5684c2dc55 altbau->leer (Abriss)
 aufbau01 b23eb734-733f-450a-8a6c-cea54720dd5c altbau->rohbau (Umbau statt Abriss)
+# 04.12. lange Weitwinkel-Fahrten (12 s, nur Startbild) durch den Wohnbereich, Marvin: „mehr Fläche sehen“
+w2-lang f3cfe98c-73b4-495d-ad94-bc63a9bbe9ee (start w2-wohnen 854b268d)
+w3-lang 83be254d-a7ce-4988-a265-57f5ad08b441 (start Bild 0 von w3-wohnen, Upload b3d38130)
+w1-lang 23139b91-7db7-40c1-8623-735fba348d6d (start w1-wohnen 9b5bc4c1)
+w4-lang 0fdc2045-4219-4cef-8bb2-2598c7acc362 (start w4-wohnen d7b6e6c7)
+w5-lang 4fc9edb5-8449-4a78-89fc-1b1510aac13a (start w5-wohnen 95b843f5)

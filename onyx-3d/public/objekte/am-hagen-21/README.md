@@ -119,3 +119,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Danach offen: Rechnung (Vertriebs-Chat; Steuersatz im CRM klären), Leitfaden für Bauträger-Objekte (Drive, ONYX Studio), zwei weitere Objekte von Ali.
 - Marvin 03.12.: Übergabetermin mit Ali am Montag (07.12.2026), dort auch Zahlung. Danach entscheidet Ali über Objekt 2. Der Bau-Zeitraffer am Anfang der Seite war bewusst ein Extra, um ihn bei den nächsten Objekten als eigenen Posten zu verkaufen.
 - Ali 03.12. (Foto vom Weg unterhalb, Altbau-Giebelseite, Finger zeigt auf den Hang links Richtung Tanne): bis dahin geht der Anbau. Passt zur Südansicht im Plan (Altbau im rechten Teil, gestrichelter alter Giebel; Neubau nach Westen Richtung Tannen) und zur Darstellung auf der Seite. Keine Änderung nötig.
+
+## 04.12.2026: mehr Fläche, langsamer, Handy breiter
+- Marvin: „Kamerafahrten größer, mehr von der Wohnung sehen, nicht so schnell; längere Fahrten, nicht mehr Räume, sondern mehr Fläche.“
+- Handy: Bildfolgen m jetzt 4:5 (768×960) statt 9:16 (608×1080), in voller Breite gezeigt, darüber/darunter dieselbe Szene weichgezeichnet. Man sieht ca. 45 % statt 32 % der Bildbreite. Standbilder ebenso (Ausschnitt im Browser).
+- Tempo: Scrollweg je Bild n/30 statt n/42 (ca. 40 % langsamer), Mindestlänge 0,6; Standbild-Zufahrt nur noch 6 % statt 10 %.
+- Je Wohnung eine lange Weitwinkel-Fahrt (12 s, 16-mm-Look, nur Startbild) durch Wohnen/Essen/Kochen: w2-lang, w3-lang, w1-lang, w4-lang, w5-lang (Jobs in jobs3.txt). Ersetzen w2a2 + w2-essen, w3-wohnen, w1b, w4-essen; bei W5 zusätzlich nach dem Flur. Schnitte: w2-lang 0–11 s, w5-lang 0–6 s (danach Fahrt durch die Glasscheibe auf eine Steinterrasse).
