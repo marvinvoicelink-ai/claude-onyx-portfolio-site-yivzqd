@@ -131,7 +131,9 @@ a{color:inherit}
   const wahl = $("#wahl");
   const sprung = (i, weich = true) => {
     const start = bahn.getBoundingClientRect().top + scrollY, gesamt = bahn.offsetHeight - innerHeight;
-    scrollTo({ top: start + gesamt * ((GRENZE[i] + 0.02) / SUMME), behavior: weich && !ruhig ? "smooth" : "auto" });
+    // hinter die Überblendung springen, sonst sieht man noch das vorige Kapitel
+    const nach = (KAPITEL[i].s ? BLENDE : 0) + 0.02;
+    scrollTo({ top: start + gesamt * ((GRENZE[i] + nach) / SUMME), behavior: weich && !ruhig ? "smooth" : "auto" });
   };
   const knoepfe = GRUPPEN.map((g, gi) => {
     const li = document.createElement("li"), b = document.createElement("button");

@@ -19,7 +19,6 @@ K = [
  ("x3", 0, "Am Hagen 21", "", "clip", 0),
  ("x4", 0, "Am Hagen 21", "", "clip", 0),
  ("x5", 1, W[1], "Eingang", "clip", 0),
- ("w2a", 1, W[1], "Flur", "clip", 1),
  ("w2-lang", 1, W[1], "Wohnen · Essen · Kochen", "clip", 1),
  ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
  ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
@@ -28,14 +27,12 @@ K = [
  ("w2b", 1, W[1], "Glasfront zum Tal", "clip", 1),
  ("w2c", 1, W[1], "Balkon", "clip", 1),
 
- ("w3a", 2, W[2], "Flur", "clip", 1),
  ("w3-lang", 2, W[2], "Wohnen · Kochen", "clip", 1),
  ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
  ("w3-arbeiten", 2, W[2], "Zimmer zum Tal", "w3-arbeiten", 1),
  ("w3b", 2, W[2], "Balkon", "clip", 1),
 
- ("w1a", 3, W[3], "Flur", "clip", 1),
  ("w1-lang", 3, W[3], "Kochen · Essen · Wohnen", "clip", 1),
  ("w1-schlafen", 3, W[3], "Schlafen", "clip", 1),
  ("w1-elternbad", 3, W[3], "Elternbad", "w1-elternbad", 1),
@@ -45,7 +42,6 @@ K = [
  ("w1c", 3, W[3], "Glasfront zum Tal", "clip", 1),
  ("w1d", 3, W[3], "Terrasse", "clip", 0),
 
- ("w4a", 4, W[4], "Flur", "clip", 1),
  ("w4-lang", 4, W[4], "Wohnen · Essen", "clip", 1),
  ("w4-kueche", 4, W[4], "Küche", "clip", 1),
  ("w4-schlafen", 4, W[4], "Schlafen", "clip", 1),
@@ -58,7 +54,6 @@ K = [
  ("w4b", 4, W[4], "Glasfront zum Tal", "clip", 1),
  ("w4c", 4, W[4], "Balkon", "clip", 0),
 
- ("w5a", 5, W[5], "Flur", "clip", 1),
  ("w5-lang", 5, W[5], "Wohnen · Essen · Kochen", "clip", 1),
  ("w5-kueche", 5, W[5], "Kochen", "clip", 1),
  ("w5-schlafen", 5, W[5], "Schlafen", "clip", 1),
