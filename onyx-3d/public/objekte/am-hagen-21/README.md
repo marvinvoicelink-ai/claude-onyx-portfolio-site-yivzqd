@@ -160,3 +160,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Reihenfolge je Wohnung: Tür/Flur → Wohnen/Küche → Glasfront → Balkon, danach Schlafen, Bäder, Kinderzimmer.
 - Ausnahme W5: Nebenräume vor Glasfront/Dachterrasse, denn die Seite endet mit dem Flug von der Dachterrasse übers Tal (w5-ausflug, Landschaft unverändert aus dem Terrassenbild nach Marvins Fotos).
 - Die KI springt am Ende der Fahrten ins Zielbild: deshalb TRIM in bau.py (w2-tuer 3,3 s, w1-tuer 7 s, w4-tuer 8,5 s, w5-tuer 8,8 s). Job-IDs in docs/objekte/am-hagen-21-flug/jobs3.txt.
+
+## 06.12.2026 (2) – Räume dürfen sich nicht widersprechen (Marvin)
+- Marvin: Couch stand in einer Fahrt Richtung Regal, in der nächsten gespiegelt vor dem Fernseher. Ursache: jede Fahrt ist ein eigenes KI-Video ohne gemeinsames 3D-Modell.
+- Regel ab jetzt: je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Wohnungstür, nach Grundriss). Kein Raum kommt zweimal vor. „Lieber weniger Räume, dafür passend zum Plan."
+- Entfernt aus der Seite (Bildfolgen liegen noch in f/): w1-lang, w1c, w2-lang, w2b, w4-lang, w4-kueche, w4b, w5-lang, w5-kueche, w5b. W3 bleibt (Eingang und Wohnfahrt passen zusammen).
+- Vor jeder Wohnung der Zugang: W3/W4/W5 „Treppenhaus mit Aufzug" (Standbild treppenhaus, Kapitel w3-trh, treppenhaus, w5-trh), W2 Haustür (x5), W1 neues Bild w1-eingang (Außentreppe von der Straße hinunter zur Tür WE1, laut Grundriss UG1).

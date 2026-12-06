@@ -63,3 +63,5 @@ w5-tuer adcfd488-e5f4-46df-a521-ddd54ef467ba (start 4a58f82c, end w5-wohnen 95b8
 w1-tuer 2e2d5e9e-9c24-4b21-b3db-235412866306 (start faaa2c4e, end w1-wohnen 9b5bc4c1, 12 s)
 w3-tuer bbb1ae5b-f061-49f0-add5-08b3ec89b93c (start c8d2c195, end b3d38130-225a-4b0e-9b55-e67e57f19b37, 12 s)
 w5-ausflug 6b38b708-1a10-4e32-a054-5a4c6f2d991b (Schluss: von der Dachterrasse W5 übers Tal, start w5-terrasse 5004411d, 8 s)
+w2-tuer v2 7d73a7e2-bb65-4827-8dab-4419c4078a0c (15 s, nur Startbild 1c598e02, ohne Endbild – kein Sprung ins Zielbild)
+w1-eingang Bild 6f1f5b72-ed75-4a0d-b199-4e0bc73d714b (Außentreppe hinunter zur Tür WE1, Referenz erstes Bild x5, Upload 1784ecf4)
