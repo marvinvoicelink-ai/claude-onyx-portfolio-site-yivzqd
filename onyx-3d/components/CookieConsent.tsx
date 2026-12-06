@@ -1,6 +1,41 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import type { Lang } from "@/lib/i18n";
+
+type Text = { lead: string; strong: string; rest: string; link: string; decline: string; accept: string };
+
+// Kurz gehalten: Auf dem Handy nahm der alte Text fast die halbe Bildfläche
+// ein und ging im dunklen Seitenhintergrund unter (Marvin, 30.11.2026).
+const TEXT: Record<Lang, Text> = {
+  de: {
+    lead: "Wir nutzen ",
+    strong: "Cookies für Werbe-Tracking (Meta Pixel)",
+    rest: ", um zu sehen, welche Anzeigen funktionieren. Ohne deine Zustimmung wird nichts geladen. Mehr in der ",
+    link: "Datenschutzerklärung",
+    decline: "Ablehnen",
+    accept: "Akzeptieren",
+  },
+  es: {
+    lead: "Usamos ",
+    strong: "cookies de seguimiento publicitario (Meta Pixel)",
+    rest: " para saber qué anuncios funcionan. Sin tu consentimiento no se carga nada. Más en la ",
+    link: "política de privacidad (en alemán)",
+    decline: "Rechazar",
+    accept: "Aceptar",
+  },
+};
+
+// Die Seiten für Makler und Bauträger siezen; der Banner dort auch.
+const TEXT_SIE: Text = {
+  ...TEXT.de,
+  rest: ", um zu sehen, welche Anzeigen funktionieren. Ohne Ihre Zustimmung wird nichts geladen. Mehr in der ",
+};
+
+function siezen(pfad: string) {
+  return /^\/(immobilien|objekte)(\/|$)/.test(pfad);
+}
 
 declare global {
   interface Window {
@@ -43,7 +78,9 @@ function loadMetaPixel() {
   window.fbq?.("track", "PageView");
 }
 
-export default function CookieConsent() {
+export default function CookieConsent({ lang }: { lang: Lang }) {
+  const pfad = usePathname() ?? "";
+  const t = lang === "de" && siezen(pfad) ? TEXT_SIE : TEXT[lang];
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -76,43 +113,51 @@ export default function CookieConsent() {
 
   if (!visible) return null;
 
+  // Abgesetzte Karte mit Amber-Rahmen statt einer Leiste in Seitenfarbe:
+  // Die alte Leiste (#161616 auf #111111) war am Handy kaum zu erkennen.
   return (
     <div
-      className="fixed left-0 right-0 bottom-0"
-      style={{
-        zIndex: 200,
-        background: "var(--near-black-2)",
-        borderTop: "1px solid var(--hairline)",
-        padding: "22px 28px",
-        boxShadow: "0 -12px 32px -12px rgba(0,0,0,0.4)",
-      }}
+      role="dialog"
+      aria-live="polite"
+      aria-label={t.strong}
+      className="fixed left-0 right-0 bottom-0 px-3 sm:px-6"
+      style={{ zIndex: 200, paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto flex flex-wrap items-center justify-between gap-6" style={{ maxWidth: 1180 }}>
-        <p style={{ color: "var(--warm-grey-dim)", fontSize: "0.92rem", lineHeight: 1.6, maxWidth: "62ch", flex: "1 1 320px" }}>
-          Diese Seite nutzt <strong style={{ color: "var(--warm-grey)" }}>Cookies für Werbe-Tracking (Meta Pixel)</strong>,
-          damit wir sehen, welche Anzeigen funktionieren. Ohne deine Zustimmung wird kein Pixel geladen — die Seite
-          funktioniert in jedem Fall. Details dazu in der{" "}
-          <a href="/datenschutz" style={{ color: "var(--amber)" }}>
-            Datenschutzerklärung
+      <div
+        className="on-dark mx-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 rounded-2xl"
+        style={{
+          maxWidth: 1180,
+          background: "#202020",
+          border: "1.5px solid var(--amber)",
+          padding: "14px 16px",
+          boxShadow: "0 10px 40px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,0,0,0.4)",
+        }}
+      >
+        <p style={{ color: "var(--warm-grey)", fontSize: "0.86rem", lineHeight: 1.5, maxWidth: "70ch", margin: 0 }}>
+          {t.lead}
+          <strong style={{ color: "#fff" }}>{t.strong}</strong>
+          {t.rest}
+          <a href="/datenschutz" style={{ color: "var(--amber)", textDecoration: "underline" }}>
+            {t.link}
           </a>
           .
         </p>
-        <div className="flex gap-3 flex-wrap">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:shrink-0">
           <button
             type="button"
             onClick={decline}
             className="rounded-[10px] px-5 py-2.5 font-semibold btn-ghost"
-            style={{ background: "transparent", color: "var(--warm-grey)", border: "1px solid var(--hairline)", fontSize: 14 }}
+            style={{ background: "transparent", color: "var(--warm-grey)", border: "1px solid rgba(245,242,236,0.55)", fontSize: 14 }}
           >
-            Ablehnen
+            {t.decline}
           </button>
           <button
             type="button"
             onClick={accept}
             className="rounded-[10px] px-5 py-2.5 font-semibold btn-amber"
-            style={{ background: "var(--amber)", color: "#161104", fontSize: 14 }}
+            style={{ background: "var(--amber)", color: "#12141a", fontSize: 14 }}
           >
-            Akzeptieren
+            {t.accept}
           </button>
         </div>
       </div>
