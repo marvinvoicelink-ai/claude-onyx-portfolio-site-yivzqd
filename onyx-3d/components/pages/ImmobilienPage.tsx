@@ -184,7 +184,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
             <p style={{ fontSize: "1.12rem", lineHeight: 1.65, color: "var(--warm-grey-dim)", maxWidth: 560, marginBottom: 28 }}>{hero.text}</p>
             <div className="flex flex-wrap gap-3.5">
               <a href="#anfrage" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-                3D-Visualisierung kostenlos – anfragen <span aria-hidden="true">→</span>
+                <span><span style={{ whiteSpace: "nowrap" }}>3D-Visualisierung</span> kostenlos – anfragen</span> <span aria-hidden="true">→</span>
               </a>
               <a href="#leistungen" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-ghost" style={{ color: "var(--warm-grey)", border: "1px solid var(--hairline)" }}>
                 Leistungen ansehen
@@ -277,7 +277,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href="#anfrage-formular" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-                3D-Visualisierung kostenlos – anfragen <span aria-hidden="true">→</span>
+                <span><span style={{ whiteSpace: "nowrap" }}>3D-Visualisierung</span> kostenlos – anfragen</span> <span aria-hidden="true">→</span>
               </a>
               <a href="tel:+4917632273522" style={{ color: "var(--warm-grey)", fontSize: 15 }}>
                 Lieber direkt anrufen: <span style={{ color: "var(--amber)", textDecoration: "underline", textUnderlineOffset: 3 }}>0176 3227 3522</span>
@@ -333,7 +333,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
           </p>
           <div className="mt-8">
             <a href="#anfrage" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-              3D-Visualisierung kostenlos – anfragen <span aria-hidden="true">→</span>
+              <span><span style={{ whiteSpace: "nowrap" }}>3D-Visualisierung</span> kostenlos – anfragen</span> <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

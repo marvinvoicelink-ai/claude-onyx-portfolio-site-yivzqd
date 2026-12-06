@@ -84,10 +84,25 @@ export type GeschenkFuer = "Bauträger" | "Kunden";
 export const geschenkSatz = (wer: GeschenkFuer = "Kunden") =>
   `Für die ersten drei ${wer}, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos.`;
 
+/** Knopftext, in dem „3D-Visualisierung“ beim Umbruch am Handy nicht am Bindestrich zerfällt. */
+export function KnopfText({ text }: { text: string }) {
+  const teile = text.split("3D-Visualisierung");
+  return (
+    <span>
+      {teile.map((teil, i) => (
+        <span key={i}>
+          {i > 0 && <span style={{ whiteSpace: "nowrap" }}>3D-Visualisierung</span>}
+          {teil}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function AnfrageKnopf({ text = "3D-Visualisierung kostenlos – anfragen", href = "#anfrage-formular" }: { text?: string; href?: string }) {
   return (
     <a href={href} className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-      {text} <span aria-hidden="true">→</span>
+      <KnopfText text={text} /> <span aria-hidden="true">→</span>
     </a>
   );
 }
