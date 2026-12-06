@@ -131,6 +131,12 @@ nachgeladen wird. Pixel lädt nur nach Cookie-Zustimmung.
 - Kein eigenes Formular-Backend/Server-Code — Netlify Forms übernimmt das
   Auffangen der Submits, keine zusätzliche Infrastruktur
 
+## Orientierungsprompts
+Vorlagen, an denen sich neue Aufträge orientieren, liegen in `docs/prompts/`:
+- `3d-haus-aus-grundriss.md` – begehbares 3D-Haus aus Grundriss und Fotos als
+  eine einzige HTML-Datei (Marvin, 06.12.2026). Vorlage, kein Auftrag: gebaut
+  wird erst, wenn ein Grundriss mitgeschickt wird.
+
 ## Status / Nächster Schritt
 White-Label-Section (Hero, Leistungsblock, Referenz-Card, Abgrenzung, CTAs)
 als index.html gebaut, live auf Netlify unter onyx-ai.de. Kontaktformular
