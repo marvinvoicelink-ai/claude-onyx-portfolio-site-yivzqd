@@ -49,3 +49,8 @@ bild rohbau2 a4796057-d02a-48a1-ad76-0255487b51df (aus 5b84c761) | drohne-b2 7db
 bild treppenhaus f0cbb089-9df5-438e-9c46-fb0eba92e020
 aufbau01-neu 34f4c781-cdcb-4c31-8691-4a042b2edf08 (altbau->rohbau2) | aufbau2-neu 52eb05a4-5944-459c-9624-db1173ffcd28 (rohbau2->5b84c761)
 bild ost-eingang c2e6149b-7595-4073-8aa1-d26151c1e287 (Außentreppe, Eingang OG, Aufzug; Ref 5b84c761)
+# 06.12. 360°-Runde Neubau, Keyframes gleiche Drohnenposition: S ca85caeb-e2f6-4e8b-be82-8b188aba6bdf | O a9a0e547-ca87-468b-ad01-7739ab353343 | N 40e59b2c-fb09-4117-a8ad-f3090100ec3f | W a53fe738-8b97-4f57-bad7-06feb28e8045
+W2 b15605bd-8712-49da-a8bd-4dd2febb3349 | rund-SO 7a044bc0-b0f6-4380-af17-e8b141ff33c6 | rund-ON 5851c964-faff-4597-b009-9fb96d46c7f2
+rund-NW 4621b3d0-6498-4512-9b4c-580ca3a917b0 | rund-WS 567baa80-a7f3-4b0a-b133-b562eb74f61e (Keyframe W = b15605bd)
+rund-ON2 4f43d264-4e6b-4742-b764-e906547be018 (Neuversuch, r2 springt in der Mitte)
+rund-WS2 7160f65c-0af4-433d-8268-4bf69e53570f (Neuversuch, r4 erfindet Berge)

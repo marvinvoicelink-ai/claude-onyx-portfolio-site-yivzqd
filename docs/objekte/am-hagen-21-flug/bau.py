@@ -120,13 +120,14 @@ assert t.count("/*GRUPPEN*/[]/*ENDE*/") == 1 and t.count("/*KAPITEL*/[]/*ENDE*/"
 t = t.replace("/*GRUPPEN*/[]/*ENDE*/", json.dumps([{"lang": a, "kurz": b} for a, b in GRUPPEN], ensure_ascii=False))
 t = t.replace("/*KAPITEL*/[]/*ENDE*/", json.dumps(kap, ensure_ascii=False))
 # Drehansicht: Umrundungen als Bildfolgen (10 Bilder/s für weiches Drehen)
-# (Datei, Ordner, Beschriftung, Schnitt (von, bis) oder None, Startposition 0..1)
+# (Datei, Beschriftung, Schnitt (von, bis) oder None, Startposition 0..1[, rund])  rund=1: geschlossene 360°-Runde
 ORBITS = [
     ("orbit-alt", "Heute", None, 0.0),
-    ("orbit", "Fertig", (0, 9.5), 0.0),  # Job d26db50a; ab ~10 s verändert die KI das Gebäude
+    ("rund360", "Fertig", None, 0.0, 1),  # 06.12.: volle Runde S→O→N→W→S aus 4 Übergängen (jobs3.txt)
 ]
 orbits = []
-for oid, label, schnitt, start in ORBITS:
+for eintrag in ORBITS:
+    oid, label, schnitt, start = eintrag[:4]; rund = eintrag[4] if len(eintrag) > 4 else 0
     ov = f"{S}/clips/{oid}.mp4"
     if not os.path.exists(ov): continue
     od = f"{Z}/f/{oid}"
@@ -138,7 +139,7 @@ for oid, label, schnitt, start in ORBITS:
         subprocess.check_call(["ffmpeg", "-v", "error", *cut, "-i", ov, "-vf", "fps=10,crop=ih*4/5:ih,scale=768:960:flags=lanczos", "-c:v", "libwebp", "-quality", "56", "-compression_level", "6", f"{od}/m/%04d.webp"])
     on = len(os.listdir(f"{od}/d"))
     h = hashlib.md5(str(on).encode()); h.update(open(f"{od}/d/0001.webp", "rb").read()); h.update(open(f"{od}/d/{on:04d}.webp", "rb").read())
-    orbits.append({"id": oid, "label": label, "n": on, "v": h.hexdigest()[:8], "start": start})
+    orbits.append({"id": oid, "label": label, "n": on, "v": h.hexdigest()[:8], "start": start, "rund": rund})
 orbit = orbits or 0
 assert t.count("/*ORBIT*/0/*ENDE*/") == 1
 t = t.replace("/*ORBIT*/0/*ENDE*/", json.dumps(orbit))

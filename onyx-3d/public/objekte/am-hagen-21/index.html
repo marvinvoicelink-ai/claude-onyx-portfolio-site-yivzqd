@@ -90,6 +90,11 @@ a{color:inherit}
 .rund .ki{position:absolute;right:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
 .rund .lade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 12px/1 var(--sans);color:var(--tinte-2)}
 .wahl .rundum{color:var(--gruen)}
+.rund-zoom{position:absolute;left:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;gap:2px;border-radius:999px;padding:4px}
+.rund-zoom button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font:500 20px/1 var(--sans);color:var(--tinte)}
+.rund-zoom button:hover{background:rgba(0,0,0,.06)}.rund-zoom button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
+.rund-zoom span{min-width:48px;text-align:center;font:600 11.5px/1 var(--sans);color:var(--tinte-2)}
+@media (max-width:700px){.rund .tipp{bottom:calc(70px + env(safe-area-inset-bottom));font-size:11px;padding:8px 12px}}
 .rund-wahl{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2;display:flex;gap:4px;border-radius:999px;padding:4px}
 .rund-wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 16px;font:600 12.5px/1 var(--sans);color:var(--tinte-2)}
 .rund-wahl button[aria-pressed="true"]{background:var(--gruen);color:#fff}
@@ -119,8 +124,9 @@ a{color:inherit}
   <canvas id="rund-leinwand"></canvas>
   <p class="lade" id="rund-lade">Lädt …</p>
   <div class="rund-wahl glas" id="rund-wahl" role="group" aria-label="Welches Haus"></div>
+  <div class="rund-zoom glas" role="group" aria-label="Zoom"><button type="button" id="rund-minus" aria-label="Herauszoomen">−</button><span id="rund-zoom-wert" aria-live="polite">100 %</span><button type="button" id="rund-plus" aria-label="Hineinzoomen">+</button></div>
   <button class="zu glas" id="rund-zu" type="button" aria-label="Drehansicht schließen">×</button>
-  <p class="tipp glas" id="rund-tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Ziehen, um das Haus zu drehen</p>
+  <p class="tipp glas" id="rund-tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen</p>
   <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung</p>
 </div>
 
@@ -183,11 +189,13 @@ a{color:inherit}
     frames[k.id] = { satz, bilder };
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
-  const ORBITS = [{"id": "orbit-alt", "label": "Heute", "n": 151, "v": "793c28a2", "start": 0.0}, {"id": "orbit", "label": "Fertig", "n": 95, "v": "f37f2f69", "start": 0.0}];
+  const ORBITS = [{"id": "orbit-alt", "label": "Heute", "n": 151, "v": "793c28a2", "start": 0.0, "rund": 0}, {"id": "rund360", "label": "Fertig", "n": 273, "v": "3dccd592", "start": 0.0, "rund": 1}];
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
-    let akt = zustand[0], ziehe = false, x0 = 0, p0 = 0, zuvor = null;
+    let akt = zustand[0], ziehe = false, x0 = 0, y0 = 0, p0 = 0, zuvor = null;
+    let zoom = 1, zx = 0, zy = 0, zx0 = 0, zy0 = 0; const ZMAX = 3; // Zoom und Verschiebung (Bildmitte = 0)
+    const finger = new Map(); let pinch0 = 0, zoom0 = 1;
     const ladeOrbit = (z) => {
       const s = innerWidth / innerHeight < 0.9 ? "m" : "d";
       if (z.rb && z.satz === s) return; z.satz = s;
@@ -197,16 +205,30 @@ a{color:inherit}
       const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
       if (rl.width !== W || rl.height !== H) { rl.width = W; rl.height = H; }
       const N = akt.o.n;
-      akt.pos = Math.min(Math.max(akt.pos, 0), N - 1); // keine volle Runde: an den Enden stehen bleiben
-      const k = Math.round(akt.pos);
+      // volle Runde (rund: 1): endlos weiterdrehen; sonst an den Enden stehen bleiben
+      if (akt.o.rund) akt.pos = ((akt.pos % N) + N) % N; else akt.pos = Math.min(Math.max(akt.pos, 0), N - 1);
+      const k = Math.round(akt.pos) % N;
       let img = akt.rb && akt.rb[k];
       for (let d = 1; akt.rb && !(img && img.complete && img.naturalWidth) && d < N; d++) img = akt.rb[k - d] || akt.rb[k + d];
       if (!img || !img.naturalWidth) { ladeHinweis.style.display = ""; return; }
       ladeHinweis.style.display = "none";
-      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-      rctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom, dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      // Verschiebung begrenzen, damit kein Rand sichtbar wird
+      const mx = Math.max(0, (dw - W) / 2), my = Math.max(0, (dh - H) / 2);
+      zx = Math.min(Math.max(zx, -mx), mx); zy = Math.min(Math.max(zy, -my), my);
+      rctx.drawImage(img, (W - dw) / 2 + zx, (H - dh) / 2 + zy, dw, dh);
+      zoomAnz();
     }
-    const waehle = (z) => { akt = z; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
+    const dprZ = () => Math.min(devicePixelRatio || 1, 2);
+    function setzeZoom(neu, cx = innerWidth / 2, cy = innerHeight / 2) {
+      neu = Math.min(Math.max(neu, 1), ZMAX);
+      const d = dprZ(), px = (cx - innerWidth / 2) * d, py = (cy - innerHeight / 2) * d, f = neu / zoom;
+      zx = px - (px - zx) * f; zy = py - (py - zy) * f; zoom = neu;
+      if (zoom === 1) { zx = 0; zy = 0; }
+      male360();
+    }
+    function zoomAnz() { const z = $("#rund-zoom-wert"); if (z) z.textContent = Math.round(zoom * 100) + " %"; }
+    const waehle = (z) => { akt = z; zoom = 1; zx = 0; zy = 0; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
     ORBITS.forEach((o, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o.label; b.addEventListener("click", () => waehle(zustand[i])); umsch.appendChild(b); });
     if (ORBITS.length < 2) umsch.style.display = "none";
     const oeffne = () => {
@@ -217,15 +239,36 @@ a{color:inherit}
       rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); waehle(z);
     };
     const schliesse = () => { rund.classList.remove("offen"); document.documentElement.style.overflow = ""; if (zuvor) zuvor.focus(); };
-    const schritt = () => akt.o.n / Math.max(innerWidth * 0.9, 300); // eine Bildschirmbreite ziehen ≈ ganze Aufnahme
-    rund.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; ziehe = true; x0 = e.clientX; p0 = akt.pos; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0; });
-    rund.addEventListener("pointermove", (e) => { if (!ziehe) return; akt.pos = p0 - (e.clientX - x0) * schritt(); male360(); });
-    const los = () => { ziehe = false; rund.classList.remove("zieht"); };
+    const schritt = () => (akt.o.rund ? akt.o.n / 2 : akt.o.n) / Math.max(innerWidth * 0.9, 300); // volle Runde: eine Bildschirmbreite ≈ halbe Runde
+    rund.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (finger.size === 2) { const [a, b] = [...finger.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; ziehe = false; return; }
+      ziehe = true; x0 = e.clientX; y0 = e.clientY; p0 = akt.pos; zx0 = zx; zy0 = zy; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0;
+    });
+    rund.addEventListener("pointermove", (e) => {
+      if (finger.has(e.pointerId)) finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (finger.size === 2) { const [a, b] = [...finger.values()]; if (pinch0) setzeZoom(zoom0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0, (a.x + b.x) / 2, (a.y + b.y) / 2); return; }
+      if (!ziehe) return;
+      // waagerecht ziehen = drehen; senkrecht ziehen = bei Zoom verschieben
+      akt.pos = p0 - (e.clientX - x0) * schritt();
+      if (zoom > 1) zy = zy0 + (e.clientY - y0) * dprZ();
+      male360();
+    });
+    const los = (e) => { if (e && finger.has(e.pointerId)) finger.delete(e.pointerId); if (finger.size < 2) pinch0 = 0; ziehe = false; rund.classList.remove("zieht"); };
     rund.addEventListener("pointerup", los); rund.addEventListener("pointercancel", los);
-    rund.addEventListener("wheel", (e) => { e.preventDefault(); akt.pos += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * schritt() * 0.6; tipp.style.opacity = 0; male360(); }, { passive: false });
+    rund.addEventListener("wheel", (e) => {
+      e.preventDefault(); tipp.style.opacity = 0;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { akt.pos += e.deltaX * schritt() * 0.6; male360(); }
+      else setzeZoom(zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY); // Mausrad / Pinch am Trackpad
+    }, { passive: false });
+    $("#rund-plus").addEventListener("click", () => setzeZoom(zoom * 1.4));
+    $("#rund-minus").addEventListener("click", () => setzeZoom(zoom / 1.4));
+    rund.addEventListener("dblclick", (e) => setzeZoom(zoom > 1.05 ? 1 : 2, e.clientX, e.clientY));
     rund.addEventListener("keydown", (e) => {
       if (e.key === "Escape") schliesse();
       else if (e.key === "ArrowRight") { akt.pos += 2; male360(); } else if (e.key === "ArrowLeft") { akt.pos -= 2; male360(); }
+      else if (e.key === "+" || e.key === "=") setzeZoom(zoom * 1.25); else if (e.key === "-") setzeZoom(zoom / 1.25);
     });
     $("#rund-zu").addEventListener("click", schliesse);
     addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(akt); male360(); } });

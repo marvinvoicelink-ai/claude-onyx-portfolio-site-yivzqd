@@ -147,3 +147,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Neue Szene „Treppenhaus mit Aufzug“ (Bild f0cbb089) vor Wohnung 4: Aufzugtür aus Edelstahl, Treppe nach oben.
 - Offen/mit Ali prüfen: Straße vor dem Vorplatz ist aus Planlage (Zufahrt von Süden) abgeleitet; Lage des Aufzugs innen vereinfacht dargestellt.
 - Nachtrag 04.12. abends: Marvin: „wenn es so im Plan steht, so machen“. Neue Szene „Eingang Obergeschosse · Aufzug“ (Bild c2e6149b, Blick von Osten nach Ansicht Ost 4022): Aufzugturm mit Edelstahltür, Außentreppe an der Ostseite hoch zum Eingang der Obergeschosse mit Vordach, dazu 4 Tore und die beiden anderen Eingänge. Steht vor „Treppenhaus mit Aufzug“ am Anfang von Wohnung 4. Luftbild x3 geprüft: zeigt Nord-/Westseite, Aufzug dort richtigerweise nicht sichtbar.
+
+## 06.12.2026: volle 360°-Runde ums fertige Haus, Zoom
+- Marvin: Kunde soll das fertige Haus einmal komplett rundum sehen und mit der Maus herumgehen; Zoom rein/raus. Altbau-Drehansicht bleibt wie sie ist.
+- 4 Keyframes aus gleicher Drohnenposition (ca. 20 m Höhe, 45 m Abstand), je Seite gegen die Planansicht geprüft: S ca85caeb, O a9a0e547 (Ansicht Ost 4022: Aufzug, Außentreppe), N 40e59b2c (Ansicht Nord), W b15605bd (Ansicht West: Terrassen am Hang).
+- 4 Übergänge (je 8 s): S→O 7a044bc0, O→N 4f43d264 (Neuversuch, erster sprang), N→W 4621b3d0, W→S 7160f65c (nur 4,3–7,9 s, erster erfand Berge). Zusammengesetzt zu clips/rund360.mp4 (27,3 s, 273 Bilder, 10/s), Drehansicht „Fertig“ dreht endlos (rund: 1).
+- Zoom in der Drehansicht: Mausrad hoch/runter oder Trackpad-Pinch (zum Zeiger hin), Plus/Minus-Knöpfe unten links, Doppelklick, Zwei-Finger-Pinch am Handy; bis 300 %, bei Zoom senkrecht ziehen = verschieben. Waagerecht ziehen/scrollen = drehen.
