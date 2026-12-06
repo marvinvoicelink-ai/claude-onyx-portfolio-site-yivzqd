@@ -55,3 +55,11 @@ rund-NW 4621b3d0-6498-4512-9b4c-580ca3a917b0 | rund-WS 567baa80-a7f3-4b0a-b133-b
 rund-ON2 4f43d264-4e6b-4742-b764-e906547be018 (Neuversuch, r2 springt in der Mitte)
 rund-WS2 7160f65c-0af4-433d-8268-4bf69e53570f (Neuversuch, r4 erfindet Berge)
 drohne-b3 6406d884-970d-4dfc-b634-8bd86fb4f6fb (10 s, Flachdach ohne Aufbau; drohne-b2 hatte ab 3 s Dachaufbau)
+# 06.12. Schnitt der Wohnung zeigen (Marvin: von der Tür aus Flur, Zimmer links/rechts, Wohnen, Küche)
+# Türbilder: w1 0d7f340a (v1) / faaa2c4e (v2 mit WC-Tür), w2 = letztes Bild x5 (Upload 1c598e02), w3 4fe3810b (v1, falsch geradeaus) / c8d2c195 (v2), w4 43f865d4, w5 4a58f82c
+w2-tuer d0970c62-1a79-4f69-a6ab-32a07b377f4c (start 1c598e02, end w2-wohnen 854b268d, 12 s)
+w4-tuer 8b3fc2ee-948a-413d-a892-3a8e74195a98 (start 43f865d4, end w4-wohnen d7b6e6c7, 12 s)
+w5-tuer adcfd488-e5f4-46df-a521-ddd54ef467ba (start 4a58f82c, end w5-wohnen 95b843f5, 12 s)
+w1-tuer 2e2d5e9e-9c24-4b21-b3db-235412866306 (start faaa2c4e, end w1-wohnen 9b5bc4c1, 12 s)
+w3-tuer bbb1ae5b-f061-49f0-add5-08b3ec89b93c (start c8d2c195, end b3d38130-225a-4b0e-9b55-e67e57f19b37, 12 s)
+w5-ausflug 6b38b708-1a10-4e32-a054-5a4c6f2d991b (Schluss: von der Dachterrasse W5 übers Tal, start w5-terrasse 5004411d, 8 s)

@@ -154,3 +154,9 @@ Vor dem Einbauen jedes Bilds/Clips:
 - 4 Übergänge (je 8 s): S→O 7a044bc0, O→N 4f43d264 (Neuversuch, erster sprang), N→W 4621b3d0, W→S 7160f65c (nur 4,3–7,9 s, erster erfand Berge). Zusammengesetzt zu clips/rund360.mp4 (27,3 s, 273 Bilder, 10/s), Drehansicht „Fertig“ dreht endlos (rund: 1).
 - Zoom in der Drehansicht: Mausrad hoch/runter oder Trackpad-Pinch (zum Zeiger hin), Plus/Minus-Knöpfe unten links, Doppelklick, Zwei-Finger-Pinch am Handy; bis 300 %, bei Zoom senkrecht ziehen = verschieben. Waagerecht ziehen/scrollen = drehen.
 - Nachtrag 06.12.: Marvin: im Drohnenflug stand eine Wohnung/ein Aufbau auf dem Dach – laut Plan endet das Haus mit dem Flachdach mit PV. Drohnenflug drohne-b neu (Job 6406d884, 10 s), verwendet 0–3,9 s (danach flacher Kasten hinter der PV), Tempo 2,8. Zeitraffer, Luftbild und 360°-Runde geprüft: kein Dachaufbau.
+
+## 06.12.2026 – Schnitt der Wohnungen zeigen, neuer Schluss (Marvin)
+- Je Wohnung beginnt der Rundgang mit einer Fahrt „Wohnungstür → Flur → Wohnen/Küche" (Kapitel w1-tuer … w5-tuer). Die Türbilder sind nach den Grundrissen gebaut (W1: links Gäste-WC, rechts Kind 2, geradeaus Kochen/Essen; W3: rechts Schlafen, links Bad/Kind, vorne WC, Abzweig rechts ins Wohnen; W4/W5: breiter Flur, Türen beidseitig, geradeaus Wohnen, Küche rechts; W2: letztes Bild von x5).
+- Reihenfolge je Wohnung: Tür/Flur → Wohnen/Küche → Glasfront → Balkon, danach Schlafen, Bäder, Kinderzimmer.
+- Ausnahme W5: Nebenräume vor Glasfront/Dachterrasse, denn die Seite endet mit dem Flug von der Dachterrasse übers Tal (w5-ausflug, Landschaft unverändert aus dem Terrassenbild nach Marvins Fotos).
+- Die KI springt am Ende der Fahrten ins Zielbild: deshalb TRIM in bau.py (w2-tuer 3,3 s, w1-tuer 7 s, w4-tuer 8,5 s, w5-tuer 8,8 s). Job-IDs in docs/objekte/am-hagen-21-flug/jobs3.txt.
