@@ -54,3 +54,4 @@ W2 b15605bd-8712-49da-a8bd-4dd2febb3349 | rund-SO 7a044bc0-b0f6-4380-af17-e8b141
 rund-NW 4621b3d0-6498-4512-9b4c-580ca3a917b0 | rund-WS 567baa80-a7f3-4b0a-b133-b562eb74f61e (Keyframe W = b15605bd)
 rund-ON2 4f43d264-4e6b-4742-b764-e906547be018 (Neuversuch, r2 springt in der Mitte)
 rund-WS2 7160f65c-0af4-433d-8268-4bf69e53570f (Neuversuch, r4 erfindet Berge)
+drohne-b3 6406d884-970d-4dfc-b634-8bd86fb4f6fb (10 s, Flachdach ohne Aufbau; drohne-b2 hatte ab 3 s Dachaufbau)
