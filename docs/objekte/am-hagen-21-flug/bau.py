@@ -39,7 +39,8 @@ K = [
  ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
 
- ("w1-eingang", 3, W[3], "Eingang · Außentreppe von der Straße", "w1-eingang", 1),
+ # w1-eingang (KI-Bild) am 06.12. wieder entfernt: zeigte die Treppe längs der Fassade mit offenem Vorplatz. Plan UG1: gerade Treppe, 14 Stufen x 19 cm,
+ # quer zur Fassade von der Straße HINUNTER zur Tür WE1, schmal, neben/unter dem neuen Anbau. Neues Bild nur nach diesem Plan.
  ("w1-tuer", 3, W[3], "Eingang · Flur · Kochen · Essen", "clip", 1),
  ("w1d", 3, W[3], "Terrasse", "clip", 1),
  ("w1-schlafen", 3, W[3], "Schlafen", "clip", 1),
