@@ -11,7 +11,7 @@ export const IMMO_FAQ: Record<Lang, { eyebrow: string; heading: string; items: {
       { q: "Sieht der Käufer, was echt ist?", a: "Ja. Jede KI-Visualisierung ist gekennzeichnet, die echten Fotos stehen unbearbeitet daneben. Fenster, Böden und Maße bleiben, wie sie sind." },
       { q: "Wer zahlt die Anzeigen?", a: "Du, direkt an Meta, in deinem eigenen Werbekonto. Das Budget legst du selbst fest. Wir richten die Anzeige ein und optimieren sie – Werbegeld läuft nie über uns." },
       { q: "Warum nicht einfach eine normale Anzeige mit Fotos?", a: "Weil die nach dem Klick auf einem Portal zwischen Hunderten anderen Objekten endet. Bei uns hält schon das Video an, und der Klick landet auf einer 3D-Website nur für dein Objekt. Wer dort durch jeden Raum gegangen ist, fragt ernsthaft an." },
-      { q: "Was kostet das?", a: "Der Preis hängt vom Objekt ab und davon, was du brauchst – das besprechen wir im Termin. Kein Abo, keine Laufzeit, bezahlt wird pro Objekt." },
+      { q: "Was kostet das?", a: "Die ersten drei, die sich eintragen, bekommen ihr erstes Objekt geschenkt. Danach hängt der Preis vom Objekt ab – das besprechen wir im Termin. Kein Abo, keine Laufzeit, bezahlt wird pro Objekt." },
       { q: "Ersetzt das die Portale?", a: "Nein, die bleiben. Die 3D-Website und die Anzeige kommen dazu – damit dein Objekt dort auffällt, wo Käufer abends am Handy sind." },
     ],
   },
@@ -24,7 +24,7 @@ export const IMMO_FAQ: Record<Lang, { eyebrow: string; heading: string; items: {
       { q: "¿El comprador ve qué es real?", a: "Sí. Cada visualización con IA está marcada y las fotos reales van al lado sin retocar. Ventanas, suelos y medidas no cambian." },
       { q: "¿Quién paga los anuncios?", a: "Tú, directamente a Meta, en tu propia cuenta publicitaria. El presupuesto lo decides tú. Nosotros configuramos y optimizamos el anuncio: el dinero publicitario nunca pasa por nosotros." },
       { q: "¿Por qué no un anuncio normal con fotos?", a: "Porque tras el clic acaba en un portal entre cientos de inmuebles. Con nosotros, el vídeo ya detiene el scroll y el clic llega a una web 3D solo para tu inmueble. Quien la ha recorrido pregunta en serio." },
-      { q: "¿Cuánto cuesta?", a: "El precio depende del inmueble y de lo que necesites: lo vemos en la reunión. Sin suscripción ni permanencia, se paga por inmueble." },
+      { q: "¿Cuánto cuesta?", a: "Los tres primeros que se apunten reciben su primer inmueble gratis. Después, el precio depende del inmueble: lo vemos en la reunión. Sin suscripción ni permanencia, se paga por inmueble." },
       { q: "¿Sustituye a los portales?", a: "No, los portales siguen. La web 3D y el anuncio se suman, para que tu inmueble destaque donde los compradores están por la noche: en el móvil." },
     ],
   },
@@ -33,14 +33,14 @@ export const IMMO_FAQ: Record<Lang, { eyebrow: string; heading: string; items: {
 export const IMMO_CTA: Record<Lang, { heading: string; sub: string; button: string; note: string }> = {
   de: {
     heading: "Sieh es an deinem eigenen Objekt.",
-    sub: "Wir fangen mit dem an, was dein Objekt gerade braucht – danach entscheidest du, was dazukommt.",
-    button: "Objekt anfragen",
+    sub: "Die ersten drei, die sich eintragen, bekommen ihr erstes Objekt geschenkt.",
+    button: "Erstes Objekt anfragen",
     note: "Kein Abo, keine Laufzeit – bezahlt wird pro Objekt.",
   },
   es: {
     heading: "Míralo con tu propio inmueble.",
-    sub: "Empezamos por lo que tu inmueble necesita ahora; después decides qué más añadir.",
-    button: "Consultar mi inmueble",
+    sub: "Los tres primeros que se apunten reciben su primer inmueble gratis.",
+    button: "Pedir mi primer inmueble",
     note: "Sin suscripción ni permanencia: se paga por inmueble.",
   },
 };

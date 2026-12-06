@@ -53,7 +53,7 @@ export default function AnfrageSticky() {
           className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-semibold btn-amber"
           style={{ color: "#12141a", fontSize: 15.5 }}
         >
-          Jetzt anfragen <span aria-hidden="true">→</span>
+          Erstes Objekt geschenkt – anfragen <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
