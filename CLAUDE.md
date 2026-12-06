@@ -91,6 +91,27 @@ Grenzen der Aussage:
   existiert. Heute: Scroll-Website, durch die man Raum für Raum geht.
 - KI-Bilder immer als „KI-Visualisierung“ kennzeichnen.
 
+## Kundenobjekte: nur der Plan entscheidet, nie die KI (verbindlich, Marvin 06.12.2026)
+Für jede Objekt-Website, jedes Bild und jedes Video für Bauträger und Makler
+(`onyx-3d/public/objekte/<slug>/`):
+
+- Gezeigt wird nur, was in den Plänen und Unterlagen steht, die Marvin schickt
+  (Grundrisse, Ansichten, Lageplan, Baubeschreibung, Fotos).
+- Die KI erfindet nichts dazu: keine Stellplätze, Zufahrten, Türen, Treppen,
+  Dachaufbauten, Nebengebäude, Räume oder Fenster.
+- Jedes Bild und jede Kamerafahrt wird vor dem Einbau gegen den Plan geprüft,
+  auch Details am Gebäude und in jeder Ansicht einer Drehung. Was nicht im Plan
+  steht, wird entfernt oder die Szene wird nicht gezeigt. Lieber weniger zeigen.
+- Schweigt der Plan zu etwas, das im Bild sichtbar wäre, wird Marvin gefragt.
+  Er entscheidet oder fragt den Kunden. Keine Annahme der KI.
+- Frei ist nur, was ausdrücklich als Vorschlag gilt: Möblierung, Bepflanzung,
+  Wetter und Licht.
+- Denselben Raum nie in zwei getrennten KI-Fahrten zeigen (er sieht jedes Mal
+  anders aus). Je Wohnung eine Fahrt durch den Wohnbereich, ab der Wohnungstür.
+
+Anlass (Am Hagen 21): ein von der KI erfundener Stellplatz ohne Zufahrt und ein
+Eingangsbild, dessen Treppe dem Grundriss widersprach.
+
 ## Kontakt & Tracking
 Kontaktformular (Netlify Forms) ist der primäre CTA seitenweit; jeder CTA-Button
 öffnet ein Formular-Overlay (`ContactModal`, `openContactForm(quelle, thema)`).
