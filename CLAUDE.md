@@ -74,12 +74,16 @@ Grenzen der Aussage:
   „kein Abo“ und das Geschenk (s. u.). Die Preisliste steht intern im CRM
   (Skript & Preise, Produkte) und in Marvins Drive.
 - **Geschenk nur im Kontingent** (Marvin, 06.12.2026, nach 04.12. „nichts mehr
-  kostenlos“ – ohne Geschenk kamen keine Anfragen mehr): „Die ersten drei
-  Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt.“ Geschenkt
-  ist die 3D-Visualisierung des ersten Objekts (außen und innen, eingerichtet);
-  Website, Videos und Anzeigen sind kostenpflichtig, pro Objekt, kein Abo. Nie
-  ein Geschenk ohne die Begrenzung auf die ersten drei schreiben. Die Anzeigen
-  mit „Ihr erstes Objekt ist geschenkt“ (Reel 15/17) laufen trotzdem weiter.
+  kostenlos“ – ohne Geschenk kamen keine Anfragen mehr). Wortlaut überall wie
+  in den Anzeigen: „Für die ersten drei Bauträger, die sich eintragen, sind
+  unsere 3D-Visualisierungen für das erste Objekt kostenlos.“ (Bauträger-Seiten:
+  „Bauträger“, sonst „Kunden“; `geschenkSatz()` in `components/immobilien/bausteine.tsx`.)
+  Kostenlos ist nur die 3D-Visualisierung des ersten Objekts (außen und innen,
+  eingerichtet); Website, Videos und Anzeigen sind kostenpflichtig, pro Objekt,
+  kein Abo. Nicht mehr „erstes Objekt geschenkt“ schreiben – das liest sich wie
+  „alles geschenkt“. Nie ein Geschenk ohne die Begrenzung auf die ersten drei
+  schreiben. Die Anzeigen mit „Ihr erstes Objekt ist geschenkt“ (Reel 15/17)
+  laufen trotzdem weiter.
 - Keine Zahlen („3x mehr Anfragen“), bis es eigene Kampagnen-Zahlen gibt.
   „Mehr Anfragen und mehr Verkäufe“ ja, „garantiert“ oder Prozente nein.
 - Nicht „ohne Besichtigung“ versprechen. Richtig: zur Besichtigung kommen

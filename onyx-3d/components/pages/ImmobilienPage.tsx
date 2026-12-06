@@ -19,12 +19,12 @@ import { STANDARD_HERO, VARIANTEN, varianteZu, type HeroMedium, type Variante } 
 
 const TITEL = "Objekte fertig zeigen, bevor sie fertig sind – für Makler & Bauträger | ONYX Studio";
 const BESCHREIBUNG =
-  "3D-Rundgang, Zeitraffer, KI-Einrichtung, Rundflug-Video, Projektseite und Anzeigen: Wir zeigen Ihr Objekt vom Rohbau bis fertig eingerichtet. Sie wählen, was Sie brauchen. Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt.";
+  "3D-Rundgang, Zeitraffer, KI-Einrichtung, Rundflug-Video, Projektseite und Anzeigen: Wir zeigen Ihr Objekt vom Rohbau bis fertig eingerichtet. Sie wählen, was Sie brauchen. Für die ersten drei Kunden, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos.";
 
 export function immobilienMetadata(varianteId?: string): Metadata {
   const v = varianteId ? varianteZu(varianteId) : undefined;
   const titel = v?.metaTitel ?? TITEL;
-  const beschreibung = v ? `${v.text} Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt.` : BESCHREIBUNG;
+  const beschreibung = v ? `${v.text} Für die ersten drei Kunden, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos.` : BESCHREIBUNG;
   return {
     title: titel,
     description: beschreibung,
@@ -149,11 +149,11 @@ const SCHRITTE = [
 const VERTRAUEN = ["Aus Ihren Fotos und Plänen – die Architektur bleibt echt", "Sie sehen alles, bevor es online geht", "Website, Videos und Daten gehören Ihnen"];
 
 const FAQ = [
-  { f: "Wo ist der Haken beim geschenkten ersten Objekt?", a: "Geschenkt bekommen die ersten drei Kunden, die sich eintragen: die 3D-Visualisierung ihres ersten Objekts – außen und innen, fertig eingerichtet (KI-Visualisierung). So sehen Sie an Ihrem eigenen Objekt, was wir können, bevor Sie etwas bezahlen. Website, Videos und Anzeigen kommen auf Wunsch dazu – bezahlt pro Objekt, ohne Abo. Gefällt es Ihnen nicht, ist nichts weiter zu tun." },
+  { f: "Wo ist der Haken bei der kostenlosen 3D-Visualisierung?", a: "Kostenlos bekommen die ersten drei Kunden, die sich eintragen, die 3D-Visualisierung ihres ersten Objekts – außen und innen, fertig eingerichtet (KI-Visualisierung). So sehen Sie an Ihrem eigenen Objekt, was wir können, bevor Sie etwas bezahlen. Website, Videos und Anzeigen kommen auf Wunsch dazu – bezahlt pro Objekt, ohne Abo. Gefällt es Ihnen nicht, ist nichts weiter zu tun." },
   { f: "Für wen ist das?", a: "Für Bauträger mit Neubauprojekten und für Makler mit Objekten, die jetzt in die Vermarktung gehen – vom Rohbau über leere Räume bis zum fertigen Haus, das besser gezeigt werden soll. In Spanien und im deutschsprachigen Raum." },
   { f: "Was brauchen Sie von mir?", a: "Fotos vom Objekt oder von der Baustelle – Handyfotos reichen –, bei Neubauten die Pläne, dazu Fläche, Zimmer, Lage und Preis. Den Rest machen wir." },
   { f: "Muss ich alles nehmen?", a: "Nein. Sie wählen, was Sie brauchen: nur einen Zeitraffer, nur eingerichtete Räume oder alles zusammen mit Website und Anzeigen." },
-  { f: "Was kostet das?", a: "Bezahlt wird pro Objekt, ohne Abo. Den Preis nennen wir Ihnen im Gespräch, wenn wir wissen, was Sie brauchen. Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt. Schalten Sie Anzeigen, zahlen Sie das Werbebudget direkt an Meta – aus Ihrem eigenen Werbekonto." },
+  { f: "Was kostet das?", a: "Bezahlt wird pro Objekt, ohne Abo. Den Preis nennen wir Ihnen im Gespräch, wenn wir wissen, was Sie brauchen. Für die ersten drei Kunden, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos. Schalten Sie Anzeigen, zahlen Sie das Werbebudget direkt an Meta – aus Ihrem eigenen Werbekonto." },
   { f: "Sind die Bilder echt?", a: "Die Architektur ist echt, sie kommt aus Ihren Fotos und Plänen. Möbel, Einrichtung und fertige Bauabschnitte ergänzt die KI. Solche Bilder und Videos kennzeichnen wir immer als KI-Visualisierung." },
   { f: "Wem gehört das danach?", a: "Ihnen. Website, Videos und Bilder können Sie überall nutzen – im Portal, auf Ihrer Website, auf Instagram. Läuft eine Anzeige, dann in Ihrem eigenen Werbekonto." },
 ];
@@ -184,7 +184,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
             <p style={{ fontSize: "1.12rem", lineHeight: 1.65, color: "var(--warm-grey-dim)", maxWidth: 560, marginBottom: 28 }}>{hero.text}</p>
             <div className="flex flex-wrap gap-3.5">
               <a href="#anfrage" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-                Erstes Objekt geschenkt – anfragen <span aria-hidden="true">→</span>
+                3D-Visualisierung kostenlos – anfragen <span aria-hidden="true">→</span>
               </a>
               <a href="#leistungen" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-ghost" style={{ color: "var(--warm-grey)", border: "1px solid var(--hairline)" }}>
                 Leistungen ansehen
@@ -277,7 +277,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href="#anfrage-formular" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-                Erstes Objekt geschenkt – anfragen <span aria-hidden="true">→</span>
+                3D-Visualisierung kostenlos – anfragen <span aria-hidden="true">→</span>
               </a>
               <a href="tel:+4917632273522" style={{ color: "var(--warm-grey)", fontSize: 15 }}>
                 Lieber direkt anrufen: <span style={{ color: "var(--amber)", textDecoration: "underline", textUnderlineOffset: 3 }}>0176 3227 3522</span>
@@ -294,7 +294,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
             <span className="mono inline-flex items-center gap-2 mb-4" style={kicker}>
               <span style={{ opacity: 0.7 }}>§</span> Nur für die ersten drei Kunden
             </span>
-            <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", marginBottom: 16 }}>Ihr erstes Objekt ist geschenkt.</h2>
+            <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", marginBottom: 16 }}>Die 3D-Visualisierung Ihres ersten Objekts ist kostenlos.</h2>
             <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.65, marginBottom: 18 }}>
               Sagen Sie uns, welches Objekt oder Projekt Sie gerade verkaufen und was Sie davon brauchen. Marvin ruft Sie an, schaut sich mit Ihnen die Unterlagen an und Sie sehen das Ergebnis, bevor irgendetwas online geht.
             </p>
@@ -333,7 +333,7 @@ export default function ImmobilienPage({ variante }: { variante?: Variante } = {
           </p>
           <div className="mt-8">
             <a href="#anfrage" className="inline-flex items-center gap-2.5 rounded-[10px] px-6 py-4 font-semibold btn-amber" style={{ color: "#12141a" }}>
-              Erstes Objekt geschenkt – anfragen <span aria-hidden="true">→</span>
+              3D-Visualisierung kostenlos – anfragen <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
