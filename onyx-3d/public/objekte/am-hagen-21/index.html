@@ -189,7 +189,7 @@ a{color:inherit}
     frames[k.id] = { satz, bilder };
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
-  const ORBITS = [{"id": "orbit-alt", "label": "Heute", "n": 151, "v": "793c28a2", "start": 0.0, "rund": 0}, {"id": "rund360", "label": "Fertig", "n": 273, "v": "3dccd592", "start": 0.0, "rund": 1}];
+  const ORBITS = [{"id": "orbit-alt", "label": "Heute", "n": 151, "v": "793c28a2", "start": 0.0, "rund": 0}, {"id": "rund360", "label": "Fertig", "n": 273, "v": "2b756cea", "start": 0.0, "rund": 1}];
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));

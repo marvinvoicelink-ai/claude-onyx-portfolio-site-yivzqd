@@ -127,7 +127,8 @@ t = t.replace("/*KAPITEL*/[]/*ENDE*/", json.dumps(kap, ensure_ascii=False))
 # (Datei, Beschriftung, Schnitt (von, bis) oder None, Startposition 0..1[, rund])  rund=1: geschlossene 360°-Runde
 ORBITS = [
     ("orbit-alt", "Heute", None, 0.0),
-    ("rund360", "Fertig", None, 0.0, 1),  # 06.12.: volle Runde S→O→N→W→S aus 4 Übergängen (jobs3.txt)
+    # 06.12. abends: nur Süd→Südost (0–8,6 s). Ost/Nord/West erfand die KI Bäume vor dem Haus und einen Stellplatz ohne Zufahrt (Marvin); laut Plan parken Autos nur auf dem Garagenhof Süd. Volle Runde erst wieder mit neuen Keyframes/Übergängen (Credits leer).
+    ("rund360", "Fertig", None, 0.0, 1),
 ]
 orbits = []
 for eintrag in ORBITS:

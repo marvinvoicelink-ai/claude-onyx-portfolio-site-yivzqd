@@ -166,3 +166,12 @@ Vor dem Einbauen jedes Bilds/Clips:
 - Regel ab jetzt: je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Wohnungstür, nach Grundriss). Kein Raum kommt zweimal vor. „Lieber weniger Räume, dafür passend zum Plan."
 - Entfernt aus der Seite (Bildfolgen liegen noch in f/): w1-lang, w1c, w2-lang, w2b, w4-lang, w4-kueche, w4b, w5-lang, w5-kueche, w5b. W3 bleibt (Eingang und Wohnfahrt passen zusammen).
 - Vor jeder Wohnung der Zugang: W3/W4/W5 „Treppenhaus mit Aufzug" (Standbild treppenhaus, Kapitel w3-trh, treppenhaus, w5-trh), W2 Haustür (x5), W1 neues Bild w1-eingang (Außentreppe von der Straße hinunter zur Tür WE1, laut Grundriss UG1).
+
+## FESTE REGEL (Marvin, 06.12.2026): Nur der Plan entscheidet, nie die KI
+Gilt für dieses und jedes weitere Objekt.
+- Gezeigt wird nur, was in den Plänen und Unterlagen steht, die Marvin schickt (Grundrisse, Ansichten, Lageplan, Baubeschreibung, Fotos).
+- Die KI darf nichts dazuerfinden: keine Stellplätze, Zufahrten, Türen, Treppen, Dachaufbauten, Nebengebäude, Räume, Fenster.
+- Jedes Bild und jede Fahrt wird vor dem Einbau gegen den Plan geprüft. Was nicht im Plan steht, wird entfernt oder die Szene wird nicht gezeigt. Lieber weniger zeigen.
+- Schweigt der Plan zu etwas, das im Bild sichtbar wäre (z. B. Aussehen einer Außentreppe), wird Marvin gefragt. Er entscheidet oder fragt den Kunden. Keine Annahme der KI.
+- Frei bleibt nur, was ausdrücklich als Vorschlag gilt: Möblierung, Bepflanzung, Wetter und Licht.
+- Anlass: Die KI hatte auf der Westseite der Drehansicht einen Stellplatz mit Auto ohne Zufahrt erfunden. Laut Ansicht Ost und Lageplan parken Autos nur auf dem Garagenhof Süd. Das Auto wurde am 06.12. aus den Bildern 210–253 der Drehung retuschiert (Original: clips/rund360-mit-auto.mp4).
