@@ -1,6 +1,8 @@
-# Orientierungsprompt: 3D-Haus aus Grundriss
+# Onyx 3D-Haus-Visualisierung – Musterprompt
 
-Von Marvin am 06.12.2026 als Beispiel hinterlegt. Der Prompt macht aus einem
+Von Marvin am 06.12.2026 als Beispiel hinterlegt, kurz „Onyx-Musterprompt“.
+In Marvins Chatreihe gibt es dafür einen eigenen Chat gleichen Namens.
+Der Prompt macht aus einem
 Grundriss (und Fotos, falls vorhanden) ein 3D-Haus, durch das man am Handy
 läuft – als eine einzige HTML-Datei.
 
