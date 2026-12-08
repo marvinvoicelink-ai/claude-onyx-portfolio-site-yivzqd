@@ -82,6 +82,10 @@ Grenzen der Aussage:
   eingerichtet); Website, Videos und Anzeigen sind kostenpflichtig, pro Objekt,
   kein Abo. Nicht „erstes Objekt geschenkt“ schreiben – das liest sich wie
   „alles geschenkt“. Nirgends mehr „die ersten drei“ oder „Platz“ schreiben.
+  Ausnahme (Marvin, 08.12.2026): Die Anzeigen Reel 15, 16 und 17 laufen mit dem
+  alten Satz „Ihr erstes Objekt ist geschenkt.“ weiter – von ihnen kamen bis
+  dahin alle Anfragen, und sie sollen nicht neu gebaut werden. Nicht ohne
+  Marvins OK tauschen; am Telefon gilt die Antwort aus dem CRM-Skript (Einwände).
 - Keine Zahlen („3x mehr Anfragen“), bis es eigene Kampagnen-Zahlen gibt.
   „Mehr Anfragen und mehr Verkäufe“ ja, „garantiert“ oder Prozente nein.
 - Nicht „ohne Besichtigung“ versprechen. Richtig: zur Besichtigung kommen
