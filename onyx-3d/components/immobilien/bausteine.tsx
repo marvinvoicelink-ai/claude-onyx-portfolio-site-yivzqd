@@ -79,10 +79,8 @@ export function Wechselbild({ vorher, nachher, vorherAlt, nachherAlt, vorherText
   );
 }
 
-/** Wortlaut wie in den Anzeigen (Marvin, 06.12.2026): kostenlos ist die 3D-Visualisierung des ersten Objekts, nur für die ersten drei. */
-export type GeschenkFuer = "Bauträger" | "Kunden";
-export const geschenkSatz = (wer: GeschenkFuer = "Kunden") =>
-  `Für die ersten drei ${wer}, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos.`;
+/** Wortlaut wie in den Anzeigen (Marvin, 08.12.2026): kostenlos ist die 3D-Visualisierung des ersten Objekts – für jeden, ohne Begrenzung auf drei. */
+export const geschenkSatz = () => "Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts.";
 
 /** Knopftext, in dem „3D-Visualisierung“ beim Umbruch am Handy nicht am Bindestrich zerfällt. */
 export function KnopfText({ text }: { text: string }) {
@@ -190,7 +188,7 @@ export function Angebot({
     <section id="anfrage" className="py-16" style={{ background: "var(--near-black-2)", scrollMarginTop: 80 }}>
       <div className="mx-auto px-7 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" style={{ maxWidth: 1180 }}>
         <div className="text-left lg:sticky lg:top-28 self-start">
-          <Kicker>Nur für die ersten drei {rolle === "Makler" ? "Kunden" : "Bauträger"}</Kicker>
+          <Kicker>Kostenlos zum Einstieg</Kicker>
           <h2 style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", marginBottom: 16 }}>Die 3D-Visualisierung Ihres ersten Objekts ist kostenlos.</h2>
           <p style={{ color: "var(--warm-grey-dim)", lineHeight: 1.65, marginBottom: 18 }}>{text}</p>
           <Haken punkte={["Alles Weitere: bezahlt pro Objekt – kein Abo", "Videos, Bilder und Website gehören Ihnen", "Werbekonto und Daten bleiben bei Ihnen"]} style={{ color: "var(--warm-grey)", fontSize: "0.98rem" }} />
@@ -210,14 +208,14 @@ export function Angebot({
 }
 
 /** Fragen, die auf beiden Seiten gleich beantwortet werden. */
-export const frage = (wer: GeschenkFuer = "Kunden") => ({
+export const frage = () => ({
   haken: {
     f: "Wo ist der Haken bei der kostenlosen 3D-Visualisierung?",
-    a: `Kostenlos bekommen die ersten drei ${wer}, die sich eintragen, die 3D-Visualisierung ihres ersten Objekts – außen und innen, fertig eingerichtet (KI-Visualisierung). So sehen Sie an Ihrem eigenen Objekt, was wir können, bevor Sie etwas bezahlen. Website, Videos und Anzeigen kommen auf Wunsch dazu – bezahlt pro Objekt, ohne Abo. Gefällt es Ihnen nicht, ist nichts weiter zu tun.`,
+    a: `Kostenlos ist die 3D-Visualisierung Ihres ersten Objekts – außen und innen, fertig eingerichtet (KI-Visualisierung). So sehen Sie an Ihrem eigenen Objekt, was wir können, bevor Sie etwas bezahlen. Website, Videos und Anzeigen kommen auf Wunsch dazu – bezahlt pro Objekt, ohne Abo. Gefällt es Ihnen nicht, ist nichts weiter zu tun.`,
   },
   kosten: {
     f: "Was kostet das?",
-    a: `Bezahlt wird pro Objekt, ohne Abo. Den Preis nennen wir Ihnen im Gespräch, wenn wir wissen, was Sie brauchen. ${geschenkSatz(wer)} Schalten Sie Anzeigen, zahlen Sie das Werbebudget direkt an Meta – aus Ihrem eigenen Werbekonto.`,
+    a: `Bezahlt wird pro Objekt, ohne Abo. Den Preis nennen wir Ihnen im Gespräch, wenn wir wissen, was Sie brauchen. ${geschenkSatz()} Schalten Sie Anzeigen, zahlen Sie das Werbebudget direkt an Meta – aus Ihrem eigenen Werbekonto.`,
   },
   gehoert: {
     f: "Wem gehört das danach?",

@@ -73,17 +73,15 @@ Grenzen der Aussage:
   /beispiele, Mail oder Infoblatt. Öffentlich nur „bezahlt wird pro Objekt“,
   „kein Abo“ und das Geschenk (s. u.). Die Preisliste steht intern im CRM
   (Skript & Preise, Produkte) und in Marvins Drive.
-- **Geschenk nur im Kontingent** (Marvin, 06.12.2026, nach 04.12. „nichts mehr
-  kostenlos“ – ohne Geschenk kamen keine Anfragen mehr). Wortlaut überall wie
-  in den Anzeigen: „Für die ersten drei Bauträger, die sich eintragen, sind
-  unsere 3D-Visualisierungen für das erste Objekt kostenlos.“ (Bauträger-Seiten:
-  „Bauträger“, sonst „Kunden“; `geschenkSatz()` in `components/immobilien/bausteine.tsx`.)
+- **Geschenk für jeden, ohne Begrenzung** (Marvin, 08.12.2026; ersetzt „nur für
+  die ersten drei“ vom 06.12. – die Begrenzung las sich wie „wir nehmen nur drei“
+  und hielt Leute vom Eintragen ab). Wortlaut überall: „Wir schenken Ihnen die
+  3D-Visualisierung Ihres ersten Objekts.“ (`geschenkSatz()` in
+  `components/immobilien/bausteine.tsx`; Startseite in der du-Form.)
   Kostenlos ist nur die 3D-Visualisierung des ersten Objekts (außen und innen,
   eingerichtet); Website, Videos und Anzeigen sind kostenpflichtig, pro Objekt,
-  kein Abo. Nicht mehr „erstes Objekt geschenkt“ schreiben – das liest sich wie
-  „alles geschenkt“. Nie ein Geschenk ohne die Begrenzung auf die ersten drei
-  schreiben. Die Anzeigen mit „Ihr erstes Objekt ist geschenkt“ (Reel 15/17)
-  laufen trotzdem weiter.
+  kein Abo. Nicht „erstes Objekt geschenkt“ schreiben – das liest sich wie
+  „alles geschenkt“. Nirgends mehr „die ersten drei“ oder „Platz“ schreiben.
 - Keine Zahlen („3x mehr Anfragen“), bis es eigene Kampagnen-Zahlen gibt.
   „Mehr Anfragen und mehr Verkäufe“ ja, „garantiert“ oder Prozente nein.
 - Nicht „ohne Besichtigung“ versprechen. Richtig: zur Besichtigung kommen

@@ -85,7 +85,7 @@ const MARKT = {
 type Plan = { plan: string; fertig: string; titel: string; planAlt: string; fertigAlt: string };
 
 const BESCHREIBUNG =
-  "Wir zeigen Ihr Haus oder Ihre Wohnung komplett fertig – außen, innen, jedes Zimmer eingerichtet. Aus Ihren Bauplänen und Baustellenfotos, damit Käufer schon in der Bauphase sehen, was sie kaufen. Für die ersten drei Bauträger, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos.";
+  "Wir zeigen Ihr Haus oder Ihre Wohnung komplett fertig – außen, innen, jedes Zimmer eingerichtet. Aus Ihren Bauplänen und Baustellenfotos, damit Käufer schon in der Bauphase sehen, was sie kaufen. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts.";
 
 export function bautraegerMetadata(markt: Markt = "es"): Metadata {
   const m = MARKT[markt];
@@ -216,7 +216,7 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
       <Beweis
         knopf="Pläne schicken – 3D-Visualisierung kostenlos"
         titel="Schicken Sie uns Ihre Pläne. Wir zeigen Ihnen, was daraus wird."
-        text="Sie müssen uns nichts glauben. Schicken Sie uns die Pläne Ihres Projekts – gern dazu Fotos vom Grundstück oder vom Rohbau. Wir machen daraus das fertige Haus: außen, innen, jedes Zimmer eingerichtet. Für die ersten drei Bauträger, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos."
+        text="Sie müssen uns nichts glauben. Schicken Sie uns die Pläne Ihres Projekts – gern dazu Fotos vom Grundstück oder vom Rohbau. Wir machen daraus das fertige Haus: außen, innen, jedes Zimmer eingerichtet. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts."
         reicht={["Grundrisse und Ansichten – als PDF oder Foto", "Baubeschreibung oder Ausstattungsliste", "Fotos vom Grundstück oder Rohbau, falls vorhanden – Handyfotos reichen"]}
         schritte={[
           { titel: "Anfrage senden", text: "Kurz eintragen, um welches Projekt es geht. Marvin ruft Sie an." },
@@ -446,9 +446,9 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
           { f: "Sind die Bilder verbindlich?", a: "Nein. Sie zeigen, wie es aussehen kann, und sind als KI-Visualisierung gekennzeichnet. Verbindlich bleibt Ihre Baubeschreibung. Jedes Bild geben Sie frei, bevor es online geht." },
           { f: "Unser Projekt hat mehrere Einheiten. Geht das?", a: "Ja. Die Projektseite zeigt alle Einheiten mit Fläche, Grundriss, Preis und Status. Zeitraffer, Rundgang und eingerichtete Räume machen wir für die Haus- und Wohnungstypen, die Sie zeigen möchten." },
           { f: "Können Käufer verschiedene Ausstattungen sehen?", a: "Ja. Einzelne Räume zeigen wir auf Wunsch in Varianten, zum Beispiel mit hellem oder dunklem Boden – hilfreich, wenn Käufer sich für eine Ausstattung entscheiden sollen." },
-          frage("Bauträger").haken,
-          frage("Bauträger").kosten,
-          frage("Bauträger").gehoert,
+          frage().haken,
+          frage().kosten,
+          frage().gehoert,
         ]}
       />
 

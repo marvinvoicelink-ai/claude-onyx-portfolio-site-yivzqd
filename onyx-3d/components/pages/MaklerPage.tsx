@@ -97,7 +97,7 @@ const MARKT = {
 } as const;
 
 const BESCHREIBUNG =
-  "Für Immobilienmakler: ein Objektvideo wie mit der Drohne, erstellt aus Ihren Fotos – ohne Drehtermin. Leere Räume mit KI eingerichtet und eine eigene Website pro Objekt, die Sie jedem Interessenten schicken. Für die ersten drei Kunden, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos.";
+  "Für Immobilienmakler: ein Objektvideo wie mit der Drohne, erstellt aus Ihren Fotos – ohne Drehtermin. Leere Räume mit KI eingerichtet und eine eigene Website pro Objekt, die Sie jedem Interessenten schicken. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts.";
 
 export function maklerMetadata(markt: Markt = "es"): Metadata {
   const m = MARKT[markt];
@@ -309,7 +309,7 @@ export default function MaklerPage({ markt = "es" }: { markt?: Markt } = {}) {
       <Beweis
         knopf="Objekt schicken – 3D-Visualisierung kostenlos"
         titel="Schicken Sie uns Ihr Objekt. Wir machen das Video."
-        text="Sie müssen uns nichts glauben. Schicken Sie uns Fotos Ihrer Immobilie, Ihr Exposé oder einfach den Link zu Ihrer Anzeige. Daraus erstellen wir ein Objektvideo wie mit der Drohne und richten leere Räume mit KI ein. Für die ersten drei Kunden, die sich eintragen, sind unsere 3D-Visualisierungen für das erste Objekt kostenlos."
+        text="Sie müssen uns nichts glauben. Schicken Sie uns Fotos Ihrer Immobilie, Ihr Exposé oder einfach den Link zu Ihrer Anzeige. Daraus erstellen wir ein Objektvideo wie mit der Drohne und richten leere Räume mit KI ein. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts."
         reicht={["Fotos Ihrer Immobilie – auch vom Handy", "oder Ihr Exposé als PDF", `oder den Link zu Ihrer Anzeige, z. B. auf ${m.portale}`]}
         schritte={[
           { titel: "Objekt eintragen", text: "Link zu Ihrer Anzeige ins Formular – oder kurz sagen, um welches Objekt es geht." },
