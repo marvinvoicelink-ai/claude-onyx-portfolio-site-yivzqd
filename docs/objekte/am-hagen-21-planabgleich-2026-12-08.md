@@ -47,3 +47,13 @@ treppenhaus. Nicht betroffen: tal (Originalfoto), altbau/Drehung „Heute“, Wo
 2. Danach Ost, Nord, West aus diesem Bild ableiten, jeweils gegen die Ansicht prüfen.
 3. Erst dann Zeitraffer, Anflug, Drehansicht neu rendern.
 Bedarf Higgsfield: grob 350–450 Credits (rund 10 Videos zu je etwa 33 Credits in 2K, dazu Bilder und Fehlversuche). Stand 08.12.: 3,6 Credits.
+
+## Nachtrag 08.12.: Skizze von Ali zur Nordseite (Datei am-hagen-21-ali-skizze-nordseite-2026-12-08.jpg)
+Ali hat ein Bildschirmfoto der Straßenseite (Nord) beschriftet. So will er es:
+- „Altbau bis hier“: Der Altbau reicht von Westen bis zur senkrechten roten Linie beim Eingang. Rechts davon beginnt „Anbau Neubau“.
+- „Altbau geht bis zum Pflasterstraß.“: Der Altbau steht bis an die Straße, davor kein breiter Grünstreifen.
+- „Treppe UG.“: an der Nahtstelle Altbau/Anbau führt von der Straße eine Treppe hinunter ins Untergeschoss (= Eingang WE 1, Plan UG1: 14 Stufen).
+- Der Anbau springt hinter die waagerechte rote Linie zurück.
+- „Weg“: am Ostende des Anbaus führt von der Straße ein Weg zur Ostseite (dort Treppe hinunter zu Eingang und Aufzug).
+- „Stellpl.“: Stellplatz an der Nordostecke an der Straße (Lageplan: dort „Doppelgarage“ – klären, ob Garage oder offener Stellplatz).
+Deckt sich mit Lageplan 4000/1, Grundriss EG/UG1 und Ansicht Nord.
