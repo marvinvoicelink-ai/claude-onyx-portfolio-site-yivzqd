@@ -3,3 +3,10 @@
 # Besucher aus spanischsprachigen Ländern bekommen statt geo.json die
 # Datei geo-es.json. "200!" erzwingt das, obwohl geo.json existiert.
 /geo.json  /geo-es.json  200!  Country=es,mx,ar,co,cl,pe,ve,ec,gt,cu,bo,do,hn,py,sv,ni,cr,pa,uy,pr,gq
+
+# Kurzlinks für Mails. Strato lehnt jede Mail ab, in der ein Link auf
+# vercel.app steht ("550 5.7.1 ... (B-URL)"). In Mails deshalb immer die
+# Adresse auf onyx-ai.de schreiben, nie die vercel.app-Adresse.
+# 302 statt 301: das Ziel ändert sich, sobald das Projekt eine eigene Domain hat.
+/am-hagen-21    https://am-hagen-21.vercel.app/         302
+/am-hagen-21/*  https://am-hagen-21.vercel.app/:splat   302

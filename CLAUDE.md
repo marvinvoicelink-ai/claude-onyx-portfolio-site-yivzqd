@@ -129,6 +129,12 @@ Ein Calendly-Embed (mit `calendly.event_scheduled`) ist bewusst **nicht**
 eingebaut: die Datenschutzerklärung sagt zu, dass nichts von Calendly
 nachgeladen wird. Pixel lädt nur nach Cookie-Zustimmung.
 
+**Links in Mails.** Strato (Postfach info@) lehnt jede ausgehende Mail ab, in
+der ein Link auf `vercel.app` steht – auch Marvins eigene Mails. Für Projekte,
+die auf Vercel liegen, gibt es deshalb Kurzlinks auf onyx-ai.de in
+`onyx-3d/public/_redirects` (z. B. `onyx-ai.de/am-hagen-21`). In Mails immer
+den Kurzlink schreiben. `netlify.app`-Links nimmt Strato an (Stand 08.12.2026).
+
 ## Nicht-Ziele (Scope-Grenze)
 - Kein 3D, keine Scroll-Choreografie, keine WebGL-Effekte in Phase 1
 - Keine weiteren Leistungs-Sections (Automatisierung, Voice-Agenten, Shop-UI)
