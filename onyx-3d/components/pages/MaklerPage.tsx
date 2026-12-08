@@ -10,7 +10,7 @@ import {
   AnfrageKnopf,
   Beweis,
   Etikett,
-  FRAGE,
+  frage,
   Fragen,
   Gruender,
   HELD_CSS,
@@ -97,7 +97,7 @@ const MARKT = {
 } as const;
 
 const BESCHREIBUNG =
-  "Für Immobilienmakler: ein Objektvideo wie mit der Drohne, erstellt aus Ihren Fotos – ohne Drehtermin. Leere Räume mit KI eingerichtet und eine eigene Website pro Objekt, die Sie jedem Interessenten schicken. Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt.";
+  "Für Immobilienmakler: ein Objektvideo wie mit der Drohne, erstellt aus Ihren Fotos – ohne Drehtermin. Leere Räume mit KI eingerichtet und eine eigene Website pro Objekt, die Sie jedem Interessenten schicken. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts.";
 
 export function maklerMetadata(markt: Markt = "es"): Metadata {
   const m = MARKT[markt];
@@ -307,9 +307,9 @@ export default function MaklerPage({ markt = "es" }: { markt?: Markt } = {}) {
       </section>
 
       <Beweis
-        knopf="Objekt schicken – erstes Objekt geschenkt"
+        knopf="Objekt schicken – 3D-Visualisierung kostenlos"
         titel="Schicken Sie uns Ihr Objekt. Wir machen das Video."
-        text="Sie müssen uns nichts glauben. Schicken Sie uns Fotos Ihrer Immobilie, Ihr Exposé oder einfach den Link zu Ihrer Anzeige. Daraus erstellen wir ein Objektvideo wie mit der Drohne und richten leere Räume mit KI ein. Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt."
+        text="Sie müssen uns nichts glauben. Schicken Sie uns Fotos Ihrer Immobilie, Ihr Exposé oder einfach den Link zu Ihrer Anzeige. Daraus erstellen wir ein Objektvideo wie mit der Drohne und richten leere Räume mit KI ein. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts."
         reicht={["Fotos Ihrer Immobilie – auch vom Handy", "oder Ihr Exposé als PDF", `oder den Link zu Ihrer Anzeige, z. B. auf ${m.portale}`]}
         schritte={[
           { titel: "Objekt eintragen", text: "Link zu Ihrer Anzeige ins Formular – oder kurz sagen, um welches Objekt es geht." },
@@ -386,9 +386,9 @@ export default function MaklerPage({ markt = "es" }: { markt?: Markt } = {}) {
           { f: "Kann die Website diskret bleiben?", a: "Ja. Auf Wunsch ist sie nur über den Link erreichbar und erscheint nicht bei Google – für Verkäufer, die nicht im Portal stehen möchten." },
           { f: "Wohin gehen die Anfragen?", a: "Direkt an Sie. Auf der Website stehen Ihr Name und Ihre Kontaktdaten." },
           { f: "Sind die Bilder echt?", a: "Die Architektur ist echt, sie kommt aus Ihren Fotos. Möbel und Einrichtung ergänzt die KI. Solche Bilder und Videos kennzeichnen wir immer als KI-Visualisierung." },
-          FRAGE.haken,
-          FRAGE.kosten,
-          FRAGE.gehoert,
+          frage().haken,
+          frage().kosten,
+          frage().gehoert,
         ]}
       />
 

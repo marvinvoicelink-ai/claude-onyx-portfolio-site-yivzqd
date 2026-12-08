@@ -7,7 +7,7 @@ import {
   AnfrageKnopf,
   Beweis,
   Etikett,
-  FRAGE,
+  frage,
   Fragen,
   Gruender,
   HELD_CSS,
@@ -85,7 +85,7 @@ const MARKT = {
 type Plan = { plan: string; fertig: string; titel: string; planAlt: string; fertigAlt: string };
 
 const BESCHREIBUNG =
-  "Wir zeigen Ihr Haus oder Ihre Wohnung komplett fertig – außen, innen, jedes Zimmer eingerichtet. Aus Ihren Bauplänen und Baustellenfotos, damit Käufer schon in der Bauphase sehen, was sie kaufen. Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt.";
+  "Wir zeigen Ihr Haus oder Ihre Wohnung komplett fertig – außen, innen, jedes Zimmer eingerichtet. Aus Ihren Bauplänen und Baustellenfotos, damit Käufer schon in der Bauphase sehen, was sie kaufen. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts.";
 
 export function bautraegerMetadata(markt: Markt = "es"): Metadata {
   const m = MARKT[markt];
@@ -214,9 +214,9 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
       </section>
 
       <Beweis
-        knopf="Pläne schicken – erstes Objekt geschenkt"
+        knopf="Pläne schicken – 3D-Visualisierung kostenlos"
         titel="Schicken Sie uns Ihre Pläne. Wir zeigen Ihnen, was daraus wird."
-        text="Sie müssen uns nichts glauben. Schicken Sie uns die Pläne Ihres Projekts – gern dazu Fotos vom Grundstück oder vom Rohbau. Wir machen daraus das fertige Haus: außen, innen, jedes Zimmer eingerichtet. Die ersten drei Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt."
+        text="Sie müssen uns nichts glauben. Schicken Sie uns die Pläne Ihres Projekts – gern dazu Fotos vom Grundstück oder vom Rohbau. Wir machen daraus das fertige Haus: außen, innen, jedes Zimmer eingerichtet. Wir schenken Ihnen die 3D-Visualisierung Ihres ersten Objekts."
         reicht={["Grundrisse und Ansichten – als PDF oder Foto", "Baubeschreibung oder Ausstattungsliste", "Fotos vom Grundstück oder Rohbau, falls vorhanden – Handyfotos reichen"]}
         schritte={[
           { titel: "Anfrage senden", text: "Kurz eintragen, um welches Projekt es geht. Marvin ruft Sie an." },
@@ -270,7 +270,7 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
                     ))}
                   </ol>
                   <div className="flex flex-wrap gap-3">
-                    <AnfrageKnopf text="Pläne schicken – erstes Objekt geschenkt" />
+                    <AnfrageKnopf text="Pläne schicken – 3D-Visualisierung kostenlos" />
                     <WhatsAppKnopf nachricht={WHATSAPP_TEXT} quelle="Bauträger DE: Erklärvideo" />
                   </div>
                 </div>
@@ -326,7 +326,7 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
               Viele Banken geben die Finanzierung erst frei, wenn ein Teil der Einheiten verkauft ist. Doch was es nur auf Papier gibt, verkauft sich schwer. Mit dem fertigen Haus im Bild, jeder Wohnung eingerichtet und einer eigenen Projektseite können Sie schon vor Baubeginn verkaufen. Ob und wann Ihre Bank finanziert, entscheidet die Bank – aber jeder frühe Kaufvertrag hilft.
             </p>
             <div className="flex justify-center">
-              <AnfrageKnopf text="Pläne schicken – erstes Objekt geschenkt" />
+              <AnfrageKnopf text="Pläne schicken – 3D-Visualisierung kostenlos" />
             </div>
           </div>
         </div>
@@ -446,9 +446,9 @@ export default function BautraegerPage({ markt = "es" }: { markt?: Markt } = {})
           { f: "Sind die Bilder verbindlich?", a: "Nein. Sie zeigen, wie es aussehen kann, und sind als KI-Visualisierung gekennzeichnet. Verbindlich bleibt Ihre Baubeschreibung. Jedes Bild geben Sie frei, bevor es online geht." },
           { f: "Unser Projekt hat mehrere Einheiten. Geht das?", a: "Ja. Die Projektseite zeigt alle Einheiten mit Fläche, Grundriss, Preis und Status. Zeitraffer, Rundgang und eingerichtete Räume machen wir für die Haus- und Wohnungstypen, die Sie zeigen möchten." },
           { f: "Können Käufer verschiedene Ausstattungen sehen?", a: "Ja. Einzelne Räume zeigen wir auf Wunsch in Varianten, zum Beispiel mit hellem oder dunklem Boden – hilfreich, wenn Käufer sich für eine Ausstattung entscheiden sollen." },
-          FRAGE.haken,
-          FRAGE.kosten,
-          FRAGE.gehoert,
+          frage().haken,
+          frage().kosten,
+          frage().gehoert,
         ]}
       />
 

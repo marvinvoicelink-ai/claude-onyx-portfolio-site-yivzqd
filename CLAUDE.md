@@ -73,13 +73,19 @@ Grenzen der Aussage:
   /beispiele, Mail oder Infoblatt. Öffentlich nur „bezahlt wird pro Objekt“,
   „kein Abo“ und das Geschenk (s. u.). Die Preisliste steht intern im CRM
   (Skript & Preise, Produkte) und in Marvins Drive.
-- **Geschenk nur im Kontingent** (Marvin, 06.12.2026, nach 04.12. „nichts mehr
-  kostenlos“ – ohne Geschenk kamen keine Anfragen mehr): „Die ersten drei
-  Kunden, die sich eintragen, bekommen ihr erstes Objekt geschenkt.“ Geschenkt
-  ist die 3D-Visualisierung des ersten Objekts (außen und innen, eingerichtet);
-  Website, Videos und Anzeigen sind kostenpflichtig, pro Objekt, kein Abo. Nie
-  ein Geschenk ohne die Begrenzung auf die ersten drei schreiben. Die Anzeigen
-  mit „Ihr erstes Objekt ist geschenkt“ (Reel 15/17) laufen trotzdem weiter.
+- **Geschenk für jeden, ohne Begrenzung** (Marvin, 08.12.2026; ersetzt „nur für
+  die ersten drei“ vom 06.12. – die Begrenzung las sich wie „wir nehmen nur drei“
+  und hielt Leute vom Eintragen ab). Wortlaut überall: „Wir schenken Ihnen die
+  3D-Visualisierung Ihres ersten Objekts.“ (`geschenkSatz()` in
+  `components/immobilien/bausteine.tsx`; Startseite in der du-Form.)
+  Kostenlos ist nur die 3D-Visualisierung des ersten Objekts (außen und innen,
+  eingerichtet); Website, Videos und Anzeigen sind kostenpflichtig, pro Objekt,
+  kein Abo. Nicht „erstes Objekt geschenkt“ schreiben – das liest sich wie
+  „alles geschenkt“. Nirgends mehr „die ersten drei“ oder „Platz“ schreiben.
+  Ausnahme (Marvin, 08.12.2026): Die Anzeigen Reel 15, 16 und 17 laufen mit dem
+  alten Satz „Ihr erstes Objekt ist geschenkt.“ weiter – von ihnen kamen bis
+  dahin alle Anfragen, und sie sollen nicht neu gebaut werden. Nicht ohne
+  Marvins OK tauschen; am Telefon gilt die Antwort aus dem CRM-Skript (Einwände).
 - Keine Zahlen („3x mehr Anfragen“), bis es eigene Kampagnen-Zahlen gibt.
   „Mehr Anfragen und mehr Verkäufe“ ja, „garantiert“ oder Prozente nein.
 - Nicht „ohne Besichtigung“ versprechen. Richtig: zur Besichtigung kommen
@@ -122,6 +128,12 @@ Custom-Event `ContactClick` und hinterlegen per `noteCtaSource()` ihren Namen im
 Ein Calendly-Embed (mit `calendly.event_scheduled`) ist bewusst **nicht**
 eingebaut: die Datenschutzerklärung sagt zu, dass nichts von Calendly
 nachgeladen wird. Pixel lädt nur nach Cookie-Zustimmung.
+
+**Links in Mails.** Strato (Postfach info@) lehnt jede ausgehende Mail ab, in
+der ein Link auf `vercel.app` steht – auch Marvins eigene Mails. Für Projekte,
+die auf Vercel liegen, gibt es deshalb Kurzlinks auf onyx-ai.de in
+`onyx-3d/public/_redirects` (z. B. `onyx-ai.de/am-hagen-21`). In Mails immer
+den Kurzlink schreiben. `netlify.app`-Links nimmt Strato an (Stand 08.12.2026).
 
 ## Nicht-Ziele (Scope-Grenze)
 - Kein 3D, keine Scroll-Choreografie, keine WebGL-Effekte in Phase 1
