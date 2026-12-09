@@ -97,3 +97,7 @@ Süd endgültig v2: MASTER a7d59899-a509-4bf4-bf4e-619d3ce26a49 | Drohne Süd df
 Videos v2: rSO c3bcea08-3c28-43ad-a761-56a43f0c9145 | rWS b22167b4-0645-43bb-ae43-b290fa925c52 | drohne-b 9fe8a8b6-82f5-44ba-bcd5-00089141418f | x5 neu b987e057-7061-4a38-a1ae-e124c5eaab20 (Tür grau-beige -> Flur W2)
 VERWORFEN: cbade4b7/17c3a74e/e43b384f/14de2029 und alle Videos daraus (e1e5125e, c89d895a, 87ed0212, 2874b55d, dccb8f54): Treppe vom Stellplatz hinauf
 aufbau01 v2 4288fae8-bfc9-4ecc-9589-1caf9ac84888 | aufbau2 v2 79a6eb24-d0a5-44f1-b179-1a6984ba81e2
+# 09.12. abends Marvin: „4 Garagentore alle gleich in gleicher Größe und diese 2 Stellplätze. Dann passt alles.“ (Abweichung vom Grundriss: dort Stellplatz 3 breiter, 14,47 m²) -> lokal retuschiert mit neu/tore_gleich.py: breites Tor -> 2 gleiche, Tor 4 -> Wand. Außenstellplatz West + ummauerter Stellplatz Südost bleiben.
+Uploads G: MASTER b1b19ac5-ec3c-43d7-b593-2b4349e73942 | Drohne Süd f6147d5a-b926-4e1b-acce-9bb512a63774 | fertig 8cdd7672-3335-4bb2-a1b7-3ae3af898727 | rohbau 8deccca3-f085-4dfc-9180-6e70264ea9db
+Videos G: rSO 39fd79fb-57dd-411a-b2ff-bb9bf3458f7b | rWS 0b080a49-43f6-495b-af5c-6863df9d9f5f | drohne-b 5b98aa2b-cdf7-43f6-a3b4-faf6c7ae1510 | aufbau01 e02c2499-8e55-4e8e-9504-6e3e2176e932 | aufbau2 4de43b9d-643e-422a-a0cd-78866f5bff47
+drohne-b G v2 4a419227-84fc-4896-a2c9-31902d4e62e7 (6 s, v1 5b98aa2b erfand fremdes Haus) | aufbau01 G v2 4b80332c-c1a5-4299-a4a7-7c0c1181fe0c (v1 e02c2499 riss alles ab)
