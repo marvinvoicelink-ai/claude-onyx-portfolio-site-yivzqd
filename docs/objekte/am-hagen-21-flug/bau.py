@@ -17,6 +17,7 @@ K = [
  ("aufbau01", 0, "Am Hagen 21", "", "clip", 0),
  ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
  ("drohne-b", 0, "Am Hagen 21", "", "clip", 0),
+ ("rundflug", 0, "Am Hagen 21", "Rundflug", "clip", 0),
  ("x3", 0, "Am Hagen 21", "", "clip", 1),
  ("x4", 0, "Am Hagen 21", "", "clip", 0),
  ("x5", 1, W[1], "Eingang", "clip", 0),
@@ -83,7 +84,7 @@ TRIM = {"w1-tuer": (0, 7.0), "w4-tuer": (0, 8.5), "w5-tuer": (0, 8.8), "w2-lang"
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
-TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
+TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
 
 def still(bild, out):
     return STILL_N

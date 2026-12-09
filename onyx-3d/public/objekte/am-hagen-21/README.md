@@ -187,3 +187,9 @@ Vorgabe Marvin: „Es muss diesmal 1000 % stimmen … jeder Parkplatz hat da zu 
 - **360° in jeder Wohnung** (w1–w5-rund, Knopf „Rundum drehen“ zeigt die Drehung der aktuellen Wohnung): je zwei Hälften zwischen Blick nach vorn (Ende der Eingangsfahrt) und einem plangeprüften Blick zurück (nur Innenwände, Küche, Flur/Türen laut Grundriss). Erste Versuche ohne Rückbild erfanden Wände und in W3 eine Balkontür → verworfen.
 - KI zählt Tore/Türen unzuverlässig: jedes Außenbild selbst nachzählen; überzählige Tore lokal mit OpenCV retuschiert (Skripte im Scratchpad: tor_weg.py, tor_plan.py).
 - Hinweis für Bank/Bauamt: Die Seite bleibt KI-Visualisierung, kein Planungsdokument; maßgeblich sind die Pläne der Architektin.
+
+## 09.12.2026 nachts: Grundstück, Garten, Straßen (Skizze von Marvin/Ali)
+- Neue Unterlage: `docs/objekte/am-hagen-21-lageplan-skizze-garten-2026-12-09.jpg` (älterer Lageplan mit „Skizze“, Garten grün markiert, Straße blau gestrichelt). Älterer Planstand: OK Attika +9,30 m (aktuell +8,95), Terrasse mit „4 Stellplätze in 2.UG“ durchgestrichen, Aufzug an der Südostecke. Für das Gebäude gilt weiter der Planstand 23.11.2026.
+- Grundstück laut Lageplan 23.11.: Flurstück 763; westlich des Hauses langer Gartenkeil „Eigentümer: Familie Oduncu – GARTEN“ (Grenzen 44,28 / 22,61 / 4,36 m), ganz im Westen 17,93 m²; nördlich zur Straße „geplante Grundstücksgrenze“ 159,49 m² (Zukauf von Flurstück 759, Stadt Gevelsberg). In Alis Skizze ist diese Fläche bis zur Straße als Garten mit grün markiert.
+- Straßen: Nord = Asphaltstraße Am Hagen (läuft in der Skizze im Bogen um das Westende herum), Süd = Weg/Schotter entlang der südlichen Grenze.
+- Aufzug: Planstand 23.11. (EG 4003, Lageplan) = Ostwand direkt neben Eingang; so ist es umgesetzt.
