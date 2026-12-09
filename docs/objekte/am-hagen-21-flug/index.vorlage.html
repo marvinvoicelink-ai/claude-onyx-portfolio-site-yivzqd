@@ -95,7 +95,10 @@ a{color:inherit}
 .rund-zoom button:hover{background:rgba(0,0,0,.06)}.rund-zoom button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
 .rund-zoom span{min-width:48px;text-align:center;font:600 11.5px/1 var(--sans);color:var(--tinte-2)}
 @media (max-width:700px){.rund .tipp{bottom:calc(70px + env(safe-area-inset-bottom));font-size:11px;padding:8px 12px}}
-.rund-wahl{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2;display:flex;gap:4px;border-radius:999px;padding:4px}
+.rund-wahl{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2;display:flex;gap:4px;border-radius:999px;padding:4px;max-width:calc(100vw - 2*var(--rand) - 60px);overflow-x:auto;scrollbar-width:none}
+.rund-wahl::-webkit-scrollbar{display:none}
+.rund-wahl button{white-space:nowrap;flex:none}
+@media (max-width:700px){.rund-wahl{left:var(--rand);transform:none}.rund-wahl button{padding:8px 11px;font-size:12px}}
 .rund-wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 16px;font:600 12.5px/1 var(--sans);color:var(--tinte-2)}
 .rund-wahl button[aria-pressed="true"]{background:var(--gruen);color:#fff}
 .rund-wahl button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
@@ -234,8 +237,9 @@ a{color:inherit}
     const oeffne = () => {
       halt(); zuvor = document.activeElement;
       // beim alten Haus oder im Umbau geöffnet: mit „Heute“ beginnen, sonst mit dem fertigen Haus
-      const kid = KAPITEL[Math.max(zuletzt, 0)].id, alt = kid === "altbau" || kid === "aufbau01" || kid === "tal";
-      const z = zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "orbit")) || zustand[0];
+      // in einer Wohnung geöffnet: mit der Drehung dieser Wohnung beginnen (Marvin 09.12.)
+      const kap = KAPITEL[Math.max(zuletzt, 0)], kid = kap.id, alt = kid === "altbau" || kid === "aufbau01" || kid === "tal";
+      const z = (kap.g > 0 && zustand.find((z) => z.o.g === kap.g)) || zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "rund360")) || zustand[0];
       rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); waehle(z);
     };
     const schliesse = () => { rund.classList.remove("offen"); document.documentElement.style.overflow = ""; if (zuvor) zuvor.focus(); };
@@ -273,7 +277,7 @@ a{color:inherit}
     $("#rund-zu").addEventListener("click", schliesse);
     addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(akt); male360(); } });
     const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">Ums Haus drehen</span><span class="kurz">Drehen</span>';
+    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">Rundum drehen</span><span class="kurz">Drehen</span>';
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
     b.addEventListener("click", oeffne);
     li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);

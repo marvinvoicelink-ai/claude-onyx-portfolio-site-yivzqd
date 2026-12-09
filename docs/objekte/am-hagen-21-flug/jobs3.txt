@@ -65,3 +65,35 @@ w3-tuer bbb1ae5b-f061-49f0-add5-08b3ec89b93c (start c8d2c195, end b3d38130-225a-
 w5-ausflug 6b38b708-1a10-4e32-a054-5a4c6f2d991b (Schluss: von der Dachterrasse W5 übers Tal, start w5-terrasse 5004411d, 8 s)
 w2-tuer v2 7d73a7e2-bb65-4827-8dab-4419c4078a0c (15 s, nur Startbild 1c598e02, ohne Endbild – kein Sprung ins Zielbild)
 w1-eingang Bild 6f1f5b72-ed75-4a0d-b199-4e0bc73d714b (Außentreppe hinunter zur Tür WE1, Referenz erstes Bild x5, Upload 1784ecf4)
+# 09.12. NEUAUFBAU AUSSEN nach Plan (Rendering Architektin Titelseite, Ansichten, Lageplan, Skizze Ali). Uploads: arch-sw 4f8eb27b, arch-no 1b4886c6, ansicht-sued 84a5b4fb, nord 701ad3f3, ost 04d5888f, west b71f39e6, lage c996e88d, ali-skizze 692f6c1c
+MASTER Südwest 8a2b55ed-850d-4abe-9165-9756008e09d6 (Variante 1: 3b9385ec) | Drohne Süd 9ca68cff | Drohne Ost 8d35f816 | Nord v1 99003966 (verworfen) | West v1 4ec364f4 (verworfen, gespiegelte Südseite) | Nord v2 5239f3a5 | West v2 3c21d18a
+Achtung: Upload 4f8eb27b ist das STRASSEN-Rendering (Nordwest), 1b4886c6 das Südwest-Rendering (beim Hochladen vertauscht benannt).
+Nord v3 657d1477 / 50aa0c65 | West v2 3c21d18a (gut)
+# 09.12. 360° innen, Start = Ende = letztes Bild der Eingangsfahrt (Uploads w1 5f8a9f77, w2 e977dc75, w3 b78cf71d, w4 ff9fdab7, w5 77320467), 15 s
+w1-rund 0cdf9d2f-b4cf-4670-be8e-7ea8100142e4 | w2-rund 5d2f8247-5aad-4ac9-9e8f-b38ad320bf94 | w3-rund 72f08dae-0b6c-436c-bf6c-8d35015c05b9 | w4-rund 088391cb-5a21-44ef-a06c-70270c06080d | w5-rund 9ab5e961-c74e-4f96-a813-7732765d5935
+KEYFRAMES Drehansicht neu: S 9ca68cff | O 8d35f816 | N 50aa0c65 | W 3c21d18a
+rund-neu SO 0460cb04-cd38-46c9-8931-4017db2f22ad | ON b0a67fdc-1912-4b98-a0f1-0c7f137fbe30 | NW 3bb0a500-6559-4ebf-93ec-fb906a6293c9 | WS 7c4157b5-f8a4-40e2-ab73-60aae5c638a3 (je 10 s)
+bild fertig-neu (Zeitraffer-Blick, aus altbau ca190a6d) a5780ce8-006e-41ea-9cf5-357a5cd91cd8 | eingang-nord 6b27eb4e-c4d7-473d-a871-3ef9868650d4 | ost-eingang-neu 24bfaba5-419d-4dcd-9e28-47fa29e592a4
+# 09.12. nach Marvin: 4 Garagen ALLE mit Tor (kein Carport), oberstes Geschoss bleibt (zurückgesetzt, Balkonband Nord), jeder Stellplatz nach Plan
+MASTER endgültig = lokale Datei neu/MASTER.png (aus 24c51dcc, 5. Tor mit tor_weg.py entfernt), Upload a24395f5-962c-4978-81cd-3d76c22c57bb
+Nord endgültig f4a7036b-bcba-4380-b7c8-0880541d78b4 (3 Geschosse links, DG zurückgesetzt mit Brüstungsband) | West endgültig f3c7dd93-3199-4f2c-a353-b2bc59ee46fc (Sockel geschlossen, Außenstellplatz) | Ost 8d35f816
+Drohne Süd 4 Tore fec44c8b | fertig 4 Tore 5ea96a52 | eingang-nord 6b27eb4e | ost-eingang 24bfaba5 | treppenhaus (Aufzug rechts) 0d411204
+VERWORFEN (falscher Stand, nicht einbauen): rund-neu SO/ON/NW/WS 0460cb04 b0a67fdc 3bb0a500 7c4157b5, rohbau 73f1afbb, K-sw 2f933667 (5 Tore), K-N e9993380 (4 Geschosse)
+KI zählt Tore falsch (3x fünf statt vier): Anzahl immer selbst nachzählen, überzählige mit neu/tor_weg.py entfernen.
+# 09.12. nachmittags: Südseite Tor für Tor nach Grundriss -2.UG (4001) und Ansicht Süd: Außenstellplatz West | Westtreppe | Tor 1 | Tor 2 (unter Terrassen) | Tor 3 BREIT (Stellplatz 3, 14,47 m²) | Tor 4 unter mittlerem Fensterfeld | Tür HAR | Tür Abstell | Aufzugsturm | ummauerter Stellplatz SO | Osttreppe. Abweichung vom Plan nur auf Marvins Ansage: Stellplatz 1+2 mit Tor statt offen.
+MASTER3 (Südwest, endgültig) cbade4b7-d94d-49e8-a8e6-cd96a47badbf (Variante 99d736de; aus lokaler Montage neu/tor_plan.py, Upload e76e4a8f) | Drohne Süd endgültig 17c3a74e-d096-4585-bff2-148b8d8b8247 | fertig (Zeitraffer-Endbild) endgültig e43b384f-76b8-422e-863e-1b97aba5dd12 | rohbau neu 14de2029-6fd5-454d-8f0c-a4428b66a107
+Volle IDs: Ost 8d35f816-6915-4e2c-9608-cf0011266078 | x5-Startbild 1784ecf4-0af8-4b8d-b03b-0f0dab06aea0
+VIDEOS endgültig (10 s): rund SO e1e5125e-2041-4a76-87b0-48f283fabea0 | ON fd3b4884-776e-405b-a690-dd0b5787a63a | NW 7be44626-d574-40dc-9ae1-fca332f1cc6b | WS c89d895a-0c04-42ca-87d0-c4d8bc351b88 | drohne-b (fertig->Süd) 87ed0212-65ab-411d-b3fc-edc6db1320f9 | x3 (Nord->eingang-nord) 2f00f446-520a-4d35-a65e-a7534cdfb891 | x4 (eingang-nord->Tür) 79232db4-0e0d-459b-9d3a-af7bece2b39b
+VERWORFEN: MASTER a24395f5 / fec44c8b / 5ea96a52 (Tor 3+4 an falscher Stelle, Außenstellplatz West fehlte)
+Nord endgültig (Eingang: einflügelige Tür mit Seitenteil) d1a83b9c-946e-4620-b40f-a6bb6c639e85 | eingang-nord endgültig (2-3 Stufen, Kellertreppe rechts) d1eaea21-a5e0-47e4-8666-8dea3d29ea6f (Zwischenstand 117fce62)
+aufbau01 2874b55d-4e72-47a7-ab4d-ad0d21202104 | aufbau2 dccb8f54-a6f3-4330-b033-848cca89bfce | x3 neu 79d347b2-5773-4af0-b40d-1e40c052bd35 | x4 neu (nur Startbild, 6 s) 1f9b211b-3a70-4842-b790-4aafb531ff8c
+rund360 = rSO + rON + Überblendung N4a→N5→West (Standbilder) + rWS; rNW 7be44626 VERWORFEN (zweite Garage am Westende erfunden); x4 79232db4 VERWORFEN (blendet in andere Tür)
+# 360° innen neu, je zwei Hälften vor↔zurück (10 s). Blick zurück plangeprüft: w1 c236ae64 | w2 ed46d07f | w3 43688c01 | w4 726cd54f | w5 e909742b
+w1 b7afa34e + c028f8dc | w2 d7cdbbb3 + 58e4e426 | w3 31af7c77 + 71834bd1 | w4 e673f358 + 5c3a7547 | w5 b9d1150f + e5047a2b
+VERWORFEN: erste 360°-Versuche 0cdf9d2f 5d2f8247 72f08dae 088391cb 9ab5e961 (Rückwände erfunden, W3 mit Balkontür die es nicht gibt)
+# 09.12. 15:15 Ali/Marvin: Treppe vom Stellplatz HINAUF zur Straße gibt es nicht. Plan Ansicht Ost 4022: von der Straße (+253,70) Stufen an der Ostwand HINUNTER, am Eingangspodest EG (±0 = +252,80) vorbei bis ca. +249,3 = über dem Stellplatz (+247,30). Stellplatz ummauert, nur von vorn (Süd) erreichbar.
+# Treppe zur Wohnung 1: Nordseite, 14 Stufen x 19 cm von der Straße hinunter zu EINGANG WE 1 (Plan -1.UG 4002), rechts neben Eingang WE 2 – in N d1a83b9c / eingang-nord d1eaea21 / x3 79d347b2 / x4 1f9b211b enthalten.
+Süd endgültig v2: MASTER a7d59899-a509-4bf4-bf4e-619d3ce26a49 | Drohne Süd df3ebf96-f739-45bc-b985-67b6d68c2109 (Zwischenstand f5df9505 hatte noch Stufen in den Stellplatz) | fertig 192f364c-799c-4fd3-b8d3-1ff1acc23edb | rohbau 5a5eee29-6d5a-4ccc-ab66-9480962e2a6e
+Videos v2: rSO c3bcea08-3c28-43ad-a761-56a43f0c9145 | rWS b22167b4-0645-43bb-ae43-b290fa925c52 | drohne-b 9fe8a8b6-82f5-44ba-bcd5-00089141418f | x5 neu b987e057-7061-4a38-a1ae-e124c5eaab20 (Tür grau-beige -> Flur W2)
+VERWORFEN: cbade4b7/17c3a74e/e43b384f/14de2029 und alle Videos daraus (e1e5125e, c89d895a, 87ed0212, 2874b55d, dccb8f54): Treppe vom Stellplatz hinauf
+aufbau01 v2 4288fae8-bfc9-4ecc-9589-1caf9ac84888 | aufbau2 v2 79a6eb24-d0a5-44f1-b179-1a6984ba81e2
