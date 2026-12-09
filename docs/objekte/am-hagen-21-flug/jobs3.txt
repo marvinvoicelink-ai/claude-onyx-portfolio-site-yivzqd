@@ -114,3 +114,4 @@ Aufzug-Position Videos: rSO 805b7bb6-5345-405f-89cc-59b1243f37e6 | rON 1e7d21fe-
 drohne-b final 2f775e63-79d1-4c6b-b251-097ec4c07e2c (fertig-L 1d95ecc4 -> Süd 77c29f8e) | aufbau2 final 80243c9a-f30a-466b-847e-7d40f3525d69 | rNW2 77b3e8ff geprüft OK
 rWS v3 (ohne Überblendung) 0b8a7d4f-0f78-4ee2-b395-b2d05ae552b7 | rundflug = ueber b32c83ed + rNW 77b3e8ff + rWS f8d5f753 + rSO 805b7bb6 + rON 1e7d21fe | rund360 = rSO+rON+rNW+rWS
 rWS v3 0b8a7d4f VERWORFEN (anderes Gebäude erfunden); rWS f8d5f753 bleibt (weiche Überblendung hinter Bäumen bei ~4-5 s)
+Marvin 10.12. 00:41: „mach alles so wie vorher“ -> West-Montage 62a5570c und Videos 6786739c/43528c8c NICHT eingebaut; Live-Stand = Commit 66a5f75 bleibt.
