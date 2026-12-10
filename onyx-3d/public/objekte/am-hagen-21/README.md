@@ -193,3 +193,8 @@ Vorgabe Marvin: „Es muss diesmal 1000 % stimmen … jeder Parkplatz hat da zu 
 - Grundstück laut Lageplan 23.11.: Flurstück 763; westlich des Hauses langer Gartenkeil „Eigentümer: Familie Oduncu – GARTEN“ (Grenzen 44,28 / 22,61 / 4,36 m), ganz im Westen 17,93 m²; nördlich zur Straße „geplante Grundstücksgrenze“ 159,49 m² (Zukauf von Flurstück 759, Stadt Gevelsberg). In Alis Skizze ist diese Fläche bis zur Straße als Garten mit grün markiert.
 - Straßen: Nord = Asphaltstraße Am Hagen (läuft in der Skizze im Bogen um das Westende herum), Süd = Weg/Schotter entlang der südlichen Grenze.
 - Aufzug: Planstand 23.11. (EG 4003, Lageplan) = Ostwand direkt neben Eingang; so ist es umgesetzt.
+
+## 10.12.2026: Nordseite nach Alis Skizze
+- Altbau (Ostteil mit Eingang WE 2 und Treppe hinunter zu WE 1) steht direkt an der Straße, Anbau (Westteil) springt ca. 1,5 m zurück, Beet davor. Passt zum Lageplan. Keyframe d4983f2f. Neu: Fahrten Ost→Nord, Nord→West, Überflug, Anfahrt Eingang (x3); Rundflug und Drehansicht neu zusammengesetzt.
+- Dachgeschoss W5 laut Plan 4005: Balkon Nord ca. 1,28 m, Balkon 2 Süd ca. 1,1 m tief; große Terrasse nur im Westen (Balkon 1, 71 m²).
+- Doppelgarage bleibt an der Nordostecke an der Straße (Lageplan, Flurstück 757).
