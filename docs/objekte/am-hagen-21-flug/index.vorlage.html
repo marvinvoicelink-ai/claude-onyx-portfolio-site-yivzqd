@@ -294,12 +294,12 @@ a{color:inherit}
   // darüber und darunter dieselbe Szene stark weichgezeichnet (Marvin 04.12.: mehr von der Wohnung sehen)
   const weich = document.createElement("canvas"); weich.width = 12; weich.height = 15;
   const wctx = weich.getContext("2d");
-  function male(img, alpha, zoom = 1, fx = 0.5) {
+  function male(img, alpha, zoom = 1, fokus = 0.5) {
     const W = leinwand.width, H = leinwand.height, iw = img.naturalWidth, ih = img.naturalHeight;
     ctx.globalAlpha = alpha;
     if (satz === "m") {
       const A = 0.8;
-      const ch = ih / zoom, cw = Math.min(iw / zoom, ch * A), sx = (iw - cw) * fx, sy = (ih - ch) / 2;
+      const ch = ih / zoom, cw = Math.min(iw / zoom, ch * A), sx = (iw - cw) * fokus, sy = (ih - ch) / 2;
       let fw = W, fh = W / A; if (fh > H * 0.8) { fh = H * 0.8; fw = fh * A; }
       const fx = (W - fw) / 2, fy = Math.max(0, (H - fh) * 0.46);
       wctx.drawImage(img, sx, sy, cw, ch, 0, 0, weich.width, weich.height);
