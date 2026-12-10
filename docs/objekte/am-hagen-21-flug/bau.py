@@ -85,7 +85,7 @@ TRIM = {"w1-tuer": (0, 7.0), "w4-tuer": (0, 8.5), "w5-tuer": (0, 8.8), "w2-lang"
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
 # Handy-Ausschnitt bei Standbildern: 0 = links, 0.5 = Mitte, 1 = rechts (Marvin 10.12.: im Treppenhaus Aufzug rechts sichtbar)
-FOKUS = {"treppenhaus": 0.8}
+FOKUS = {"treppenhaus": 0.7}
 TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
 
 def still(bild, out):
