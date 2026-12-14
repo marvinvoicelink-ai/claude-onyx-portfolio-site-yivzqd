@@ -1,6 +1,6 @@
 # Master-Prompt: Objekt-Visualisierung nach Bauplänen (Bauträger / Makler)
 
-Stand 14.12.2026, abgeleitet aus Am Hagen 21 (Grünovia). Diesen Text komplett in einen neuen Chat kopieren,
+Stand 14.12.2026 (v3: Plan-Modell als Gerüst, jede Wand an ihrem Platz), abgeleitet aus Am Hagen 21 (Grünovia). Diesen Text komplett in einen neuen Chat kopieren,
 die Platzhalter in [ECKIGEN KLAMMERN] ausfüllen und die Pläne/Fotos hochladen.
 
 ---
@@ -34,6 +34,8 @@ Den **Kapitelplan** erstellst du in Schritt 1 aus den Plänen und legst ihn mir 
 5. Anfahrt zum Eingang → durch die Haustür → je Wohnung/Haus/Wohnungstyp: Zugang (Treppenhaus, Aufzug, Außentreppe oder eigener
    Eingang, je nach Plan) → Wohnungstür → **eine** durchgehende Fahrt durch Flur und Wohnbereich → Schlafzimmer (Fahrt) →
    Nebenräume als Standbild mit langsamer Zufahrt → Balkon/Terrasse/Garten
+5a. **Aufgeschnittenes Haus von oben** je Geschoss (ohne Dach/Decke, aus dem Plan-Modell, siehe Schritt 1b): jede Wand, Tür und
+   Treppe sichtbar an ihrem Platz, mit Wohnungs- und Raumnamen
 6. **360°-Drehung außen** (Knopf „Drehen“) und **360°-Drehung in jeder Wohnung** (bzw. jedem Wohnungstyp)
 7. Schluss: Flug vom höchsten Balkon/der Dachterrasse/dem Garten hinaus in die Landschaft (nach echten Fotos)
 8. Schild je Kapitel: Wohnung/Haus · m² · Raumname nach Plan, Hinweis „KI-Visualisierung“ dauerhaft sichtbar
@@ -42,6 +44,11 @@ Den **Kapitelplan** erstellst du in Schritt 1 aus den Plänen und legst ihn mir 
 
 - Grundlage ist **ausschließlich** der hochgeladene Planstand. Nichts dazuerfinden, nichts weglassen, nichts „verschönern“:
   keine zusätzlichen Geschosse, Garagen, Treppen, Fenster, Bäume, Häuser, Zäune, Wege.
+- **Jede Wand, jede Tür, jedes Fenster und jede Treppe steht genau dort, wo sie im Plan steht**, egal ob Grundriss, Schnitt,
+  Ansicht oder Lageplan: Lage, Länge, Dicke, Öffnungsbreite, Aufschlagrichtung der Türen, Brüstungs- und Sturzhöhe,
+  Laufrichtung, Antritt, Austritt und Stufenzahl der Treppen, Aufzugsschacht. Prüfmaßstab: Schaut man von oben in das
+  aufgeschnittene Haus, liegt jedes Bauteil deckungsgleich auf dem Grundriss, wie ein Querschnitt. Ein Bild, das eine Wand
+  verschiebt, weglässt oder dazuerfindet, wird korrigiert oder verworfen, nie „ungefähr“ übernommen.
 - Wo der Plan etwas offen lässt (Material, Farbe, Bepflanzung): **zurückhaltend und neutral** darstellen und es mir als offene Frage
   melden, nicht entscheiden.
 - Weicht eine Kundenaussage vom Plan ab: **beides benennen** (Plan sagt X, Kunde sagt Y) und mich entscheiden lassen. Was ich
@@ -70,11 +77,30 @@ Seite für Seite, von links nach rechts, mit Planquelle (Plannummer) und Höhenk
 Gib mir diese Liste, den daraus abgeleiteten **Kapitelplan** (welche Fahrten, Standbilder und 360°-Drehungen es für genau dieses
 Objekt gibt), die **Credit-Schätzung** dafür und die **offenen Fragen an den Kunden**, und warte auf mein OK.
 
+### Schritt 1b: Plan-Modell (das Gerüst, an dem alles gemessen wird)
+
+Die Bild-KI misst nichts, sie malt nach Gefühl. Deshalb kommt vor dem ersten KI-Bild ein maßstäbliches Modell, ohne KI und ohne Credits:
+
+- Jeden Grundriss maßstäblich erfassen (Maßstab an mindestens zwei bemaßten Strecken prüfen): jede Wand mit Anfang und Ende in
+  Metern und Dicke; jede Tür mit Breite und Aufschlag; jedes Fenster mit Breite, Brüstung, Sturz; jede Treppe mit Lauflinie,
+  Stufenzahl, Antritt und Austritt; Aufzugsschacht, Schächte, Stützen. Fehlt ein Maß: am Maßstab abgreifen und als „abgegriffen“ markieren.
+- Geschosse nach Schnitt übereinanderstellen (Höhenkoten, Deckenstärken). Treppen, Aufzug und tragende Wände müssen über alle
+  Geschosse zusammenpassen; wenn nicht, ist das eine offene Frage an den Architekten, keine Entscheidung der KI.
+- Daraus ein schlichtes 3D-Modell bauen (Three.js oder Blender): Wände hochgezogen, Öffnungen ausgeschnitten, Treppen mit echten
+  Stufen, Balkone und Terrassen mit echter Tiefe, Dach nach Schnitt/Ansicht.
+- **Kontrolle von oben:** Draufsicht je Geschoss aus dem Modell halbtransparent über den Originalgrundriss legen. Muss deckungsgleich
+  sein; jede Abweichung benennen und beheben. Genauso die Modell-Ansichten gegen die Planansichten und den Schnitt.
+- Mir diese Überlagerungen zeigen und auf mein OK warten.
+- Das Modell ist die Vorlage für alles Weitere: Kamerastandpunkte (Augenhöhe 1,60 m, Drohnenhöhen) werden im Modell gesetzt, und die
+  Modellansicht aus genau diesem Blickwinkel geht als Strukturreferenz (Kanten-/Grauansicht) in jede KI-Bilderzeugung mit. Die KI
+  „zieht“ dem Modell nur Material, Licht und Einrichtung an; Wände, Türen und Treppen kommen aus dem Modell.
+- Auf der Website wird daraus das aufgeschnittene Haus von oben je Geschoss (Kapitelbaustein 5a).
+
 ### Schritt 2: Außen-Schlüsselbilder (Freigabe vor jedem Video)
 
 - Je Fassade ein Schlüsselbild (Süd, Ost, Nord, West, Drohne oben), dazu Bestand, Rohbau, fertig (gleiche Kamera für den Zeitraffer),
   Eingang nah. Echte Fotos als Referenz für Landschaft und Bestand mitgeben.
-- Jedes Bild **selbst nachzählen** gegen die Bauteil-Liste: Garagentore, Türen, Fenster je Geschoss, Treppenrichtung, Aufzugsposition,
+- Jedes Bild **über die Modellansicht aus derselben Kamera legen** (Kanten deckungsgleich?) und **selbst nachzählen** gegen die Bauteil-Liste: Garagentore, Türen, Fenster je Geschoss, Treppenrichtung, Aufzugsposition,
   Balkontiefe, Bäume. Die KI zählt Tore und Geschosse unzuverlässig.
 - Fehler **lokal korrigieren** (OpenCV-Retusche/Montage, nur die fehlerhafte Fläche ersetzen, Rest pixelgleich, Abweichung messen),
   statt das Bild neu von der KI erzeugen zu lassen. Erst wenn lokal nicht machbar: gezielter KI-Edit mit „nothing else changes“.
@@ -85,7 +111,8 @@ Objekt gibt), die **Credit-Schätzung** dafür und die **offenen Fragen an den K
 
 - Pro Wohnung: Türbild (Blick von der Wohnungstür nach Grundriss), Wohnbereich, Schlafen, Nebenräume, Balkon.
 - Einheitliche Einrichtung im ganzen Objekt (eine Stilreferenz für alle Bilder mitgeben), Tageslicht, Ausblick nach echten Fotos.
-- Fensteranzahl, Brüstungshöhen, Türlagen, Glasfronten exakt nach Grundriss.
+- Wände, Türen, Fenster, Brüstungen, Glasfronten und Treppen exakt nach Plan-Modell: jedes Innenbild aus der Modellansicht desselben
+  Standpunkts erzeugen und danach mit ihr überlagern. Steht eine Wand, Tür, Ecke oder Stufe woanders: lokal korrigieren oder neu.
 - **Je Raum nur eine Fahrt**, damit Möbel nicht zwischen zwei KI-Fahrten springen oder gespiegelt werden.
 - 360° in der Wohnung: zusätzlich ein **plangeprüfter Blick zurück** (nur Wände/Türen/Küche laut Grundriss), dann zwei Hälften
   (vorne → zurück, zurück → vorne). Ohne Rückbild erfindet die KI Wände und Balkontüren.
@@ -95,7 +122,7 @@ Objekt gibt), die **Credit-Schätzung** dafür und die **offenen Fragen an den K
 - Modell: MiniMax H3, 2K, 16:9. Start- und Zielbild sind die freigegebenen Schlüsselbilder. Prompts: konstante Höhe/Abstand,
   „building does not change shape, no new buildings, no morphing“.
 - Rundflug/360° außen = Überflug + vier Seitenstücke (S→O, O→N, N→W, W→S). Dieselben Clips für Drehansicht und Rundflug nutzen.
-- Jeden Clip **Bild für Bild prüfen** (Kontaktbogen): springt er, erfindet er ein anderes Haus, blendet er über, verformt er Wände?
+- Jeden Clip **Bild für Bild prüfen** (Kontaktbogen): springt er, erfindet er ein anderes Haus, blendet er über, verschiebt oder verformt er Wände?
   Dann schneiden (TRIM), neu rendern oder die geprüften Standbilder weich überblenden. Kein ungeprüfter Clip geht auf die Seite.
 - Am Handy prüfen, ob wichtige Dinge im Hochformat-Ausschnitt sind (z. B. Aufzug im Treppenhaus) und den Ausschnitt je Bild setzen.
 
@@ -128,6 +155,7 @@ Wohnungstyp ~125 Cr netto (~200 realistisch); für das konkrete Objekt aus dem K
 
 | Was | Was schiefging | Prüfen |
 |---|---|---|
+| Wände/Türen/Treppen | (neu ab v3) | Draufsicht Plan-Modell über Grundriss, jedes KI-Bild über Modellansicht derselben Kamera |
 | Garagen | 5 statt 4 Tore, offene Stellplätze als Garage | Tore einzeln zählen, Breite, offen/zu laut Grundriss UG |
 | Treppen | Treppe vom Stellplatz hinauf statt von der Straße hinunter | Anfang, Ende, Richtung je Treppe |
 | Aufzug | an der Hausecke statt neben dem Eingang | Wand und Nachbarbauteil laut Grundriss EG + Lageplan |
@@ -138,3 +166,11 @@ Wohnungstyp ~125 Cr netto (~200 realistisch); für das konkrete Objekt aus dem K
 | Zeitraffer | Abriss + Baugrube statt Umbau | Bestand bleibt laut Plan? |
 | Innenräume | gespiegelte Möbel, erfundene Balkontür | eine Fahrt je Raum, Rückbild für 360° |
 | Handy | Aufzug außerhalb des Ausschnitts | Hochformat-Fokus je Standbild |
+
+## Ehrliche Grenze (nicht Teil des Prompts)
+
+Das Plan-Modell (Schritt 1b) ist exakt, weil es gerechnet ist. KI-Bilder und vor allem KI-Videos sind es nicht: Auch mit
+Modellansicht als Referenz verrutschen Kanten, in Fahrten wandern Wände leicht mit. Deshalb: jedes Standbild überlagern, jeden
+Clip per Kontaktbogen prüfen. Wo es exakt sein muss (Draufsicht, Grundriss-Kapitel), zeigt die Seite das Modell, nicht die KI.
+Mehraufwand: rund ein halber bis ganzer Arbeitstag pro Objekt für das Modell, dafür deutlich weniger Korrekturrunden
+(Am Hagen 21: ~1.500 Cr Korrekturen, fast alle wegen falsch platzierter Bauteile).
