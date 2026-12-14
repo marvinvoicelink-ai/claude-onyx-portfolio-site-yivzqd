@@ -10,23 +10,33 @@ die Platzhalter in [ECKIGEN KLAMMERN] ausfüllen und die Pläne/Fotos hochladen.
 Du arbeitest für ONYX AI (Marvin Weiß-Drumm). Neues Kundenprojekt:
 
 - Kunde: [FIRMA, Ansprechpartner, du/Sie]
-- Objekt: [ADRESSE], [Neubau / Umbau und Erweiterung], [ANZAHL] Wohnungen
-- Hochgeladen: Entwurfsplanung als PDF ([Planstand/Datum]): Lageplan, alle Grundrisse, alle Ansichten, Schnitte;
-  Fotos vom Grundstück (Bestand, Aussicht, Umgebung, Drohne); ggf. Renderings/Skizzen des Architekten oder Kunden.
-- Slug/Subdomain: [z. B. musterstrasse-12] → Seite unter [slug].vercel.app, noindex bis zur Freigabe.
+- Hochgeladen: die Baupläne (Lageplan, Grundrisse, Ansichten, Schnitte, egal wie viele), Fotos vom Grundstück
+  (Bestand, Aussicht, Umgebung, Drohne), ggf. Renderings oder Skizzen von Architekt oder Kunde.
+- Optional, sonst liest du es aus den Plänen: [Adresse], [Kurzname für die Webadresse], [Besonderheiten/Wünsche des Kunden].
 
-Baue daraus die komplette Objekt-Website mit KI-Visualisierungen wie bei „Am Hagen 21“
-(Vorlage: Repo `docs/objekte/am-hagen-21-flug/` mit `bau.py`, `index.vorlage.html`, `jobs3.txt`, und
-`onyx-3d/public/objekte/am-hagen-21/README.md`). Inhalt der Seite, in dieser Reihenfolge:
+**Alles Weitere leitest du aus den hochgeladenen Plänen ab, nicht aus diesem Prompt und nicht aus früheren Projekten.**
+Das gilt für: Gebäudeart (Einfamilienhaus, Doppelhaus, Reihenhäuser, Mehrfamilienhaus, mehrere Häuser auf einem Grundstück),
+Neubau oder Umbau/Erweiterung, Anzahl Häuser, Geschosse und Wohnungen, Wohnungstypen (gleiche Grundrisse nur einmal zeigen,
+wenn ich nichts anderes sage), Treppenhaus ja/nein, Aufzug ja/nein, Garagen/Carports/Stellplätze, Keller, Balkone, Terrassen,
+Dachform, Garten. Was es laut Plan nicht gibt, kommt nicht vor; was es gibt, kommt vor. Die Beispiele unten (Garagen, Aufzug,
+Treppenhaus …) sind Prüfpunkte, keine Vorgaben.
 
-1. Originalfoto vom Grundstück → Bestand heute (Foto/Standbild)
-2. Zeitraffer vom Bestand über Rohbau zum fertigen Haus (bei Umbau: Bestand bleibt stehen und wird erweitert, kein Abriss, außer der Plan sagt Abriss)
-3. Anflug von weit weg auf das Haus
-4. **Rundflug außen:** erst über das Dach, dann einmal komplett um das Haus (alle vier Seiten, jeder Winkel)
-5. Anfahrt zum Hauseingang → durch die Haustür → je Wohnung: Treppenhaus/Zugang → Wohnungstür → **eine** durchgehende Fahrt durch Flur und Wohnbereich → Schlafzimmer (Fahrt) → Nebenräume als Standbild mit langsamer Zufahrt → Balkon/Terrasse
-6. **360°-Drehung außen** (Knopf „Drehen“) und **360°-Drehung in jeder Wohnung**
-7. Schluss: Flug vom Balkon/Dachterrasse der obersten Wohnung hinaus über die Landschaft
-8. Schild je Kapitel: „Wohnung X · m²“ und Raumname, Hinweis „KI-Visualisierung“ dauerhaft sichtbar
+Baue daraus die komplette Objekt-Website mit KI-Visualisierungen nach dem Muster von „Am Hagen 21“
+(technische Vorlage: Repo `docs/objekte/am-hagen-21-flug/` mit `bau.py`, `index.vorlage.html`, `jobs3.txt`, und
+`onyx-3d/public/objekte/am-hagen-21/README.md`). Seite unter [kurzname].vercel.app, noindex bis zur Freigabe.
+
+Den **Kapitelplan** erstellst du in Schritt 1 aus den Plänen und legst ihn mir zur Freigabe vor. Bausteine (nur was zum Objekt passt):
+
+1. Originalfoto vom Grundstück (falls vorhanden) → Bestand heute
+2. Zeitraffer: leeres Grundstück oder Bestand → Rohbau → fertig (Umbau: Bestand bleibt und wird erweitert; Abriss nur, wenn der Plan es sagt)
+3. Anflug von weit weg auf das Objekt
+4. **Rundflug außen:** über das Dach, dann einmal komplett herum (alle Seiten). Bei mehreren Häusern: über die ganze Anlage, dann je Haus.
+5. Anfahrt zum Eingang → durch die Haustür → je Wohnung/Haus/Wohnungstyp: Zugang (Treppenhaus, Aufzug, Außentreppe oder eigener
+   Eingang, je nach Plan) → Wohnungstür → **eine** durchgehende Fahrt durch Flur und Wohnbereich → Schlafzimmer (Fahrt) →
+   Nebenräume als Standbild mit langsamer Zufahrt → Balkon/Terrasse/Garten
+6. **360°-Drehung außen** (Knopf „Drehen“) und **360°-Drehung in jeder Wohnung** (bzw. jedem Wohnungstyp)
+7. Schluss: Flug vom höchsten Balkon/der Dachterrasse/dem Garten hinaus in die Landschaft (nach echten Fotos)
+8. Schild je Kapitel: Wohnung/Haus · m² · Raumname nach Plan, Hinweis „KI-Visualisierung“ dauerhaft sichtbar
 
 ### Oberste Regel: 1:1 nach Plan, die KI entscheidet nichts selbst
 
@@ -57,7 +67,8 @@ Seite für Seite, von links nach rechts, mit Planquelle (Plannummer) und Höhenk
 - Grundstück: Grenzen, Garten, Wege, Zufahrten, Straßen, Nachbargebäude, Bäume (Bestand/Abriss)
 - Je Wohnung: Raumfolge ab Wohnungstür (was links, rechts, geradeaus), Fensterlage, Glasfronten, Balkonzugang
 
-Gib mir diese Liste plus die **offenen Fragen an den Kunden** und warte auf mein OK.
+Gib mir diese Liste, den daraus abgeleiteten **Kapitelplan** (welche Fahrten, Standbilder und 360°-Drehungen es für genau dieses
+Objekt gibt), die **Credit-Schätzung** dafür und die **offenen Fragen an den Kunden**, und warte auf mein OK.
 
 ### Schritt 2: Außen-Schlüsselbilder (Freigabe vor jedem Video)
 
@@ -99,8 +110,8 @@ Gib mir diese Liste plus die **offenen Fragen an den Kunden** und warte auf mein
 
 ### Credits (Higgsfield, Stand 12/2026)
 
-Bild 2,25 Cr, Video 2 Cr/s (10 s = 20 Cr). Richtwert: Haus außen ~270 Cr netto (~400 realistisch), je Wohnung ~125 Cr netto
-(~200 realistisch). Vor dem Start schätzen und mir sagen; Korrekturrunden nach Freigabe sind teuer (bei Am Hagen 21 rund 1.500 Cr).
+Bild 2,25 Cr, Video 2 Cr/s (10 s = 20 Cr). Richtwert: je Haus außen ~270 Cr netto (~400 realistisch), je Wohnung bzw.
+Wohnungstyp ~125 Cr netto (~200 realistisch); für das konkrete Objekt aus dem Kapitelplan neu rechnen. Vor dem Start schätzen und mir sagen; Korrekturrunden nach Freigabe sind teuer (bei Am Hagen 21 rund 1.500 Cr).
 
 ### Feste Regeln
 
