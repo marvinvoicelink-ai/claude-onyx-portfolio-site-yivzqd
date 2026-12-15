@@ -209,3 +209,9 @@ Grundlage: Plan 4001 (-2.UG END), 4002 (-1.UG), 4003 (EG), Ansicht Ost 4022, Tit
 - **Treppenhaus (EG 4003):** Blick nach Süden: Haustür und Aufzug links (Ostwand), zweiläufige Treppe geradeaus mit Fenster am Podest, Wohnungstür rechts. Ersetzt „Aufzug rechts“ vom 10.12. (widersprach dem Plan).
 - Bekannte Restabweichung: Osteingang auf dem Originalfoto hat links vom Aufzug Einzelfenster statt der hohen Treppenhausfenster.
 - Videos gerendert und geschnitten (Marvin 15.12.: „Machen und dann live“). 360° Wohnung 1 = eine Hälfte vor und zurück (zweite Hälfte verworfen).
+
+## 15.12.2026 abends: Rundflug entfernt, Ostseite Süd- und Ostansicht plangleich (Marvin)
+- Marvin: „Du sollst es so machen, wie es auf den Plänen steht … nichts erfinden.“ und „Lass den Rundflug lieber weg, bevor du etwas erfindest.“
+- Plan Ostseite (Ansicht Süd, Ansicht Ost, -1.UG, EG): keine durchgehende Treppe zur Straße, nur drei kurze Läufe (5 Stufen am Vorbau, 6 Stufen nördlich davon, 5 Stufen an der Nordostecke). Die lange Treppe in der Südansicht war erfunden → entfernt, auch im Zeitraffer (lokal überdeckt).
+- Kapitel „Rundflug“ und der Anflug (drohne-b) sind raus. Stattdessen vier plangeprüfte Standbilder: Süd, Ost, Nord, West. Drehansicht „Haus fertig“ blendet nur noch zwischen diesen vier Bildern über (keine KI-Zwischenbilder).
+- Weiter KI-Bewegung: Zeitraffer (feste Kamera), Anfahrt Eingang Nord (x3–x5), Fahrten in den Wohnungen.

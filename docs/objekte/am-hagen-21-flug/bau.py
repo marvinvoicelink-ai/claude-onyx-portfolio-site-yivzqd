@@ -16,8 +16,12 @@ K = [
  ("altbau", 0, "Am Hagen 21", "Bestand heute · Originalfoto", "altbau", 1),
  ("aufbau01", 0, "Am Hagen 21", "", "clip", 0),
  ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
- ("drohne-b", 0, "Am Hagen 21", "", "clip", 0),
- ("rundflug", 0, "Am Hagen 21", "Rundflug", "clip", 0),
+ # 15.12. Marvin: „Lass den Rundflug lieber weg, bevor du etwas erfindest.“ Rundflug und Anflug (KI-Zwischenbilder) entfernt;
+ # stattdessen die vier plangeprüften Seitenansichten als Standbilder.
+ ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "haus-sued", 1),
+ ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "haus-ost", 1),
+ ("haus-nord", 0, "Am Hagen 21", "Nordseite · Straße", "haus-nord", 1),
+ ("haus-west", 0, "Am Hagen 21", "Westseite · Terrassen", "haus-west", 1),
  ("x3", 0, "Am Hagen 21", "", "clip", 1),
  ("x4", 0, "Am Hagen 21", "", "clip", 0),
  ("x5", 1, W[1], "Eingang", "clip", 0),
@@ -138,6 +142,7 @@ ORBITS = [
     # 06.12. abends: nur Süd→Südost (0–8,6 s). Ost/Nord/West erfand die KI Bäume vor dem Haus und einen Stellplatz ohne Zufahrt (Marvin); laut Plan parken Autos nur auf dem Garagenhof Süd. Volle Runde erst wieder mit neuen Keyframes/Übergängen (Credits leer).
     # 09.12.: Außen komplett neu nach Plan. Keyframes S 17c3a74e, O 8d35f816, N d1a83b9c, W f3c7dd93. Süd→Ost, Ost→Nord, West→Süd als KI-Fahrt;
     # Nord→West ist eine Überblendung der geprüften Standbilder (die KI erfand dort eine zweite Garage am Westende).
+    # 15.12. Marvin: nichts erfinden -> nur die vier plangeprüften Standbilder (Süd, Ost, Nord, West), lokal überblendet, keine KI-Zwischenbilder
     ("rund360", "Haus fertig", None, 0.0, 1),
     # 09.12. Marvin: auch in jeder Wohnung rundum drehen. Zwei Hälften zwischen Blick nach vorn (letztes Bild der Eingangsfahrt)
     # und plangeprüftem Blick zurück (nur Innenwände/Küche/Flur laut Grundriss). (…, rund, Gruppe)
