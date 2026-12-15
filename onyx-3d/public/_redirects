@@ -6,5 +6,5 @@
 
 # Kundenobjekt Am Hagen 21 (Grünovia): Die Seite liegt als eigenes Vercel-Projekt
 # (Branch objekt-am-hagen-21) und wird hier unter der Onyx-Adresse durchgereicht.
-/objekte/am-hagen-21    /objekte/am-hagen-21/    301
+# Kein eigener 301 auf den Schrägstrich: Netlify behandelt beide Schreibweisen gleich, das ergab eine Schleife.
 /objekte/am-hagen-21/*  https://am-hagen-21.vercel.app/:splat  200
