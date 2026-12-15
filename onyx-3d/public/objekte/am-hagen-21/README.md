@@ -232,3 +232,6 @@ Alle 52 Kapitel durchgesehen (Übersichten je Gruppe gegen Lageplan, Ansichten, 
 - Umbenannt: Wohnung 3 „Zimmer zum Tal“ → „Kind“ (Plan).
 - Ohne Befund: Zeitraffer, vier Seitenansichten, Wohnung 1, Wohnung 2, Nebenräume W2–W5 (Fensterlage und Brüstungshöhen laut Grundriss), Balkone/Terrassen.
 - Bleibt ungenau (Bild-KI misst nicht): Stufenzahlen (Eingang Nord laut Ansicht fast ebenerdig, im Bild ca. 4 Stufen; Ostläufe ungefähr), Möblierung frei, Belag der Zufahrt (Plan: Weg/Schotter).
+
+## 15.12.2026: Adresse auf onyx-ai.de
+- Die Seite ist zusätzlich unter https://onyx-ai.de/objekte/am-hagen-21/ erreichbar (Marvin). Netlify reicht die Adresse auf das Vercel-Projekt durch (`onyx-3d/public/_redirects`, Status 200, noindex in `_headers`). Neuer Stand wird wie bisher über den Vercel-Alias `am-hagen-21.vercel.app` gesetzt und gilt dann für beide Adressen.
