@@ -215,3 +215,12 @@ Grundlage: Plan 4001 (-2.UG END), 4002 (-1.UG), 4003 (EG), Ansicht Ost 4022, Tit
 - Plan Ostseite (Ansicht Süd, Ansicht Ost, -1.UG, EG): keine durchgehende Treppe zur Straße, nur drei kurze Läufe (5 Stufen am Vorbau, 6 Stufen nördlich davon, 5 Stufen an der Nordostecke). Die lange Treppe in der Südansicht war erfunden → entfernt, auch im Zeitraffer (lokal überdeckt).
 - Kapitel „Rundflug“ und der Anflug (drohne-b) sind raus. Stattdessen vier plangeprüfte Standbilder: Süd, Ost, Nord, West. Drehansicht „Haus fertig“ blendet nur noch zwischen diesen vier Bildern über (keine KI-Zwischenbilder).
 - Weiter KI-Bewegung: Zeitraffer (feste Kamera), Anfahrt Eingang Nord (x3–x5), Fahrten in den Wohnungen.
+
+## 15.12.2026 spät: Gesamtprüfung gegen die Pläne (Marvin: „alles prüfen und nach Plan korrigieren“, „an jeden Stellplatz muss man hinfahren können“)
+- Nordseite (Ansicht Nord): fünf Fenster entfernt, die es im Plan nicht gibt; Auto samt Pflaster an der Nordwestecke entfernt (dort ist kein Stellplatz).
+- Westseite (Plan 4001, Lageplan): Außenstellplatz liegt links neben der Treppe, die Zufahrt führt bis davor.
+- Stellplätze laut Plan: 1+2 offen unter der Terrasse, 3 und 4 mit Tor, Außenstellplatz West, Stellplatz Südost. Alle liegen an der Zufahrt Süd (Weg/Schotter laut Lageplan). Doppelgarage Nordost an der Straße.
+- Wohnung 2 (EG): Küche steht an der Ostwand links vom Flurende, nicht rechts; Raum öffnet sich nach Westen. Fahrt und 360° neu.
+- Wohnung 4 (OG): Hinter der Doppeltür liegt Wohnen/Essen, die Küche ist ein eigener Raum. Fahrt (gekürzt) und 360° neu.
+- Wohnung 5 (DG): Wohnen hinter der Doppeltür, Essen/Kochen am Westende. Fahrt (gekürzt) und 360° neu.
+- Nicht erneut geprüft: Wohnung 3, Nebenräume (Bäder, Kinderzimmer, Schlafen), Balkonfahrten.

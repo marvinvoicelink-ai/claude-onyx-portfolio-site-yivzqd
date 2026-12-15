@@ -127,3 +127,9 @@ rund360 = rSO+rON+rNW+rWS (geschnitten) | rundflug = ueber 58ebaf74 + rNW + rWS 
 PLAN Ostseite (Ansicht Süd 4023, Ansicht Ost 4022, -1.UG 4002, EG 4003): KEINE durchgehende Treppe zur Straße. Drei kurze Läufe: 5 Stufen an der SO-Ecke des Vorbaus, 6 STG x 18 x 34 nördlich des Vorbaus, 5 STG x 18 x 26 an der Nordostecke.
 Süd neu 78ed661b-1d5a-4215-927d-824cc83ac56f -> gesäubert dfdacf9f-2e46-4f5e-9b79-3d01e073f20a (GEWÄHLT) | Ost neu 252bcfdd -> 9d81ce51-517d-4da2-a8d9-23aec98e1acd (GEWÄHLT) | fertig c0f328ec VERWORFEN (Bildqualität)
 Rundflug + drohne-b aus der Seite entfernt (KI-Zwischenbilder). Neu: Standbilder haus-sued/-ost/-nord/-west; Drehansicht „Haus fertig“ = diese vier Bilder lokal überblendet. Zeitraffer aufbau01/aufbau2: erfundene lange Osttreppe lokal überdeckt (n15/treppe_weg.py).
+# 15.12. spät Marvin: „alles prüfen und nach Plan korrigieren“ + „überall, wo ein Stellplatz ist, muss man hinfahren können“
+Nord (Ansicht Nord): 5 Fenster entfernt, die der Plan nicht hat (lokal, p16/N2.png); Auto + Pflaster an der NW-Ecke entfernt (kein Stellplatz im Lageplan; 53d221dd, nur Ecke übernommen -> p16/N3.png).
+West (Plan 4001/Lageplan): Außenstellplatz links neben der Treppe, Zufahrt führt bis davor: e1550a1d -> ed37b7ce-c488-4980-8217-15c195406c7c (GEWÄHLT).
+W2 (EG 4003): Küche an der OSTWAND links vom Flurende, Raum öffnet nach rechts/Westen: Flur dc86a670, Wohnen e4a9954f, zurück 842671ef; Fahrt 79b96fef, 360° 83d27324 (vor+zurück).
+W4 (OG 4004): Wohnen/Essen hinter Doppeltür, Küche eigener Raum (Öffnung rechts): Wohnen 6a8aa3fb, zurück 83284371; Fahrt 6d56467a (nur ab 6,3 s, davor alter Flur mit offener Küche), 360° 70c758ae.
+W5 (DG 4005): Wohnen hinter Doppeltür, Essen/Kochen am Westende: Wohnen 5b69d0a2, zurück 61b03158; Fahrt 5ab7f11a (nur ab 8,0 s, davor Blick auf den Boden mit Fuß), 360° b354bbcf.
