@@ -22,8 +22,8 @@ K = [
  ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "haus-ost", 1),
  ("haus-nord", 0, "Am Hagen 21", "Nordseite · Straße", "haus-nord", 1),
  ("haus-west", 0, "Am Hagen 21", "Westseite · Terrassen", "haus-west", 1),
- ("x3", 0, "Am Hagen 21", "", "clip", 1),
- ("x4", 0, "Am Hagen 21", "", "clip", 0),
+ # 15.12. Gesamtprüfung: x3 (Anflug Nord) entfernt – zeigte Fenster und ein Auto, die es im Plan nicht gibt. x4 beginnt nah am Eingang.
+ ("x4", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "clip", 1),
  ("x5", 1, W[1], "Eingang", "clip", 0),
  # 06.12. Marvin: Schnitt der Wohnung zeigen – von der Tür durch den Flur ins Wohnen/Küche, Nebenräume ans Ende
  # 06.12. Marvin: Räume dürfen sich nicht widersprechen – je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Tür, nach Grundriss).
@@ -39,7 +39,7 @@ K = [
  ("w3-trh", 2, W[2], "Treppenhaus mit Aufzug · Erdgeschoss", "treppenhaus", 1),
  ("w3-tuer", 2, W[2], "Eingang · Flur · Wohnen", "clip", 1),
  ("w3-lang", 2, W[2], "Wohnen · Kochen", "clip", 1),
- ("w3-arbeiten", 2, W[2], "Zimmer zum Tal", "w3-arbeiten", 1),
+ ("w3-arbeiten", 2, W[2], "Kind", "w3-arbeiten", 1),
  ("w3b", 2, W[2], "Balkon", "clip", 1),
  ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
@@ -55,7 +55,7 @@ K = [
  ("w1-bad", 3, W[3], "Bad", "w1-bad", 1),
 
  ("ost-eingang", 4, W[4], "Eingang Obergeschosse · Aufzug", "ost-eingang", 1),
- ("treppenhaus", 4, W[4], "Treppenhaus mit Aufzug · Obergeschoss", "treppenhaus", 1),
+ # 15.12.: Treppenhaus-Bild zeigt die Haustür (nur EG richtig) -> im OG und DG nicht mehr gezeigt
  ("w4-tuer", 4, W[4], "Wohnen · Essen", "clip", 1),
  ("w4c", 4, W[4], "Balkon", "clip", 1),
  ("w4-schlafen", 4, W[4], "Schlafen", "clip", 1),
@@ -66,7 +66,6 @@ K = [
  ("w4-arbeiten", 4, W[4], "Arbeiten", "w4-arbeiten", 1),
  ("w4-bad", 4, W[4], "Bad", "w4-bad", 1),
 
- ("w5-trh", 5, W[5], "Treppenhaus mit Aufzug · Dachgeschoss", "treppenhaus", 1),
  ("w5-tuer", 5, W[5], "Wohnen · Essen · Kochen", "clip", 1),
  ("w5-schlafen", 5, W[5], "Schlafen", "clip", 1),
  ("w5-elternbad", 5, W[5], "Elternbad", "w5-elternbad", 1),

@@ -224,3 +224,11 @@ Grundlage: Plan 4001 (-2.UG END), 4002 (-1.UG), 4003 (EG), Ansicht Ost 4022, Tit
 - Wohnung 4 (OG): Hinter der Doppeltür liegt Wohnen/Essen, die Küche ist ein eigener Raum. Fahrt (gekürzt) und 360° neu.
 - Wohnung 5 (DG): Wohnen hinter der Doppeltür, Essen/Kochen am Westende. Fahrt (gekürzt) und 360° neu.
 - Nicht erneut geprüft: Wohnung 3, Nebenräume (Bäder, Kinderzimmer, Schlafen), Balkonfahrten.
+
+## 15.12.2026 nachts: jedes Kapitel einzeln gegen die Pläne geprüft (Marvin)
+Alle 52 Kapitel durchgesehen (Übersichten je Gruppe gegen Lageplan, Ansichten, Grundrisse UG1/EG/OG/DG).
+- Entfernt: Anflug Nord (x3; zeigte noch Fenster und ein Auto, die es im Plan nicht gibt); Treppenhaus-Kapitel im OG und DG (das Bild zeigt die Haustür und gilt nur fürs EG).
+- Gekürzt: Eingang Nord (x4) beginnt nah an der Tür; Fahrt Wohnung 3 ohne den Mittelteil (dort erfand die KI eine Glastür im Wohnraum); Fahrt Wohnung 5 ohne den verkippten Anfang.
+- Umbenannt: Wohnung 3 „Zimmer zum Tal“ → „Kind“ (Plan).
+- Ohne Befund: Zeitraffer, vier Seitenansichten, Wohnung 1, Wohnung 2, Nebenräume W2–W5 (Fensterlage und Brüstungshöhen laut Grundriss), Balkone/Terrassen.
+- Bleibt ungenau (Bild-KI misst nicht): Stufenzahlen (Eingang Nord laut Ansicht fast ebenerdig, im Bild ca. 4 Stufen; Ostläufe ungefähr), Möblierung frei, Belag der Zufahrt (Plan: Weg/Schotter).
