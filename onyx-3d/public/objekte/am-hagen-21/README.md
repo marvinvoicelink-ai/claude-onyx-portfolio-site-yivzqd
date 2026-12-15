@@ -208,4 +208,4 @@ Grundlage: Plan 4001 (-2.UG END), 4002 (-1.UG), 4003 (EG), Ansicht Ost 4022, Tit
 - **Wohnung 1:** Flur (11,23 m²) ist ein geschlossener Raum: links G.WC + schmale Tür, rechts Tür Kind 2 und Tür ins Kochen/Essen, geradeaus Wand. Bisher offener Durchblick ins Wohnen (falsch). Blick zurück: eine Tür zum Flur, Hochschränke an der Nordwand, kein Fenster in der Ostwand.
 - **Treppenhaus (EG 4003):** Blick nach Süden: Haustür und Aufzug links (Ostwand), zweiläufige Treppe geradeaus mit Fenster am Podest, Wohnungstür rechts. Ersetzt „Aufzug rechts“ vom 10.12. (widersprach dem Plan).
 - Bekannte Restabweichung: Osteingang auf dem Originalfoto hat links vom Aufzug Einzelfenster statt der hohen Treppenhausfenster.
-- Stand: Standbilder erzeugt, noch nichts live. Offen: 8 Videos (4 Rundflug-Stücke, Zeitraffer Teil 1, Eingangsfahrt W1, 2 Hälften 360° W1), ca. 170 Credits.
+- Videos gerendert und geschnitten (Marvin 15.12.: „Machen und dann live“). 360° Wohnung 1 = eine Hälfte vor und zurück (zweite Hälfte verworfen).

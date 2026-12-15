@@ -13,7 +13,7 @@ W = {1: "Wohnung 2 · 160 m²", 2: "Wohnung 3 · 129 m²", 3: "Wohnung 1 · 197 
 # (id, gruppe, oben, unten, quelle, schnitt)   quelle: "clip" oder Bildname in img/r
 K = [
  ("tal", 0, "Am Hagen 21 · Gevelsberg", "Originalfoto vom Grundstück", "tal-original", 0),
- ("altbau", 0, "Am Hagen 21", "Bestand heute", "altbau", 1),
+ ("altbau", 0, "Am Hagen 21", "Bestand heute · Originalfoto", "altbau", 1),
  ("aufbau01", 0, "Am Hagen 21", "", "clip", 0),
  ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
  ("drohne-b", 0, "Am Hagen 21", "", "clip", 0),
@@ -80,12 +80,14 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"w1-tuer": (0, 7.0), "w4-tuer": (0, 8.5), "w5-tuer": (0, 8.8), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+TRIM = {"w4-tuer": (0, 8.5), "w5-tuer": (0, 8.8), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
 # Handy-Ausschnitt bei Standbildern: 0 = links, 0.5 = Mitte, 1 = rechts (Marvin 10.12.: im Treppenhaus Aufzug rechts sichtbar)
-FOKUS = {"treppenhaus": 0.7}
+FOKUS = {"treppenhaus": 0.3}  # 15.12.: nach Grundriss EG liegt der Aufzug links
+# Kapitel, die echte Fotos zeigen (Hinweis „Originalfoto“ statt „KI-Visualisierung“)
+FOTO = {"tal", "altbau"}
 TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
 
 def still(bild, out):
@@ -113,6 +115,7 @@ for cid, g, o, u, q, s in K:
     e = {"id": cid, "n": n, "g": g, "o": o, "u": u, "s": s}
     if q != "clip": e["b"] = q
     if cid in HALT: e["h"] = 1
+    if cid in FOTO: e["f"] = 1
     if q in FOKUS: e["x"] = FOKUS[q]
     if cid in TEMPO: e["t"] = TEMPO[cid]
     # Version für den Browser-Cache: ändert sich, sobald sich Bilder des Kapitels ändern
@@ -131,7 +134,7 @@ t = t.replace("/*KAPITEL*/[]/*ENDE*/", json.dumps(kap, ensure_ascii=False))
 # Drehansicht: Umrundungen als Bildfolgen (10 Bilder/s für weiches Drehen)
 # (Datei, Beschriftung, Schnitt (von, bis) oder None, Startposition 0..1[, rund])  rund=1: geschlossene 360°-Runde
 ORBITS = [
-    ("orbit-alt", "Haus heute", None, 0.0),
+    ("orbit-alt", "Haus heute", None, 0.0, 1),  # 15.12.: nur Originalfotos (Süd, Ost, Nordost, Nord, oben), lokal überblendet
     # 06.12. abends: nur Süd→Südost (0–8,6 s). Ost/Nord/West erfand die KI Bäume vor dem Haus und einen Stellplatz ohne Zufahrt (Marvin); laut Plan parken Autos nur auf dem Garagenhof Süd. Volle Runde erst wieder mit neuen Keyframes/Übergängen (Credits leer).
     # 09.12.: Außen komplett neu nach Plan. Keyframes S 17c3a74e, O 8d35f816, N d1a83b9c, W f3c7dd93. Süd→Ost, Ost→Nord, West→Süd als KI-Fahrt;
     # Nord→West ist eine Überblendung der geprüften Standbilder (die KI erfand dort eine zweite Garage am Westende).
@@ -158,7 +161,7 @@ for eintrag in ORBITS:
         subprocess.check_call(["ffmpeg", "-v", "error", *cut, "-i", ov, "-vf", "fps=10,crop=ih*4/5:ih,scale=768:960:flags=lanczos", "-c:v", "libwebp", "-quality", "56", "-compression_level", "6", f"{od}/m/%04d.webp"])
     on = len(os.listdir(f"{od}/d"))
     h = hashlib.md5(str(on).encode()); h.update(open(f"{od}/d/0001.webp", "rb").read()); h.update(open(f"{od}/d/{on:04d}.webp", "rb").read())
-    orbits.append({"id": oid, "label": label, "n": on, "v": h.hexdigest()[:8], "start": start, "rund": rund, "g": grp})
+    orbits.append({"id": oid, "label": label, "n": on, "v": h.hexdigest()[:8], "start": start, "rund": rund, "g": grp, **({"foto": 1} if oid == "orbit-alt" else {})})
 orbit = orbits or 0
 assert t.count("/*ORBIT*/0/*ENDE*/") == 1
 t = t.replace("/*ORBIT*/0/*ENDE*/", json.dumps(orbit))

@@ -117,7 +117,7 @@ a{color:inherit}
       <div class="schild glas" id="schild" aria-live="polite"><span id="s-oben"></span><b id="s-unten"></b></div>
       <div class="rechts">
         <button class="spiel glas" id="spiel" type="button" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path id="spiel-icon" d="M2 1l9 5-9 5z"/></svg><span id="spiel-text">Abspielen</span></button>
-        <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung<span class="ki-lang">&nbsp;· Umgebung nach Originalfotos</span></p>
+        <p class="ki glas" id="ki-haupt" style="margin:0"><i></i><span id="ki-text">KI-Visualisierung</span><span class="ki-lang" id="ki-lang">&nbsp;· Umgebung nach Originalfotos</span></p>
       </div>
     </div>
   </div>
@@ -130,7 +130,7 @@ a{color:inherit}
   <div class="rund-zoom glas" role="group" aria-label="Zoom"><button type="button" id="rund-minus" aria-label="Herauszoomen">−</button><span id="rund-zoom-wert" aria-live="polite">100 %</span><button type="button" id="rund-plus" aria-label="Hineinzoomen">+</button></div>
   <button class="zu glas" id="rund-zu" type="button" aria-label="Drehansicht schließen">×</button>
   <p class="tipp glas" id="rund-tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen</p>
-  <p class="ki glas" style="margin:0"><i></i>KI-Visualisierung</p>
+  <p class="ki glas" style="margin:0"><i></i><span id="rund-ki">KI-Visualisierung</span></p>
 </div>
 
 <footer class="fuss">
@@ -231,7 +231,7 @@ a{color:inherit}
       male360();
     }
     function zoomAnz() { const z = $("#rund-zoom-wert"); if (z) z.textContent = Math.round(zoom * 100) + " %"; }
-    const waehle = (z) => { akt = z; zoom = 1; zx = 0; zy = 0; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
+    const waehle = (z) => { akt = z; $("#rund-ki").textContent = z.o.foto ? "Originalfotos" : "KI-Visualisierung"; zoom = 1; zx = 0; zy = 0; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
     ORBITS.forEach((o, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o.label; b.addEventListener("click", () => waehle(zustand[i])); umsch.appendChild(b); });
     if (ORBITS.length < 2) umsch.style.display = "none";
     const oeffne = () => {
@@ -342,6 +342,7 @@ a{color:inherit}
     if (i !== zuletzt) {
       const k = KAPITEL[i];
       sOben.textContent = k.o; sUnten.textContent = k.u;
+      { const kt = document.getElementById("ki-text"), kl = document.getElementById("ki-lang"); if (kt) { kt.textContent = k.f ? "Originalfoto" : "KI-Visualisierung"; kl.style.display = k.f ? "none" : ""; } }
       knoepfe.forEach((b, gi) => b.setAttribute("aria-current", gi === k.g ? "true" : "false"));
       lade(i - 1); lade(i); lade(i + 1); lade(i + 2);
       zuletzt = i;
