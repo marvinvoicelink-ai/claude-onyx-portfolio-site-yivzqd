@@ -3,3 +3,8 @@
 # Besucher aus spanischsprachigen Ländern bekommen statt geo.json die
 # Datei geo-es.json. "200!" erzwingt das, obwohl geo.json existiert.
 /geo.json  /geo-es.json  200!  Country=es,mx,ar,co,cl,pe,ve,ec,gt,cu,bo,do,hn,py,sv,ni,cr,pa,uy,pr,gq
+
+# Kundenobjekt Am Hagen 21 (Grünovia): Die Seite liegt als eigenes Vercel-Projekt
+# (Branch objekt-am-hagen-21) und wird hier unter der Onyx-Adresse durchgereicht.
+/objekte/am-hagen-21    /objekte/am-hagen-21/    301
+/objekte/am-hagen-21/*  https://am-hagen-21.vercel.app/:splat  200
