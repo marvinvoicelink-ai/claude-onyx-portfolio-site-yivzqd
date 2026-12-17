@@ -23,7 +23,8 @@ K = [
  ("haus-nord", 0, "Am Hagen 21", "Nordseite · Straße", "haus-nord", 1),
  ("haus-west", 0, "Am Hagen 21", "Westseite · Terrassen", "haus-west", 1),
  # 15.12. Gesamtprüfung: x3 (Anflug Nord) entfernt – zeigte Fenster und ein Auto, die es im Plan nicht gibt. x4 beginnt nah am Eingang.
- ("x4", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "clip", 1),
+ # 17.12.: Eingang Nord als plangeprüftes Standbild (Ansicht Nord: fast ebenerdig, 2 Stufen); die KI-Fahrt x4 zeigte ca. 5 Stufen.
+ ("eingang-nord", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "eingang-nord", 1),
  ("x5", 1, W[1], "Eingang", "clip", 0),
  # 06.12. Marvin: Schnitt der Wohnung zeigen – von der Tür durch den Flur ins Wohnen/Küche, Nebenräume ans Ende
  # 06.12. Marvin: Räume dürfen sich nicht widersprechen – je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Tür, nach Grundriss).

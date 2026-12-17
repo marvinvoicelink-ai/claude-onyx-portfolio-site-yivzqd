@@ -235,3 +235,8 @@ Alle 52 Kapitel durchgesehen (Übersichten je Gruppe gegen Lageplan, Ansichten, 
 
 ## 15.12.2026: Adresse auf onyx-ai.de
 - Die Seite ist zusätzlich unter https://onyx-ai.de/objekte/am-hagen-21/ erreichbar (Marvin). Netlify reicht die Adresse auf das Vercel-Projekt durch (`onyx-3d/public/_redirects`, Status 200, noindex in `_headers`). Neuer Stand wird wie bisher über den Vercel-Alias `am-hagen-21.vercel.app` gesetzt und gilt dann für beide Adressen.
+
+## 17.12.2026: letzte Planabweichungen angeglichen (Marvin: „alles so wie auf den Plänen, ohne etwas dazu erfunden“)
+- Eingang Wohnung 2 (Nord): laut Ansicht Nord fast ebenerdig (Gelände 252,48, EG 252,80) → 2 Stufen statt ca. 5. Nordansicht neu, Eingang als Standbild (die KI-Fahrt x4 ist raus).
+- Zufahrt Süd: laut Lageplan „Weg/Schotter“ → in Süd-, Ost- und Westansicht Schotterweg statt Asphalt.
+- Noch abweichend: Im Zeitraffer (Teil 2) erscheint die Zufahrt am Ende noch als befestigte Fahrbahn.
