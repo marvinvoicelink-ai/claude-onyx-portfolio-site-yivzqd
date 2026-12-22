@@ -6,5 +6,11 @@
 
 # Kundenobjekt Am Hagen 21 (Grünovia): Die Seite liegt als eigenes Vercel-Projekt
 # (Branch objekt-am-hagen-21) und wird hier unter der Onyx-Adresse durchgereicht.
-/objekte/am-hagen-21    /objekte/am-hagen-21/    301
+# Kein eigener 301 auf den Schrägstrich: Netlify behandelt beide Schreibweisen gleich, das ergab eine Schleife.
 /objekte/am-hagen-21/*  https://am-hagen-21.vercel.app/:splat  200
+
+# Kurzlink für Mails: In verschickten Mails steht onyx-ai.de/am-hagen-21.
+# Strato lehnt Mails mit vercel.app-Links ab, in Mails deshalb nur Onyx-Adressen.
+# 302, damit sich das Ziel später ändern lässt, ohne dass Browser die alte Weiterleitung behalten.
+/am-hagen-21    /objekte/am-hagen-21/        302
+/am-hagen-21/*  /objekte/am-hagen-21/:splat  302
