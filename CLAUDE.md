@@ -64,6 +64,15 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
    verkaufen, alles aus einer Hand, Konto und Daten beim Kunden. Formulieren
    als „die übliche Anzeige“, nicht als „nur wir“ (Startseite: `ImmoAnzeigen`).
 
+6. **Realistisch statt schematisch (Abgrenzung, Marvin 25.12.2026):** Die
+   meisten Anbieter in unserem Feld liefern nur unrealistische, schematische
+   Visualisierungen. Wir zeigen alles realistisch, außen wie innen, so wie beim
+   Projekt Ali. Das gilt auch für Demos: Ein weißes Massenmodell oder
+   Klötzchen-Möbel sind Zwischenstand, nie das, was der Kunde zu sehen bekommt.
+   In Texten als „die übliche Visualisierung“ formulieren, nicht als „nur wir“.
+   KI-Bilder bleiben als „KI-Visualisierung“ gekennzeichnet; was der Plan nicht
+   hergibt (z. B. Fassade ohne Ansichten), wird als Annahme benannt.
+
 Kurzform: „Vom Rohbau bis fertig eingerichtet: Käufer gehen am Handy durch
 jeden Raum und sehen alle Daten – auf einer eigenen Website pro Objekt.“
 Leitsatz Startseite: „Andere zeigen Bilder. Wir zeigen komplette Begehungen.“
