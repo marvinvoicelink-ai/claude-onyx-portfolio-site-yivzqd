@@ -67,22 +67,19 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
 6. **Realistisch statt schematisch (Abgrenzung, Marvin 25.12.2026):** Die
    meisten Anbieter in unserem Feld liefern nur unrealistische, schematische
    Visualisierungen. Wir zeigen alles realistisch, außen wie innen, so wie beim
-   Referenzprojekt Am Hagen 21. Vorgehen in zwei Stufen (Marvin 25.12.2026): Die Demo lockt
-   und beweist „wir können das“ – ein begehbares 3D-Modell nach Plan reicht
-   dafür, ein weißes Massenmodell oder Klötzchen-Möbel nicht. Aus der Demo wird
-   nach dem Auftrag das richtige Projekt wie beim Referenzprojekt: realistisch, mit dem, was
+   Referenzprojekt Am Hagen 21. Das richtige Projekt ist realistisch, mit dem, was
    Bauträger wirklich brauchen – Lage, Ausblick, Umgebung, wie es in echt
    aussieht. Lage und Ausblick kommen aus echtem Material vom Grundstück
    (Fotos, Drohne), nicht aus der KI erfunden. In Texten als „die übliche Visualisierung“ formulieren, nicht als „nur wir“.
    KI-Bilder bleiben als „KI-Visualisierung“ gekennzeichnet; was der Plan nicht
    hergibt (z. B. Fassade ohne Ansichten), wird als Annahme benannt.
 
-7. **Demos sind kostenlose Vorarbeit, nicht unsere richtige Arbeit (Marvin
-   25.12.2026):** Die Demos und Vorschauen, die Interessenten vor einem Auftrag
-   bekommen, sind kostenlos und schnell gebaut. Unsere richtige, bezahlte
-   Arbeit ist das Referenzprojekt Am Hagen 21 (`/objekte/am-hagen-21/`). Als
-   Beispiel unserer Arbeit zeigen und verlinken wir immer das Referenzprojekt,
-   nie eine Demo. Wer eine Demo bekommt, bekommt dazu den Hinweis, dass das
+7. **Keine Demos mehr für Kunden (Marvin 25.12.2026):** Interessenten bekommen
+   vor dem Auftrag keine eigene Demo oder Vorschau mehr. Als Beispiel unserer
+   Arbeit zeigen und verlinken wir das Referenzprojekt Am Hagen 21
+   (`/objekte/am-hagen-21/`), das ist unsere richtige, bezahlte Arbeit. Die bis
+   dahin verschickten Demos und Vorschauen waren kostenlose Vorarbeit, nicht
+   unsere richtige Arbeit; wer eine bekommen hat, bekommt den Hinweis, dass das
    fertige Projekt so aussieht wie das Referenzprojekt.
 
 8. **Ablauf nach dem Auftrag: erst 3D-Modell, dann realistisch (Marvin
