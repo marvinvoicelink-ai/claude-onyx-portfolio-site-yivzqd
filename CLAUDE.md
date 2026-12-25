@@ -74,13 +74,14 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
    KI-Bilder bleiben als „KI-Visualisierung“ gekennzeichnet; was der Plan nicht
    hergibt (z. B. Fassade ohne Ansichten), wird als Annahme benannt.
 
-7. **Keine Demos mehr für Kunden (Marvin 25.12.2026):** Interessenten bekommen
-   vor dem Auftrag keine eigene Demo oder Vorschau mehr. Als Beispiel unserer
-   Arbeit zeigen und verlinken wir das Referenzprojekt Am Hagen 21
-   (`/objekte/am-hagen-21/`), das ist unsere richtige, bezahlte Arbeit. Die bis
-   dahin verschickten Demos und Vorschauen waren kostenlose Vorarbeit, nicht
-   unsere richtige Arbeit; wer eine bekommen hat, bekommt den Hinweis, dass das
-   fertige Projekt so aussieht wie das Referenzprojekt.
+7. **Keine neuen Demos für Kunden (Marvin 25.12.2026):** Neue Interessenten
+   bekommen vor dem Auftrag keine eigene Demo oder Vorschau mehr. Wem bis zum
+   25.12.2026 eine Demo zugesagt wurde, der bekommt sie noch. Als Beispiel
+   unserer Arbeit zeigen und verlinken wir das Referenzprojekt Am Hagen 21
+   (`/objekte/am-hagen-21/`), das ist unsere richtige, bezahlte Arbeit. Demos
+   und Vorschauen sind kostenlose Vorarbeit, nicht unsere richtige Arbeit; wer
+   eine bekommt oder bekommen hat, bekommt den Hinweis, dass das fertige
+   Projekt so aussieht wie das Referenzprojekt.
 
 8. **Ablauf nach dem Auftrag: erst 3D-Modell, dann realistisch (Marvin
    25.12.2026):** Sobald der Auftrag da ist, bauen wir zuerst für uns ein
@@ -88,6 +89,27 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
    Bilder und Videos wie beim Referenzprojekt. Das Modell ist unsere interne
    Arbeitsgrundlage, keine Demo für den Kunden und nicht das Ergebnis, das er
    bekommt.
+
+9. **Wir verkaufen ein Gefühl (Leitgedanke, Marvin 25.12.2026):** Wir verkaufen
+   keinen Rundflug und kein Rendering. Wir verkaufen ein Gefühl, an unsere
+   Kunden und für ihre Kunden: Der Käufer soll das Gefühl haben, schon in
+   seiner Wohnung zu stehen (Licht, Blick vom Balkon, Umgebung). Der Bauträger
+   soll das Gefühl haben, dass sein Projekt so gesehen wird, wie er es geplant
+   hat. Das Problem dahinter: Menschen wollen kaufen, können sich aber nicht
+   vorstellen, wie Wohnung, Aussicht und Umgebung aussehen, und zögern deshalb.
+   Texte und Gespräche beginnen bei diesem Problem, nicht bei der Technik.
+
+10. **Was wir vom Kunden brauchen (Marvin 25.12.2026):** Nach dem Auftrag
+    fordern wir an, bevor wir bauen: Grundrisse aller Geschosse mit Maßen,
+    Ansichten und Schnitte, Lageplan, Wohnungsliste (Zimmer, Fläche, Preis,
+    Status), Bau- und Ausstattungsbeschreibung, Fotos vom Grundstück, Fotos
+    oder Video von der Aussicht (möglichst aus der Höhe der Geschosse), Fotos
+    der Umgebung, Adresse, Projektname mit Logo und Farben, Ansprechpartner
+    für Käufer-Anfragen und die Termine (Vertriebsstart, Baubeginn,
+    Fertigstellung). Hilft, wenn vorhanden: 3D-Modell des Architekten,
+    vorhandene Visualisierungen, Materialkonzept, Fotos vom Baufortschritt.
+    Aussicht und Grundstück als echte Bilder sind Pflicht, weil Lage und
+    Ausblick nicht aus der KI erfunden werden (Punkt 6).
 
 Kurzform: „Vom Rohbau bis fertig eingerichtet: Käufer gehen am Handy durch
 jeden Raum und sehen alle Daten – auf einer eigenen Website pro Objekt.“
