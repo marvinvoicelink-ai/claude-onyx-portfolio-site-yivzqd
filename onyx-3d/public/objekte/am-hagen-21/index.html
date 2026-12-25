@@ -193,17 +193,41 @@ a{color:inherit}
     frames[k.id] = { satz, bilder };
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
-  const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 100, "v": "7fac5d77", "start": 0.0, "rund": 1, "g": 0}, {"id": "w2-rund", "label": "Wohnung 2", "n": 203, "v": "9c51ba54", "start": 0.0, "rund": 1, "g": 1}, {"id": "w3-rund", "label": "Wohnung 3", "n": 203, "v": "935bc9a6", "start": 0.0, "rund": 1, "g": 2}, {"id": "w1-rund", "label": "Wohnung 1", "n": 203, "v": "615a28e3", "start": 0.0, "rund": 1, "g": 3}, {"id": "w4-rund", "label": "Wohnung 4", "n": 203, "v": "ed42b719", "start": 0.0, "rund": 1, "g": 4}, {"id": "w5-rund", "label": "Wohnung 5", "n": 203, "v": "1214d301", "start": 0.0, "rund": 1, "g": 5}];
+  const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 360, "v": "c19c9af4", "start": 0.0, "rund": 1, "g": 0}, {"id": "w2-rund", "label": "Wohnung 2", "n": 203, "v": "9c51ba54", "start": 0.0, "rund": 1, "g": 1}, {"id": "w3-rund", "label": "Wohnung 3", "n": 203, "v": "935bc9a6", "start": 0.0, "rund": 1, "g": 2}, {"id": "w1-rund", "label": "Wohnung 1", "n": 203, "v": "615a28e3", "start": 0.0, "rund": 1, "g": 3}, {"id": "w4-rund", "label": "Wohnung 4", "n": 203, "v": "ed42b719", "start": 0.0, "rund": 1, "g": 4}, {"id": "w5-rund", "label": "Wohnung 5", "n": 203, "v": "1214d301", "start": 0.0, "rund": 1, "g": 5}];
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
     let akt = zustand[0], ziehe = false, x0 = 0, y0 = 0, p0 = 0, zuvor = null;
     let zoom = 1, zx = 0, zy = 0, zx0 = 0, zy0 = 0; const ZMAX = 3; // Zoom und Verschiebung (Bildmitte = 0)
     const finger = new Map(); let pinch0 = 0, zoom0 = 1;
+    // Schwung: nach dem Loslassen dreht das Haus weich aus (tempo in Bildern je Millisekunde)
+    let rafId = 0, schwung = false, tempo = 0, tZuletzt = 0, vMess = 0, tZug = 0, xZug = 0;
+    const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const zeichne = () => { if (!rafId) rafId = requestAnimationFrame(bild360); };
+    function bild360(t) {
+      rafId = 0;
+      if (schwung) {
+        const dt = Math.min(48, Math.max(0, t - tZuletzt)); tZuletzt = t; akt.pos += tempo * dt; tempo *= Math.exp(-dt / 420);
+        if (!akt.o.rund && (akt.pos <= 0 || akt.pos >= akt.o.n - 1)) schwung = false;
+        if (Math.abs(tempo) * 360000 / akt.o.n < 3) schwung = false; else zeichne(); // unter 3° je Sekunde: stehen bleiben
+      }
+      male360();
+    }
+    // Bilder in Stufen laden: erst jedes 16., dann immer feiner – die Drehung ist sofort bedienbar und wird beim Laden flüssiger
     const ladeOrbit = (z) => {
       const s = innerWidth / innerHeight < 0.9 ? "m" : "d";
       if (z.rb && z.satz === s) return; z.satz = s;
-      z.rb = Array.from({ length: z.o.n }, (_, n) => { const im = new Image(); im.decoding = "async"; im.onload = () => { if (z === akt) male360(); }; im.src = `f/${z.o.id}/${s}/${String(n + 1).padStart(4, "0")}.webp?v=${z.o.v}`; return im; });
+      const N = z.o.n, rb = (z.rb = new Array(N).fill(null)), folge = [], drin = new Uint8Array(N);
+      for (let st = 16; st >= 1; st >>= 1) for (let n = 0; n < N; n += st) if (!drin[n]) { drin[n] = 1; folge.push(n); }
+      let i = 0, offen = 0;
+      const weiter = () => {
+        while (offen < 10 && i < folge.length && z.rb === rb) {
+          const n = folge[i++], im = new Image(); offen++; im.decoding = "async";
+          im.onload = im.onerror = () => { offen--; if (z === akt) zeichne(); weiter(); };
+          im.src = `f/${z.o.id}/${s}/${String(n + 1).padStart(4, "0")}.webp?v=${z.o.v}`; rb[n] = im;
+        }
+      };
+      weiter();
     };
     function male360() {
       const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr);
@@ -211,10 +235,13 @@ a{color:inherit}
       const N = akt.o.n;
       // volle Runde (rund: 1): endlos weiterdrehen; sonst an den Enden stehen bleiben
       if (akt.o.rund) akt.pos = ((akt.pos % N) + N) % N; else akt.pos = Math.min(Math.max(akt.pos, 0), N - 1);
-      const k = Math.round(akt.pos) % N;
-      let img = akt.rb && akt.rb[k];
-      for (let d = 1; akt.rb && !(img && img.complete && img.naturalWidth) && d < N; d++) img = akt.rb[k - d] || akt.rb[k + d];
-      if (!img || !img.naturalWidth) { ladeHinweis.style.display = ""; return; }
+      const k = Math.round(akt.pos) % N, da = (c) => c && c.complete && c.naturalWidth;
+      let img = null;
+      for (let d = 0; akt.rb && !img && d <= N; d++) {
+        const a = akt.o.rund ? (k - d + N) % N : k - d, b = akt.o.rund ? (k + d) % N : k + d;
+        img = da(akt.rb[a]) ? akt.rb[a] : da(akt.rb[b]) ? akt.rb[b] : null;
+      }
+      if (!img) { ladeHinweis.style.display = ""; return; }
       ladeHinweis.style.display = "none";
       const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom, dw = img.naturalWidth * s, dh = img.naturalHeight * s;
       // Verschiebung begrenzen, damit kein Rand sichtbar wird
@@ -232,7 +259,7 @@ a{color:inherit}
       male360();
     }
     function zoomAnz() { const z = $("#rund-zoom-wert"); if (z) z.textContent = Math.round(zoom * 100) + " %"; }
-    const waehle = (z) => { akt = z; $("#rund-ki").textContent = z.o.foto ? "Originalfotos" : "KI-Visualisierung"; zoom = 1; zx = 0; zy = 0; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
+    const waehle = (z) => { akt = z; schwung = false; $("#rund-ki").textContent = z.o.foto ? "Originalfotos" : "KI-Visualisierung"; zoom = 1; zx = 0; zy = 0; ladeOrbit(z); [...umsch.children].forEach((b, i) => b.setAttribute("aria-pressed", zustand[i] === z ? "true" : "false")); male360(); };
     ORBITS.forEach((o, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = o.label; b.addEventListener("click", () => waehle(zustand[i])); umsch.appendChild(b); });
     if (ORBITS.length < 2) umsch.style.display = "none";
     const oeffne = () => {
@@ -247,20 +274,29 @@ a{color:inherit}
     const schritt = () => (akt.o.rund ? akt.o.n / 2 : akt.o.n) / Math.max(innerWidth * 0.9, 300); // volle Runde: eine Bildschirmbreite ≈ halbe Runde
     rund.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
+      schwung = false;
       finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (finger.size === 2) { const [a, b] = [...finger.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; ziehe = false; return; }
-      ziehe = true; x0 = e.clientX; y0 = e.clientY; p0 = akt.pos; zx0 = zx; zy0 = zy; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0;
+      ziehe = true; vMess = 0; tZug = performance.now(); xZug = e.clientX; x0 = e.clientX; y0 = e.clientY; p0 = akt.pos; zx0 = zx; zy0 = zy; rund.classList.add("zieht"); rund.setPointerCapture(e.pointerId); tipp.style.opacity = 0;
     });
     rund.addEventListener("pointermove", (e) => {
       if (finger.has(e.pointerId)) finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (finger.size === 2) { const [a, b] = [...finger.values()]; if (pinch0) setzeZoom(zoom0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0, (a.x + b.x) / 2, (a.y + b.y) / 2); return; }
       if (!ziehe) return;
       // waagerecht ziehen = drehen; senkrecht ziehen = bei Zoom verschieben
+      const jetzt = performance.now();
+      if (jetzt > tZug) { vMess = 0.65 * ((xZug - e.clientX) * schritt() / (jetzt - tZug)) + 0.35 * vMess; tZug = jetzt; xZug = e.clientX; }
       akt.pos = p0 - (e.clientX - x0) * schritt();
       if (zoom > 1) zy = zy0 + (e.clientY - y0) * dprZ();
-      male360();
+      zeichne();
     });
-    const los = (e) => { if (e && finger.has(e.pointerId)) finger.delete(e.pointerId); if (finger.size < 2) pinch0 = 0; ziehe = false; rund.classList.remove("zieht"); };
+    const los = (e) => {
+      if (e && finger.has(e.pointerId)) finger.delete(e.pointerId); if (finger.size < 2) pinch0 = 0;
+      if (ziehe && !ruhig && e && e.type === "pointerup" && performance.now() - tZug < 90 && Math.abs(vMess) * 360000 / akt.o.n > 25) {
+        const grenze = akt.o.n / 360 * 0.9; tempo = Math.max(-grenze, Math.min(grenze, vMess)); schwung = true; tZuletzt = performance.now(); zeichne();
+      }
+      ziehe = false; rund.classList.remove("zieht");
+    };
     rund.addEventListener("pointerup", los); rund.addEventListener("pointercancel", los);
     rund.addEventListener("wheel", (e) => {
       e.preventDefault(); tipp.style.opacity = 0;
@@ -272,7 +308,7 @@ a{color:inherit}
     rund.addEventListener("dblclick", (e) => setzeZoom(zoom > 1.05 ? 1 : 2, e.clientX, e.clientY));
     rund.addEventListener("keydown", (e) => {
       if (e.key === "Escape") schliesse();
-      else if (e.key === "ArrowRight") { akt.pos += 2; male360(); } else if (e.key === "ArrowLeft") { akt.pos -= 2; male360(); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { schwung = false; akt.pos += (e.key === "ArrowRight" ? 1 : -1) * (akt.o.n >= 300 ? akt.o.n / 50 : 2); male360(); }
       else if (e.key === "+" || e.key === "=") setzeZoom(zoom * 1.25); else if (e.key === "-") setzeZoom(zoom / 1.25);
     });
     $("#rund-zu").addEventListener("click", schliesse);

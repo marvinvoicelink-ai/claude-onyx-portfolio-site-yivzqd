@@ -240,3 +240,12 @@ Alle 52 Kapitel durchgesehen (Übersichten je Gruppe gegen Lageplan, Ansichten, 
 - Eingang Wohnung 2 (Nord): laut Ansicht Nord fast ebenerdig (Gelände 252,48, EG 252,80) → 2 Stufen statt ca. 5. Nordansicht neu, Eingang als Standbild (die KI-Fahrt x4 ist raus).
 - Zufahrt Süd: laut Lageplan „Weg/Schotter“ → in Süd-, Ost- und Westansicht Schotterweg statt Asphalt.
 - Noch abweichend: Im Zeitraffer (Teil 2) erscheint die Zufahrt am Ende noch als befestigte Fahrbahn.
+
+## 25.12.2026: Drehansicht „Haus fertig“ als echte, flüssige 360°-Runde (Marvin)
+- Anlass (Marvin): Die bisherige Drehung überblendete nur die vier Standbilder – „Qualität zu schlecht, viel zu langsam“. Gewünscht: das Haus von außen selbst drehen, „so flüssig wie bei der Demo“, aber im echten Aussehen. Alles andere auf der Seite bleibt, wie es ist.
+- Weg: unsichtbares, plangenaues Gerüst (Planstand 23.11.2026: Lageplan, Grundrisse, vier Ansichten, Schnitt) → daraus zwei Kamerarunden mit 1° je Bild (quer 16:9 für `d`, hoch 9:16 für `m`) → Video-zu-Video (Higgsfield seedance_2_6_flash; Jobs eed0cfff quer, 6d2281df hoch; Tests f1ceaa2d, cb093511). Die KI bestimmt nur das Aussehen. Kamera und Baukörper kommen aus dem Gerüst und sind Bild für Bild dagegen abgeglichen (Versatz 0 an allen Stichproben); 16 Richtungen einzeln angesehen: nichts dazu erfunden.
+- Bildfolgen: `f/rund360/d` 360 × 1600×900 (19 MB), `f/rund360/m` 360 × 864×1536 (12 MB). Bild 1 = Südansicht, dann Ost, Nord, West. Naht bei Nordost über 41 Bilder überblendet (Anfang und Ende der Fahrt sind fast deckungsgleich).
+- Balkon Mitte, 2. Reihe von oben (OG): durchgehend mit Glasgeländer wie links daneben (Ansicht Süd). Das frühere Standbild zeigte dort fälschlich ein schmales Fenster.
+- Seite: Bilder laden in Stufen (erst jedes 16., dann immer feiner), gezeichnet wird über requestAnimationFrame, nach dem Loslassen dreht das Haus mit Schwung aus. Vorlage, `index.html` und `bau.py` sind angeglichen (`FERTIG`: diese Bildfolge wird nicht aus einem Clip geschnitten).
+- Geschätzt, nicht vermessen: Fernlandschaft und Lage des Ortes im Tal (nach den Fotos), Straßenhöhen außerhalb des Lageplans, Stufenzahlen, PV-Belegung, Bepflanzung, Autos. Der Waldrand im Norden ist zurückgesetzt und die großen Tannen fehlen bewusst (Marvin), damit die Sicht frei ist.
+- Offen: Das Standbild `img/r/haus-sued.webp` im Scrollflug zeigt den Balkon Mitte OG noch als schmales Fenster.

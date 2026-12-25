@@ -143,6 +143,8 @@ ORBITS = [
     # 09.12.: Außen komplett neu nach Plan. Keyframes S 17c3a74e, O 8d35f816, N d1a83b9c, W f3c7dd93. Süd→Ost, Ost→Nord, West→Süd als KI-Fahrt;
     # Nord→West ist eine Überblendung der geprüften Standbilder (die KI erfand dort eine zweite Garage am Westende).
     # 15.12. Marvin: nichts erfinden -> nur die vier plangeprüften Standbilder (Süd, Ost, Nord, West), lokal überblendet, keine KI-Zwischenbilder
+    # 25.12. Marvin: echte, flüssige 360°-Drehung. 360 Bilder (1° je Bild, Bild 1 = Süd, dann Ost, Nord, West) aus zwei Fahrten um ein
+    # plangenaues Gerüst (quer für d, hoch für m). Die Bilder liegen fertig in f/rund360 und werden hier nicht neu geschnitten (FERTIG).
     ("rund360", "Haus fertig", None, 0.0, 1),
     # 09.12. Marvin: auch in jeder Wohnung rundum drehen. Zwei Hälften zwischen Blick nach vorn (letztes Bild der Eingangsfahrt)
     # und plangeprüftem Blick zurück (nur Innenwände/Küche/Flur laut Grundriss). (…, rund, Gruppe)
@@ -152,13 +154,14 @@ ORBITS = [
     ("w4-rund", "Wohnung 4", None, 0.0, 1, 4),
     ("w5-rund", "Wohnung 5", None, 0.0, 1, 5),
 ]
+FERTIG = {"rund360"}  # Bildfolgen, die fertig angeliefert werden (nicht aus clips/<id>.mp4)
 orbits = []
 for eintrag in ORBITS:
     oid, label, schnitt, start = eintrag[:4]; rund = eintrag[4] if len(eintrag) > 4 else 0; grp = eintrag[5] if len(eintrag) > 5 else 0
     ov = f"{S}/clips/{oid}.mp4"
-    if not os.path.exists(ov): continue
     od = f"{Z}/f/{oid}"
-    if nur is None or oid in nur or not os.path.isdir(f"{od}/d"):
+    if not (os.path.isdir(f"{od}/d") if oid in FERTIG else os.path.exists(ov)): continue
+    if oid not in FERTIG and (nur is None or oid in nur or not os.path.isdir(f"{od}/d")):
         for s in ("d", "m"):
             shutil.rmtree(f"{od}/{s}", ignore_errors=True); os.makedirs(f"{od}/{s}")
         cut = ["-ss", str(schnitt[0]), "-t", str(schnitt[1] - schnitt[0])] if schnitt else []
