@@ -67,15 +67,23 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
 6. **Realistisch statt schematisch (Abgrenzung, Marvin 25.12.2026):** Die
    meisten Anbieter in unserem Feld liefern nur unrealistische, schematische
    Visualisierungen. Wir zeigen alles realistisch, außen wie innen, so wie beim
-   Projekt Ali. Vorgehen in zwei Stufen (Marvin 25.12.2026): Die Demo lockt
+   Referenzprojekt Am Hagen 21. Vorgehen in zwei Stufen (Marvin 25.12.2026): Die Demo lockt
    und beweist „wir können das“ – ein begehbares 3D-Modell nach Plan reicht
    dafür, ein weißes Massenmodell oder Klötzchen-Möbel nicht. Aus der Demo wird
-   nach dem Auftrag das richtige Projekt wie bei Ali: realistisch, mit dem, was
+   nach dem Auftrag das richtige Projekt wie beim Referenzprojekt: realistisch, mit dem, was
    Bauträger wirklich brauchen – Lage, Ausblick, Umgebung, wie es in echt
    aussieht. Lage und Ausblick kommen aus echtem Material vom Grundstück
    (Fotos, Drohne), nicht aus der KI erfunden. In Texten als „die übliche Visualisierung“ formulieren, nicht als „nur wir“.
    KI-Bilder bleiben als „KI-Visualisierung“ gekennzeichnet; was der Plan nicht
    hergibt (z. B. Fassade ohne Ansichten), wird als Annahme benannt.
+
+7. **Demos sind kostenlose Vorarbeit, nicht unsere richtige Arbeit (Marvin
+   25.12.2026):** Die Demos und Vorschauen, die Interessenten vor einem Auftrag
+   bekommen, sind kostenlos und schnell gebaut. Unsere richtige, bezahlte
+   Arbeit ist das Referenzprojekt Am Hagen 21 (`/objekte/am-hagen-21/`). Als
+   Beispiel unserer Arbeit zeigen und verlinken wir immer das Referenzprojekt,
+   nie eine Demo. Wer eine Demo bekommt, bekommt dazu den Hinweis, dass das
+   fertige Projekt so aussieht wie das Referenzprojekt.
 
 Kurzform: „Vom Rohbau bis fertig eingerichtet: Käufer gehen am Handy durch
 jeden Raum und sehen alle Daten – auf einer eigenen Website pro Objekt.“
