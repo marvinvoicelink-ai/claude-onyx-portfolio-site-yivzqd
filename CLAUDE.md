@@ -85,6 +85,13 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
    nie eine Demo. Wer eine Demo bekommt, bekommt dazu den Hinweis, dass das
    fertige Projekt so aussieht wie das Referenzprojekt.
 
+8. **Ablauf nach dem Auftrag: erst 3D-Modell, dann realistisch (Marvin
+   25.12.2026):** Sobald der Auftrag da ist, bauen wir zuerst für uns ein
+   3D-Modell nach den Plänen. Aus diesem Modell entstehen die realistischen
+   Bilder und Videos wie beim Referenzprojekt. Das Modell ist unsere interne
+   Arbeitsgrundlage, keine Demo für den Kunden und nicht das Ergebnis, das er
+   bekommt.
+
 Kurzform: „Vom Rohbau bis fertig eingerichtet: Käufer gehen am Handy durch
 jeden Raum und sehen alle Daten – auf einer eigenen Website pro Objekt.“
 Leitsatz Startseite: „Andere zeigen Bilder. Wir zeigen komplette Begehungen.“
