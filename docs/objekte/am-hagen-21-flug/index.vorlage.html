@@ -314,7 +314,7 @@ a{color:inherit}
     $("#rund-zu").addEventListener("click", schliesse);
     addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(akt); male360(); } });
     const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">Rundum drehen</span><span class="kurz">Drehen</span>';
+    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">3D drehen</span><span class="kurz">3D</span>';
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
     b.addEventListener("click", oeffne);
     li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);

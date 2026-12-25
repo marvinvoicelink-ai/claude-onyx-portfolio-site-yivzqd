@@ -193,7 +193,7 @@ a{color:inherit}
     frames[k.id] = { satz, bilder };
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
-  const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 360, "v": "c19c9af4", "start": 0.0, "rund": 1, "g": 0}, {"id": "w2-rund", "label": "Wohnung 2", "n": 203, "v": "9c51ba54", "start": 0.0, "rund": 1, "g": 1}, {"id": "w3-rund", "label": "Wohnung 3", "n": 203, "v": "935bc9a6", "start": 0.0, "rund": 1, "g": 2}, {"id": "w1-rund", "label": "Wohnung 1", "n": 203, "v": "615a28e3", "start": 0.0, "rund": 1, "g": 3}, {"id": "w4-rund", "label": "Wohnung 4", "n": 203, "v": "ed42b719", "start": 0.0, "rund": 1, "g": 4}, {"id": "w5-rund", "label": "Wohnung 5", "n": 203, "v": "1214d301", "start": 0.0, "rund": 1, "g": 5}];
+  const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 360, "v": "b1554144", "start": 0.0, "rund": 1, "g": 0}, {"id": "w2-rund", "label": "Wohnung 2", "n": 203, "v": "9c51ba54", "start": 0.0, "rund": 1, "g": 1}, {"id": "w3-rund", "label": "Wohnung 3", "n": 203, "v": "935bc9a6", "start": 0.0, "rund": 1, "g": 2}, {"id": "w1-rund", "label": "Wohnung 1", "n": 203, "v": "615a28e3", "start": 0.0, "rund": 1, "g": 3}, {"id": "w4-rund", "label": "Wohnung 4", "n": 203, "v": "ed42b719", "start": 0.0, "rund": 1, "g": 4}, {"id": "w5-rund", "label": "Wohnung 5", "n": 203, "v": "1214d301", "start": 0.0, "rund": 1, "g": 5}];
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
@@ -314,7 +314,7 @@ a{color:inherit}
     $("#rund-zu").addEventListener("click", schliesse);
     addEventListener("resize", () => { if (rund.classList.contains("offen")) { ladeOrbit(akt); male360(); } });
     const li = document.createElement("li"), b = document.createElement("button");
-    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">Rundum drehen</span><span class="kurz">Drehen</span>';
+    b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">3D drehen</span><span class="kurz">3D</span>';
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
     b.addEventListener("click", oeffne);
     li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);
