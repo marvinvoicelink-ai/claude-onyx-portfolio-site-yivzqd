@@ -67,9 +67,13 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
 6. **Realistisch statt schematisch (Abgrenzung, Marvin 25.12.2026):** Die
    meisten Anbieter in unserem Feld liefern nur unrealistische, schematische
    Visualisierungen. Wir zeigen alles realistisch, außen wie innen, so wie beim
-   Projekt Ali. Das gilt auch für Demos: Ein weißes Massenmodell oder
-   Klötzchen-Möbel sind Zwischenstand, nie das, was der Kunde zu sehen bekommt.
-   In Texten als „die übliche Visualisierung“ formulieren, nicht als „nur wir“.
+   Projekt Ali. Vorgehen in zwei Stufen (Marvin 25.12.2026): Die Demo lockt
+   und beweist „wir können das“ – ein begehbares 3D-Modell nach Plan reicht
+   dafür, ein weißes Massenmodell oder Klötzchen-Möbel nicht. Aus der Demo wird
+   nach dem Auftrag das richtige Projekt wie bei Ali: realistisch, mit dem, was
+   Bauträger wirklich brauchen – Lage, Ausblick, Umgebung, wie es in echt
+   aussieht. Lage und Ausblick kommen aus echtem Material vom Grundstück
+   (Fotos, Drohne), nicht aus der KI erfunden. In Texten als „die übliche Visualisierung“ formulieren, nicht als „nur wir“.
    KI-Bilder bleiben als „KI-Visualisierung“ gekennzeichnet; was der Plan nicht
    hergibt (z. B. Fassade ohne Ansichten), wird als Annahme benannt.
 
