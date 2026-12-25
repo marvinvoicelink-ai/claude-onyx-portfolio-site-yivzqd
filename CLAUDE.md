@@ -67,23 +67,49 @@ Für alle Texte an Makler und Bauträger: Startseite, /beispiele, Outreach-Mail
 6. **Realistisch statt schematisch (Abgrenzung, Marvin 25.12.2026):** Die
    meisten Anbieter in unserem Feld liefern nur unrealistische, schematische
    Visualisierungen. Wir zeigen alles realistisch, außen wie innen, so wie beim
-   Referenzprojekt Am Hagen 21. Vorgehen in zwei Stufen (Marvin 25.12.2026): Die Demo lockt
-   und beweist „wir können das“ – ein begehbares 3D-Modell nach Plan reicht
-   dafür, ein weißes Massenmodell oder Klötzchen-Möbel nicht. Aus der Demo wird
-   nach dem Auftrag das richtige Projekt wie beim Referenzprojekt: realistisch, mit dem, was
+   Referenzprojekt Am Hagen 21. Das richtige Projekt ist realistisch, mit dem, was
    Bauträger wirklich brauchen – Lage, Ausblick, Umgebung, wie es in echt
    aussieht. Lage und Ausblick kommen aus echtem Material vom Grundstück
    (Fotos, Drohne), nicht aus der KI erfunden. In Texten als „die übliche Visualisierung“ formulieren, nicht als „nur wir“.
    KI-Bilder bleiben als „KI-Visualisierung“ gekennzeichnet; was der Plan nicht
    hergibt (z. B. Fassade ohne Ansichten), wird als Annahme benannt.
 
-7. **Demos sind kostenlose Vorarbeit, nicht unsere richtige Arbeit (Marvin
-   25.12.2026):** Die Demos und Vorschauen, die Interessenten vor einem Auftrag
-   bekommen, sind kostenlos und schnell gebaut. Unsere richtige, bezahlte
-   Arbeit ist das Referenzprojekt Am Hagen 21 (`/objekte/am-hagen-21/`). Als
-   Beispiel unserer Arbeit zeigen und verlinken wir immer das Referenzprojekt,
-   nie eine Demo. Wer eine Demo bekommt, bekommt dazu den Hinweis, dass das
-   fertige Projekt so aussieht wie das Referenzprojekt.
+7. **Keine neuen Demos für Kunden (Marvin 25.12.2026):** Neue Interessenten
+   bekommen vor dem Auftrag keine eigene Demo oder Vorschau mehr. Wem bis zum
+   25.12.2026 eine Demo zugesagt wurde, der bekommt sie noch. Als Beispiel
+   unserer Arbeit zeigen und verlinken wir das Referenzprojekt Am Hagen 21
+   (`/objekte/am-hagen-21/`), das ist unsere richtige, bezahlte Arbeit. Demos
+   und Vorschauen sind kostenlose Vorarbeit, nicht unsere richtige Arbeit; wer
+   eine bekommt oder bekommen hat, bekommt den Hinweis, dass das fertige
+   Projekt so aussieht wie das Referenzprojekt.
+
+8. **Ablauf nach dem Auftrag: erst 3D-Modell, dann realistisch (Marvin
+   25.12.2026):** Sobald der Auftrag da ist, bauen wir zuerst für uns ein
+   3D-Modell nach den Plänen. Aus diesem Modell entstehen die realistischen
+   Bilder und Videos wie beim Referenzprojekt. Das Modell ist unsere interne
+   Arbeitsgrundlage, keine Demo für den Kunden und nicht das Ergebnis, das er
+   bekommt.
+
+9. **Wir verkaufen ein Gefühl (Leitgedanke, Marvin 25.12.2026):** Wir verkaufen
+   keinen Rundflug und kein Rendering. Wir verkaufen ein Gefühl, an unsere
+   Kunden und für ihre Kunden: Der Käufer soll das Gefühl haben, schon in
+   seiner Wohnung zu stehen (Licht, Blick vom Balkon, Umgebung). Der Bauträger
+   soll das Gefühl haben, dass sein Projekt so gesehen wird, wie er es geplant
+   hat. Das Problem dahinter: Menschen wollen kaufen, können sich aber nicht
+   vorstellen, wie Wohnung, Aussicht und Umgebung aussehen, und zögern deshalb.
+   Texte und Gespräche beginnen bei diesem Problem, nicht bei der Technik.
+
+10. **Was wir vom Kunden brauchen (Marvin 25.12.2026):** Nach dem Auftrag
+    fordern wir an, bevor wir bauen: Grundrisse aller Geschosse mit Maßen,
+    Ansichten und Schnitte, Lageplan, Wohnungsliste (Zimmer, Fläche, Preis,
+    Status), Bau- und Ausstattungsbeschreibung, Fotos vom Grundstück, Fotos
+    oder Video von der Aussicht (möglichst aus der Höhe der Geschosse), Fotos
+    der Umgebung, Adresse, Projektname mit Logo und Farben, Ansprechpartner
+    für Käufer-Anfragen und die Termine (Vertriebsstart, Baubeginn,
+    Fertigstellung). Hilft, wenn vorhanden: 3D-Modell des Architekten,
+    vorhandene Visualisierungen, Materialkonzept, Fotos vom Baufortschritt.
+    Aussicht und Grundstück als echte Bilder sind Pflicht, weil Lage und
+    Ausblick nicht aus der KI erfunden werden (Punkt 6).
 
 Kurzform: „Vom Rohbau bis fertig eingerichtet: Käufer gehen am Handy durch
 jeden Raum und sehen alle Daten – auf einer eigenen Website pro Objekt.“
