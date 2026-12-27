@@ -1,0 +1,11 @@
+/geo.json
+  Cache-Control: no-store
+/geo-es.json
+  Cache-Control: no-store
+# Bilder der Outreach-Mail: Mailprogramme laden sie direkt von hier.
+# Lange cachen, Dateinamen ändern statt Inhalt austauschen.
+/mail/*
+  Cache-Control: public, max-age=604800
+# Kundenobjekt: nicht in Suchmaschinen, bis der Kunde freigibt.
+/objekte/am-hagen-21/*
+  X-Robots-Tag: noindex, nofollow
