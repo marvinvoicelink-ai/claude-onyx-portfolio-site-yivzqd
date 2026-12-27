@@ -256,3 +256,12 @@ Alle 52 Kapitel durchgesehen (Übersichten je Gruppe gegen Lageplan, Ansichten, 
 - Bewusst nicht dargestellt (Marvin, 25.12.): die Aufzugstür unten an der Südseite des Turms (Zugang −2. UG, 246,96 laut Lageplan und Ansicht Süd). Der Turm steht in voller Höhe laut Plan.
 - Nicht geprüft: echtes iPhone. Auf 390×844 wird das 9:16-Bild seitlich um etwa 9 % je Seite beschnitten.
 - Offen: Das Standbild `img/r/haus-sued.webp` im Scrollflug zeigt den Balkon Mitte OG noch als schmales Fenster.
+
+## 27.12.2026: Aufzugseite der Drehansicht nach Vorlagebild (Marvin)
+- Anlass (Marvin, mit Bild): „Das ist die richtige Darstellung. Mit dem Aufzugeingang, mit den Treppen und mit dem Stellplatz.“ Betroffen ist nur die Seite mit dem Aufzug; alles andere an der Drehung bleibt, wie es ist.
+- Neu an der Ostseite: Stellplatz mit weißer Stützmauer (L-förmig, waagerechte Krone), weiße Aufzugstür am Fuß des Turms (Südseite), eine gerade Treppe vom Stellplatz bis zur Straße in fünf Läufen (27 Steigungen, ohne Geländer) mit weißer Wange zur Hausseite, geschnittene Hecken. Der Steg vom Eingang neben dem Turm bis zu den fünf Stufen an der Straße bleibt. Es gibt einen Aufzugsturm (den dunklen an der Ostwand).
+- Ersetzt für die Drehansicht die Festlegungen vom 10.12. („Eine Treppe vom Stellplatz hinauf zur Straße gibt es nicht“), vom 15.12. („Keine Treppe an der Fassade“) und vom 25.12. („Bewusst nicht dargestellt: die Aufzugstür“).
+- Weg: Gerüst an der Ostseite umgebaut, beide Runden neu erzeugt (Jobs e8368578 quer, ce6d4d20 hoch) und daraus nur die Ostseite in die bestehenden Bilder eingesetzt: Zone als Maske aus dem Gerüst mit weichem Auslauf in der Wiese, Bildversatz je Bild gemessen, Farbe an den weißen Hauswänden angeglichen. Außerhalb der Zone stammen die Bilder aus denselben Quellbildern wie am 25.12.
+- Geschätzt, nicht aus dem Plan: Teilung der Treppe in Läufe und Podeste, Wange mit Rasenstreifen zwischen Treppe und Steg, untere Hecke (aus dem Vorlagebild).
+- Bekannt: In der Querfassung ist der Rasen neben der Treppe etwas grüner als die Wiese, mit weichem Übergang (Marvin: Rasenfarbe ist egal). Jedes vierte Bild wechselt in der Zone etwas stärker als die übrigen (kommt aus dem erzeugten Video).
+- Bildfolgen: `f/rund360/d` 360 × 1600×900 (25 MB), `f/rund360/m` 360 × 864×1536 (19 MB). Seite sonst unverändert, nur der Wert `v` der Bildfolge ist neu.
