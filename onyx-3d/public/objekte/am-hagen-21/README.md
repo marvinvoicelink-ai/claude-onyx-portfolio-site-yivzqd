@@ -270,4 +270,4 @@ Alle 52 Kapitel durchgesehen (Übersichten je Gruppe gegen Lageplan, Ansichten, 
 Abgleich mit Plan Erdgeschoss (4003):
 - **W2:** Hinter der Haustür liegt der geschlossene Windfang (5,38 m²), Tür rechts in den Flur. Der Clip x5 zeigte hinter der Tür einen langen Flur bis ins Wohnen. Jetzt: x5 endet an der Haustür (Schnitt 0–2,2 s), danach neues Standbild `w2-windfang`.
 - **W3:** Der Flur (13,80 m²) ist geschlossen: rechts Tür Schlafen, am Ende WC, Gang nach rechts zum Wohnen. Der Clip w3-tuer zeigte den Wohnraum offen am Flur. Jetzt: Standbild `w3-flur` (ersetzt das alte, ungenutzte Bild gleichen Namens), w3-tuer entfernt.
-- Bekannt: Im Flur W3 links drei Türen, im Plan zwei Türen (Bad, Kind) und eine Einbaunische dazwischen.
+- Flur W3 danach nachgebessert (Marvin: keine erfundenen Türen): links Tür Bad, Einbaunische, Tür Kind – wie im Plan.
