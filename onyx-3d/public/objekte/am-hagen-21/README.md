@@ -283,3 +283,9 @@ Abgleich mit Plan Erdgeschoss (4003):
 - Nicht gezeigt (kein Bild, also nichts erfunden): W2 Gäste-WC und Abstellraum; W3 WC und Abstellraum.
 - Offen: Möbel stehen nicht überall wie im Plan eingezeichnet (z. B. W3 Kind: Bett/Schreibtisch). Maße nicht zentimetergenau.
 - Innentüren vereinheitlicht (weiß, schwarzer Griff wie im Flur): Elternbad W2, Kind W2, Kind W3.
+
+### 28.12. abends – Fahrten in W2/W3 wieder da (Marvin: Seite ist Referenz, man soll durchlaufen können)
+Regel: Jede Fahrt startet auf einem plangeprüften Bild und zeigt nur, was dort schon zu sehen ist (langsame Fahrt nach vorn), oder hat plangeprüftes Start- UND Endbild. Jede Fahrt wurde Bild für Bild geprüft.
+- W2: Haustür (x5) → Windfang mit Tür rechts in den Flur (0–5,6 s) → Flur mit korrigierter Glasfront im Hintergrund (0–2,7 s; der Rest der KI-Fahrt zeigte eine erfundene Glaswand und ist abgeschnitten) → Wohnen (Fahrt auf die Glasfront zu) → Balkon → Schlafen (Fahrt).
+- W3: Flur (Fahrt) → Wohnen/Kochen (Fahrt) → Kind → Balkon → Schlafen (Fahrt) → Bad.
+- Bäder und Kinderzimmer bleiben Standbilder mit langsamer Zufahrt (wie in W1/W4/W5). Drehansichten W2/W3 weiterhin herausgenommen.

@@ -26,19 +26,21 @@ K = [
  # 17.12.: Eingang Nord als plangeprüftes Standbild (Ansicht Nord: fast ebenerdig, 2 Stufen); die KI-Fahrt x4 zeigte ca. 5 Stufen.
  ("eingang-nord", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "eingang-nord", 1),
  ("x5", 1, W[1], "Eingang", "clip", 0),
+ # 28.12. abends, Marvin: Drohnenfahrt soll wieder funktionieren (Seite ist Referenz). Neue Fahrten mit plangeprüftem Start- UND Endbild
+ # bzw. langsame Fahrt nur aus dem geprüften Standbild; jede Fahrt Bild für Bild geprüft.
  # 28.12. Ali: Wände in W2/W3 falsch. Plan EG: hinter der Haustür W2 liegt der geschlossene Windfang (5,38 m²), Tür rechts in den Flur.
  # x5 zeigte hinter der Tür einen langen Flur bis ins Wohnen -> x5 endet jetzt an der Haustür, danach Windfang als plangeprüftes Standbild.
- ("w2-windfang", 1, W[1], "Windfang", "w2-windfang", 1),
+ ("w2-windfang", 1, W[1], "Windfang · Tür zum Flur", "clip", 1),
  # 06.12. Marvin: Schnitt der Wohnung zeigen – von der Tür durch den Flur ins Wohnen/Küche, Nebenräume ans Ende
  # 06.12. Marvin: Räume dürfen sich nicht widersprechen – je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Tür, nach Grundriss).
  # Entfernt: *-lang, *-kueche, w?b/w1c (zeigten denselben Raum anders eingerichtet). Clips liegen weiter in clips/.
  # 28.12. Marvin: W2 genau wie im Plan. Plan EG: Südfront durchgehend verglast (Schiebeelemente 5,58 + 5,60 m, dazwischen nur ein Pfeiler).
  # Die Fahrt zeigte dort ein Wandstück mit Bild. Fahrt endet jetzt im Flur (0–2,4 s), der Wohnraum folgt als plangeprüftes Standbild.
  ("w2-tuer", 1, W[1], "Flur", "clip", 0),
- ("w2-wohnen", 1, W[1], "Kochen · Essen · Wohnen", "w2-wohnen-plan", 1),
+ ("w2-wohnen", 1, W[1], "Kochen · Essen · Wohnen", "clip", 1),
  ("w2c", 1, W[1], "Balkon", "clip", 1),
  # 28.12. Raum-für-Raum-Abgleich: Schlafen W2/W3 als Standbild (dunkle Fensterrahmen wie im ganzen Haus; W2: Bett an der Nordwand wie im Plan)
- ("w2-schlafen", 1, W[1], "Schlafen", "w2-schlafen-plan", 1),
+ ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
  ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
  ("w2-kind", 1, W[1], "Kind", "w2-kind", 1),
  ("w2-bad", 1, W[1], "Bad", "w2-bad", 1),
@@ -46,12 +48,12 @@ K = [
  # 06.12. Marvin: vor jeder Wohnung kurz zeigen, wie man hineinkommt. W3/W4/W5 liegen am Treppenhaus (Plan: TRH Ost), W1/W2 haben eigene Haustüren.
  ("w3-trh", 2, W[2], "Treppenhaus mit Aufzug · Erdgeschoss", "treppenhaus", 1),
  # 28.12.: w3-tuer zeigte den Wohnraum offen am Flur. Plan EG: Flur 13,80 m² geschlossen, rechts Tür Schlafen, am Ende WC, Gang nach rechts zum Wohnen.
- ("w3-flur", 2, W[2], "Eingang · Flur", "w3-flur", 1),
+ ("w3-flur", 2, W[2], "Eingang · Flur", "clip", 1),
  # 28.12.: Nordfenster laut Plan in der westlichen Wandhälfte (vorher über dem Esstisch) -> Standbild statt Fahrt
- ("w3-wohnen", 2, W[2], "Wohnen · Kochen", "w3-wohnen-plan", 1),
+ ("w3-wohnen", 2, W[2], "Wohnen · Kochen", "clip", 1),
  ("w3-arbeiten", 2, W[2], "Kind", "w3-arbeiten", 1),
  ("w3b", 2, W[2], "Balkon", "clip", 1),
- ("w3-schlafen", 2, W[2], "Schlafen", "w3-schlafen-plan", 1),
+ ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
 
  # w1-eingang (KI-Bild) am 06.12. wieder entfernt: zeigte die Treppe längs der Fassade mit offenem Vorplatz. Plan UG1: gerade Treppe, 14 Stufen x 19 cm,
@@ -93,7 +95,7 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x5": (0, 2.2), "w2-tuer": (0, 2.4), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+TRIM = {"x5": (0, 2.2), "w2-tuer": (0, 2.7), "w2-windfang": (0, 5.6), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
