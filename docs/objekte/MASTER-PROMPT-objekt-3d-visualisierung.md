@@ -175,8 +175,8 @@ Clip per Kontaktbogen prüfen. Wo es exakt sein muss (Draufsicht, Grundriss-Kapi
 Mehraufwand: rund ein halber bis ganzer Arbeitstag pro Objekt für das Modell, dafür deutlich weniger Korrekturrunden
 (Am Hagen 21: ~1.500 Cr Korrekturen, fast alle wegen falsch platzierter Bauteile).
 
-## Vormerkung für künftige Objekte: Rundgang mit Standpunkten, im Scrollen (Marvin, 28.12.2026)
-Noch nicht gebaut. Erst an einem Objekt als Demo bauen, dann bewerben (siehe CLAUDE.md: freies Herumlaufen erst mit Demo).
+## Standard für alle neuen Objekte: Rundgang mit Standpunkten, im Scrollen (verbindlich, Marvin 28.12.2026)
+Marvin: „Dann machen wir das in Zukunft so.“ Gilt für jedes neue Objekt; steht auch in der CLAUDE.md im Repo-Root. Noch nicht gebaut: erst an einem Objekt als Demo bauen und Marvin zeigen, dann bewerben.
 
 Ziel: Der Käufer geht durch die Wohnung und kann sich an jeder Stelle komplett umschauen, ohne dass die KI Wände erfindet. Scrollen bleibt die Hauptbedienung, es ist eine Seite und nicht Flug plus getrennte Drehansicht.
 
