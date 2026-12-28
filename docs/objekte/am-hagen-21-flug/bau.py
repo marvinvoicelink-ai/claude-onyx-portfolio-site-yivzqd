@@ -26,6 +26,9 @@ K = [
  # 17.12.: Eingang Nord als plangeprüftes Standbild (Ansicht Nord: fast ebenerdig, 2 Stufen); die KI-Fahrt x4 zeigte ca. 5 Stufen.
  ("eingang-nord", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "eingang-nord", 1),
  ("x5", 1, W[1], "Eingang", "clip", 0),
+ # 28.12. Ali: Wände in W2/W3 falsch. Plan EG: hinter der Haustür W2 liegt der geschlossene Windfang (5,38 m²), Tür rechts in den Flur.
+ # x5 zeigte hinter der Tür einen langen Flur bis ins Wohnen -> x5 endet jetzt an der Haustür, danach Windfang als plangeprüftes Standbild.
+ ("w2-windfang", 1, W[1], "Windfang", "w2-windfang", 1),
  # 06.12. Marvin: Schnitt der Wohnung zeigen – von der Tür durch den Flur ins Wohnen/Küche, Nebenräume ans Ende
  # 06.12. Marvin: Räume dürfen sich nicht widersprechen – je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Tür, nach Grundriss).
  # Entfernt: *-lang, *-kueche, w?b/w1c (zeigten denselben Raum anders eingerichtet). Clips liegen weiter in clips/.
@@ -38,7 +41,8 @@ K = [
 
  # 06.12. Marvin: vor jeder Wohnung kurz zeigen, wie man hineinkommt. W3/W4/W5 liegen am Treppenhaus (Plan: TRH Ost), W1/W2 haben eigene Haustüren.
  ("w3-trh", 2, W[2], "Treppenhaus mit Aufzug · Erdgeschoss", "treppenhaus", 1),
- ("w3-tuer", 2, W[2], "Eingang · Flur · Wohnen", "clip", 1),
+ # 28.12.: w3-tuer zeigte den Wohnraum offen am Flur. Plan EG: Flur 13,80 m² geschlossen, rechts Tür Schlafen, am Ende WC, Gang nach rechts zum Wohnen.
+ ("w3-flur", 2, W[2], "Eingang · Flur", "w3-flur", 1),
  ("w3-lang", 2, W[2], "Wohnen · Kochen", "clip", 1),
  ("w3-arbeiten", 2, W[2], "Kind", "w3-arbeiten", 1),
  ("w3b", 2, W[2], "Balkon", "clip", 1),
@@ -84,7 +88,7 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+TRIM = {"x5": (0, 2.2), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
