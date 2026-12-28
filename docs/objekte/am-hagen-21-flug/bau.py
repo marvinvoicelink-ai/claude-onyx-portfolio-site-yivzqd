@@ -58,7 +58,10 @@ K = [
 
  # w1-eingang (KI-Bild) am 06.12. wieder entfernt: zeigte die Treppe längs der Fassade mit offenem Vorplatz. Plan UG1: gerade Treppe, 14 Stufen x 19 cm,
  # quer zur Fassade von der Straße HINUNTER zur Tür WE1, schmal, neben/unter dem neuen Anbau. Neues Bild nur nach diesem Plan.
- ("w1-tuer", 3, W[3], "Eingang · Flur · Kochen · Essen", "clip", 1),
+ # 28.12. nachts: W1/W4/W5 Raum für Raum gegen die Pläne (UG1 4002, OG 4004, DG 4005). W1 Kochen/Essen/Wohnen neu nach Plan
+ # (Insel vorn, Küchenzeile Nordwand, Esstisch, 4,90-m-Öffnung zum Wohnen); die alte Fahrt endet deshalb im Flur (0–4,0 s).
+ ("w1-tuer", 3, W[3], "Eingang · Flur", "clip", 1),
+ ("w1-wohnen", 3, W[3], "Kochen · Essen · Wohnen", "clip", 1),
  ("w1d", 3, W[3], "Terrasse", "clip", 1),
  ("w1-schlafen", 3, W[3], "Schlafen", "clip", 1),
  ("w1-elternbad", 3, W[3], "Elternbad", "w1-elternbad", 1),
@@ -95,7 +98,7 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x5": (0, 2.2), "w2-tuer": (0, 2.7), "w2-windfang": (0, 5.6), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8)}
+TRIM = {"x5": (0, 2.2), "w4-tuer": (0.9, 5.96), "w1-tuer": (0, 4.0), "w2-tuer": (0, 2.7), "w2-windfang": (0, 5.6), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
@@ -163,7 +166,8 @@ ORBITS = [
     # ("w2-rund", "Wohnung 2", None, 0.0, 1, 1),
     # 28.12.: Drehansicht W3 herausgenommen – Nordfenster dort noch an der alten Stelle
     # ("w3-rund", "Wohnung 3", None, 0.0, 1, 2),
-    ("w1-rund", "Wohnung 1", None, 0.0, 1, 3),
+    # 28.12.: Drehansicht W1 herausgenommen – zeigt noch den alten Wohnbereich
+    # ("w1-rund", "Wohnung 1", None, 0.0, 1, 3),
     ("w4-rund", "Wohnung 4", None, 0.0, 1, 4),
     ("w5-rund", "Wohnung 5", None, 0.0, 1, 5),
 ]

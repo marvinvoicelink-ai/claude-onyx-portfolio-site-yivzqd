@@ -289,3 +289,15 @@ Regel: Jede Fahrt startet auf einem plangeprüften Bild und zeigt nur, was dort 
 - W2: Haustür (x5) → Windfang mit Tür rechts in den Flur (0–5,6 s) → Flur mit korrigierter Glasfront im Hintergrund (0–2,7 s; der Rest der KI-Fahrt zeigte eine erfundene Glaswand und ist abgeschnitten) → Wohnen (Fahrt auf die Glasfront zu) → Balkon → Schlafen (Fahrt).
 - W3: Flur (Fahrt) → Wohnen/Kochen (Fahrt) → Kind → Balkon → Schlafen (Fahrt) → Bad.
 - Bäder und Kinderzimmer bleiben Standbilder mit langsamer Zufahrt (wie in W1/W4/W5). Drehansichten W2/W3 weiterhin herausgenommen.
+
+## 28.12.2026 nachts – W1, W4, W5 Raum für Raum gegen die Pläne (UG1 4002, OG 4004, DG 4005)
+**Wohnung 1**
+- Kochen/Essen/Wohnen neu: Insel vorn, Küchenzeile mit Backöfen an der Nordwand, Tür zum Flur, Esstisch, 4,90 m breite Öffnung zum Wohnen, Schiebetür West zur Terrasse. Vorher Reihenfolge falsch und ein erfundener Holzpfeiler. Die alte Fahrt endet im Flur (0–4,0 s), danach neue Fahrt.
+- Elternbad: WC an der Westwand vor dem Waschtisch, Dusche am Südende. Bad: Wanne, Doppelwaschtisch, WC alle an der Ostwand; Tür rechts.
+- Schlafen: Türen weiß wie im Flur. Drehansicht „Wohnung 1“ herausgenommen (alter Wohnbereich).
+**Wohnung 4**
+- Bad 2: Doppelwaschtisch, WC, Dusche an der Ostwand. Schlafen: Fahrt gespiegelt, damit Fenster (Nord) und Bett (Westwand) wie im Plan liegen. Fahrt ins Wohnen beginnt später (0,9 s), der Anfang zeigte eine erfundene Theke im Flur.
+**Wohnung 5**
+- Schlafen: erfundener offener Durchgang zur Ankleide entfernt (Ankleide hat laut Plan eine eigene Tür vom Gang). Elternbad: Doppelwaschtisch und WC an der Südwand, Dusche am Ostende vor dem Fenster. Bad: Dusche hinten links, Fenster in der rechten Wandhälfte.
+**Ohne Befund:** W1 Flur, Kind 1, Kind 2; W4 Wohnen/Essen, Elternbad, Arbeiten, Kind 1–3; W5 Wohnen/Essen, Kind 1, Kind 2, Arbeiten; Drehansichten W4 und W5.
+**Offen:** W1 Flur: Durchgang zum Kochen ohne Türblatt (Plan: Tür 88,5). Terrasse W1 und Balkon W4: runde Stützen, Plan zeigt quadratische; W1 zwei statt einer. Möbel stehen in den Kinderzimmern nicht überall wie eingezeichnet. Nicht gezeigt: Ankleiden, Abstellräume, Gäste-WCs, Speisekammern.
