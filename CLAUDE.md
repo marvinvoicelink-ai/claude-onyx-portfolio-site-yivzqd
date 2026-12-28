@@ -138,6 +138,38 @@ Grenzen der Aussage:
   existiert. Heute: Scroll-Website, durch die man Raum für Raum geht.
 - KI-Bilder immer als „KI-Visualisierung“ kennzeichnen.
 
+## Arbeitsweise Objekt-Visualisierung: Rundgang mit Standpunkten (verbindlich, Marvin 28.12.2026)
+Gilt ab jetzt für jedes neue Objekt (Bauträger, Makler) und für alle Agenten und Chats, die Objektseiten bauen.
+Laufende Objekte (Am Hagen 21) werden nicht umgebaut.
+
+So sieht die Objektseite aus:
+- **Scrollen heißt weitergehen.** Scrollen bewegt den Käufer auf einem festen Laufweg von Standpunkt zu Standpunkt
+  (Eingang, Flur, je Raum ein bis zwei Punkte, Balkon). Auf einem kleinen Grundriss wandert ein Punkt mit.
+- **Waagerecht ziehen heißt umschauen.** An jedem Standpunkt rastet das Scrollen kurz ein, der Käufer dreht sich dort
+  komplett, auch nach hinten.
+- **Antippen heißt springen.** Ein Tipp auf einen Punkt im Grundriss springt zu diesem Standpunkt.
+- Beim Ankommen zeigt der Blick in Laufrichtung, damit auch reines Durchscrollen einen sinnvollen Rundgang ergibt.
+- Es ist eine Seite. Kein getrennter Flug plus Drehansicht in einem Overlay.
+
+So wird sie gebaut:
+1. Jede Wohnung als einfaches Modell direkt aus dem Grundriss (Wände, Türen, Fenster, Raumhöhen). Draufsicht des
+   Modells über den Originalgrundriss legen und prüfen, bevor ein Bild entsteht.
+2. Laufweg und Standpunkte auf dem Grundriss festlegen.
+3. Je Standpunkt ein Rundumbild (360°) aus dem Modell. Die KI macht nur Oberflächen, Möbel und Licht; Wände, Türen
+   und Fenster kommen aus dem Modell. Jedes Rundumbild gegen den Plan prüfen.
+4. Außen ebenso über ein plangenaues Gerüst. Nachträgliche Änderungen gehen über das Gerüst, nie durch Einzeichnen
+   in fertige Bilder.
+
+Grenzen:
+- Zwischen zwei Standpunkten wird überblendet oder kurz gefahren. Das ist kein freies Herumlaufen „wie im Spiel“ und
+  wird nicht so genannt (siehe Kernbotschaft Immobilien).
+- Erst an einem Objekt als Demo bauen und Marvin zeigen, dann bewerben.
+- Jeder Standpunkt kostet ein Rundumbild und eine Planprüfung; die Zahl der Standpunkte gehört in die Kalkulation.
+- Nur der Plan entscheidet, nie die KI. Aussicht nur nach echten Fotos. Alles als „KI-Visualisierung“ kennzeichnen.
+
+Warum: Bei Am Hagen 21 haben freie KI-Fahrten von Raum zu Raum Wände und Türen erfunden, und ein Schwenk im Standbild
+zeigt nie die Wand hinter der Kamera. Ausführlich: `docs/objekte/MASTER-PROMPT-objekt-3d-visualisierung.md`.
+
 ## Kontakt & Tracking
 Kontaktformular (Netlify Forms) ist der primäre CTA seitenweit; jeder CTA-Button
 öffnet ein Formular-Overlay (`ContactModal`, `openContactForm(quelle, thema)`).
