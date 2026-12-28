@@ -273,3 +273,12 @@ Abgleich mit Plan Erdgeschoss (4003):
 - Flur W3 danach nachgebessert (Marvin: keine erfundenen Türen): links Tür Bad, Einbaunische, Tür Kind – wie im Plan.
 - **W2 Wohnbereich** (Marvin: „Wohnung 2 genau wie auf dem Plan“): Im Plan ist die Südfront durchgehend verglast (Schiebeelemente 5,58 m und 5,60 m, dazwischen ein Pfeiler). Die Fahrt w2-tuer zeigte dort ein Wandstück mit Bild. Jetzt: w2-tuer endet im Flur (0–2,4 s), der Wohnraum folgt als Standbild `w2-wohnen-plan`. Die Drehansicht „Wohnung 2“ ist herausgenommen, weil sie noch das Wandstück zeigt.
 - Geprüft und unverändert: Flur W2 (links Tür Windfang, rechts Bad und Kind), Schlafen, Elternbad, Kind, Bad, Balkon; W3 Wohnen/Kochen, Kind, Schlafen, Bad.
+
+### 28.12. zweiter Durchgang – jeder Raum W2/W3 gegen den Planausschnitt (Marvin: „ganz genau, nichts erfinden, alles logisch“)
+- **Bad W2:** Laut Plan Waschtisch und WC an der Westwand, Fenster in der westlichen Hälfte der Nordwand, Dusche in der Nordostecke. Vorher WC und Dusche vertauscht, Fenster rechts. Neu.
+- **Bad W3:** Laut Plan Doppelwaschtisch, WC und Dusche an der Ostwand, ein bodentiefes Fenster nach Süden. Vorher WC/Dusche an der Westwand, Spiegel wirkte wie ein zweites Fenster. Neu.
+- **Wohnen/Kochen W3:** Nordfenster laut Plan in der westlichen Wandhälfte, vorher über dem Esstisch. Neu als Standbild (Fahrt w3-lang entfällt). Drehansicht „Wohnung 3“ herausgenommen.
+- **Schlafen W2 und W3:** dunkle Fensterrahmen wie im übrigen Haus (vorher weiß). W2: Bett an der Nordwand links vom Fenster wie im Plan. Beide als Standbild.
+- Ohne Befund: W2 Flur, Kind, Elternbad (WC/Waschtisch West, Tür Ost, Fenster Nord), Balkon; W3 Kind (Schiebetür nur im westlichen Teil der Südwand), Balkon, Treppenhaus.
+- Nicht gezeigt (kein Bild, also nichts erfunden): W2 Gäste-WC und Abstellraum; W3 WC und Abstellraum.
+- Offen: Möbel stehen nicht überall wie im Plan eingezeichnet (z. B. W3 Kind: Bett/Schreibtisch). Tür Elternbad W2 ist Eiche, die übrigen Innentüren weiß. Maße nicht zentimetergenau.

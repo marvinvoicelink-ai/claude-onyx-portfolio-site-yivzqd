@@ -37,7 +37,8 @@ K = [
  ("w2-tuer", 1, W[1], "Flur", "clip", 0),
  ("w2-wohnen", 1, W[1], "Kochen · Essen · Wohnen", "w2-wohnen-plan", 1),
  ("w2c", 1, W[1], "Balkon", "clip", 1),
- ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
+ # 28.12. Raum-für-Raum-Abgleich: Schlafen W2/W3 als Standbild (dunkle Fensterrahmen wie im ganzen Haus; W2: Bett an der Nordwand wie im Plan)
+ ("w2-schlafen", 1, W[1], "Schlafen", "w2-schlafen-plan", 1),
  ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
  ("w2-kind", 1, W[1], "Kind", "w2-kind", 1),
  ("w2-bad", 1, W[1], "Bad", "w2-bad", 1),
@@ -46,10 +47,11 @@ K = [
  ("w3-trh", 2, W[2], "Treppenhaus mit Aufzug · Erdgeschoss", "treppenhaus", 1),
  # 28.12.: w3-tuer zeigte den Wohnraum offen am Flur. Plan EG: Flur 13,80 m² geschlossen, rechts Tür Schlafen, am Ende WC, Gang nach rechts zum Wohnen.
  ("w3-flur", 2, W[2], "Eingang · Flur", "w3-flur", 1),
- ("w3-lang", 2, W[2], "Wohnen · Kochen", "clip", 1),
+ # 28.12.: Nordfenster laut Plan in der westlichen Wandhälfte (vorher über dem Esstisch) -> Standbild statt Fahrt
+ ("w3-wohnen", 2, W[2], "Wohnen · Kochen", "w3-wohnen-plan", 1),
  ("w3-arbeiten", 2, W[2], "Kind", "w3-arbeiten", 1),
  ("w3b", 2, W[2], "Balkon", "clip", 1),
- ("w3-schlafen", 2, W[2], "Schlafen", "clip", 1),
+ ("w3-schlafen", 2, W[2], "Schlafen", "w3-schlafen-plan", 1),
  ("w3-bad", 2, W[2], "Bad", "w3-bad", 1),
 
  # w1-eingang (KI-Bild) am 06.12. wieder entfernt: zeigte die Treppe längs der Fassade mit offenem Vorplatz. Plan UG1: gerade Treppe, 14 Stufen x 19 cm,
@@ -157,7 +159,8 @@ ORBITS = [
     # und plangeprüftem Blick zurück (nur Innenwände/Küche/Flur laut Grundriss). (…, rund, Gruppe)
     # 28.12.: Drehansicht W2 herausgenommen – sie zeigt noch das Wandstück in der Südfront (Plan: durchgehend verglast)
     # ("w2-rund", "Wohnung 2", None, 0.0, 1, 1),
-    ("w3-rund", "Wohnung 3", None, 0.0, 1, 2),
+    # 28.12.: Drehansicht W3 herausgenommen – Nordfenster dort noch an der alten Stelle
+    # ("w3-rund", "Wohnung 3", None, 0.0, 1, 2),
     ("w1-rund", "Wohnung 1", None, 0.0, 1, 3),
     ("w4-rund", "Wohnung 4", None, 0.0, 1, 4),
     ("w5-rund", "Wohnung 5", None, 0.0, 1, 5),
