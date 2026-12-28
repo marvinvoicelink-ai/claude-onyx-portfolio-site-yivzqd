@@ -91,6 +91,11 @@ a{color:inherit}
 .rund .ki{position:absolute;right:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
 .rund .lade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 12px/1 var(--sans);color:var(--tinte-2)}
 .wahl .rundum{color:var(--gruen)}
+/* Knopf im Bild: in den Wohnungen nach links und rechts umschauen (Marvin 28.12.) */
+.umschau{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;appearance:none;-webkit-appearance:none;cursor:pointer;border-radius:999px;padding:12px 20px;font:600 14px/1 var(--sans);color:var(--tinte);display:none;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.16)}
+.umschau.da{display:flex}.umschau svg{width:18px;height:18px;stroke:var(--gruen);fill:none;stroke-width:2.2}
+.umschau:focus-visible{outline:2px solid var(--gruen);outline-offset:2px}
+@media (max-width:700px){.umschau{bottom:calc(132px + env(safe-area-inset-bottom));font-size:13.5px;padding:12px 18px}}
 .rund-zoom{position:absolute;left:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;gap:2px;border-radius:999px;padding:4px}
 .rund-zoom button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font:500 20px/1 var(--sans);color:var(--tinte)}
 .rund-zoom button:hover{background:rgba(0,0,0,.06)}.rund-zoom button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
@@ -193,10 +198,12 @@ a{color:inherit}
     frames[k.id] = { satz, bilder };
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
+  let umschauZeige = () => {};
   const ORBITS = /*ORBIT*/0/*ENDE*/;
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
+    const raeume = {};
     let akt = zustand[0], ziehe = false, x0 = 0, y0 = 0, p0 = 0, zuvor = null;
     let zoom = 1, zx = 0, zy = 0, zx0 = 0, zy0 = 0; const ZMAX = 3; // Zoom und Verschiebung (Bildmitte = 0)
     const finger = new Map(); let pinch0 = 0, zoom0 = 1;
@@ -216,6 +223,9 @@ a{color:inherit}
     // Bilder in Stufen laden: erst jedes 16., dann immer feiner – die Drehung ist sofort bedienbar und wird beim Laden flüssiger
     const ladeOrbit = (z) => {
       const s = innerWidth / innerHeight < 0.9 ? "m" : "d";
+      if (z.o.bild) { // Raum-Umschau: ein Standbild, in dem man nach links und rechts schwenkt
+        if (z.rb) return; const im = new Image(); im.decoding = "async"; im.onload = () => { if (z === akt) zeichne(); }; im.src = z.o.bild; z.rb = new Array(z.o.n).fill(im); return;
+      }
       if (z.rb && z.satz === s) return; z.satz = s;
       const N = z.o.n, rb = (z.rb = new Array(N).fill(null)), folge = [], drin = new Uint8Array(N);
       for (let st = 16; st >= 1; st >>= 1) for (let n = 0; n < N; n += st) if (!drin[n]) { drin[n] = 1; folge.push(n); }
@@ -243,6 +253,12 @@ a{color:inherit}
       }
       if (!img) { ladeHinweis.style.display = ""; return; }
       ladeHinweis.style.display = "none";
+      if (akt.o.bild) {
+        // Bild höher/breiter als das Fenster zeigen und seitlich verschieben: am Handy füllt es die Höhe, am Rechner 1,35-fach
+        const sb = Math.max(H / img.naturalHeight, 1.35 * W / img.naturalWidth) * zoom, bw = img.naturalWidth * sb, bh = img.naturalHeight * sb;
+        const myb = Math.max(0, (bh - H) / 2); zy = Math.min(Math.max(zy, -myb), myb); zx = 0;
+        rctx.drawImage(img, -(bw - W) * (akt.pos / (N - 1)), (H - bh) / 2 + zy, bw, bh); zoomAnz(); return;
+      }
       const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom, dw = img.naturalWidth * s, dh = img.naturalHeight * s;
       // Verschiebung begrenzen, damit kein Rand sichtbar wird
       const mx = Math.max(0, (dw - W) / 2), my = Math.max(0, (dh - H) / 2);
@@ -267,7 +283,10 @@ a{color:inherit}
       // beim alten Haus oder im Umbau geöffnet: mit „Heute“ beginnen, sonst mit dem fertigen Haus
       // in einer Wohnung geöffnet: mit der Drehung dieser Wohnung beginnen (Marvin 09.12.)
       const kap = KAPITEL[Math.max(zuletzt, 0)], kid = kap.id, alt = kid === "altbau" || kid === "aufbau01" || kid === "tal";
-      const z = (kap.g > 0 && zustand.find((z) => z.o.g === kap.g)) || zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "rund360")) || zustand[0];
+      // in einem Raum (Standbild einer Wohnung): genau in diesem Raum nach links und rechts schauen (Marvin 28.12.)
+      const raum = kap.g > 0 && kap.b ? (raeume[kap.id] = raeume[kap.id] || { o: { id: kap.id, n: 201, rund: 0, g: kap.g, bild: `img/r/${kap.b}.webp?v=${kap.v}` }, rb: null, satz: null, pos: 100 }) : null;
+      if (raum) raum.pos = 100;
+      const z = raum || (kap.g > 0 && zustand.find((z) => z.o.g === kap.g)) || zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "rund360")) || zustand[0];
       rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); waehle(z);
     };
     const schliesse = () => { rund.classList.remove("offen"); document.documentElement.style.overflow = ""; if (zuvor) zuvor.focus(); };
@@ -318,6 +337,12 @@ a{color:inherit}
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
     b.addEventListener("click", oeffne);
     li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);
+    // in den Wohnungen: gut sichtbarer Knopf im Bild, öffnet die Umschau dieser Wohnung
+    const um = document.createElement("button");
+    um.type = "button"; um.className = "umschau glas";
+    um.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Hier umschauen';
+    um.addEventListener("click", oeffne); document.body.appendChild(um);
+    umschauZeige = (k) => { const da = k.g > 0 && (!!k.b || ORBITS.some((o) => o.g === k.g)); um.classList.toggle("da", da); b.querySelector(".lang").textContent = da ? "Umschauen" : "3D drehen"; };
   }
 
   lade(0); lade(1);
@@ -331,10 +356,13 @@ a{color:inherit}
   // darüber und darunter dieselbe Szene stark weichgezeichnet (Marvin 04.12.: mehr von der Wohnung sehen)
   const weich = document.createElement("canvas"); weich.width = 12; weich.height = 15;
   const wctx = weich.getContext("2d");
-  function male(img, alpha, zoom = 1, fokus = 0.5) {
+  // Rundflug ums Haus: am Handy bildfüllend wie die Drehansicht (Marvin 28.12.: Haus und Aussicht, nicht zu nah)
+  const VOLL = new Set(["hausflug"]);
+  const SANFT = new Set(["aufbau01", "aufbau2"]); // Zeitraffer bei stehender Kamera: weich über den ganzen Abstand blenden
+  function male(img, alpha, zoom = 1, fokus = 0.5, voll = false) {
     const W = leinwand.width, H = leinwand.height, iw = img.naturalWidth, ih = img.naturalHeight;
     ctx.globalAlpha = alpha;
-    if (satz === "m") {
+    if (satz === "m" && !voll) {
       const A = 0.8;
       const ch = ih / zoom, cw = Math.min(iw / zoom, ch * A), sx = (iw - cw) * fokus, sy = (ih - ch) / 2;
       let fw = W, fh = W / A; if (fh > H * 0.8) { fh = H * 0.8; fw = fh * A; }
@@ -360,9 +388,15 @@ a{color:inherit}
     if (!fertig(A)) return false;
     // Standbild-Kapitel: langsame Zufahrt, im Browser berechnet
     if (KAPITEL[i].b) { male(A, alpha, (ruhig ? 1 : 1 + 0.06 * Math.min(Math.max(t, 0), 1)) * nach, KAPITEL[i].x || 0.5); return true; }
-    male(A, alpha, nach);
+    const voll = VOLL.has(KAPITEL[i].id);
+    // Gegen das Flimmern (Marvin 28.12.): Zwischen zwei Bildern nur kurz überblenden, sonst steht das scharfe Bild.
+    // Vorher lief die Überblendung über den ganzen Abstand; bei bewegter Kamera gab das pulsierende Doppelkonturen.
+    // Rundflug (1° je Bild): gar nicht überblenden, immer das nächstliegende Bild – wie in der Drehansicht.
     const B = f.bilder[b];
-    if (fertig(B) && B !== A && mix > 0.02) male(B, mix * alpha, nach);
+    if (voll) { male(mix > 0.5 && fertig(B) ? B : A, alpha, nach, 0.5, true); return true; }
+    male(A, alpha, nach);
+    const w = SANFT.has(KAPITEL[i].id) ? mix : Math.min(Math.max((mix - 0.3) / 0.4, 0), 1), m2 = w * w * (3 - 2 * w);
+    if (fertig(B) && B !== A && m2 > 0.02) male(B, m2 * alpha, nach);
     return true;
   }
 
@@ -382,7 +416,7 @@ a{color:inherit}
       { const kt = document.getElementById("ki-text"), kl = document.getElementById("ki-lang"); if (kt) { kt.textContent = k.f ? "Originalfoto" : "KI-Visualisierung"; kl.style.display = k.f ? "none" : ""; } }
       knoepfe.forEach((b, gi) => b.setAttribute("aria-current", gi === k.g ? "true" : "false"));
       lade(i - 1); lade(i); lade(i + 1); lade(i + 2);
-      zuletzt = i;
+      zuletzt = i; umschauZeige(k);
     }
     const k = KAPITEL[i], x = u - GRENZE[i];
     if (k.s && i > 0 && x < BLENDE) {

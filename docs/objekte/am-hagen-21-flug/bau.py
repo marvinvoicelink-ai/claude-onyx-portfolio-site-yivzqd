@@ -117,7 +117,10 @@ CX = {"aufbau01": 0.65, "aufbau2": 0.65}
 FOKUS = {"treppenhaus": 0.3}  # 15.12.: nach Grundriss EG liegt der Aufzug links
 # Kapitel, die echte Fotos zeigen (Hinweis „Originalfoto“ statt „KI-Visualisierung“)
 FOTO = {"tal", "altbau"}
-TEMPO = {"hausflug": 0.7, "aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
+# 28.12. gegen das Flimmern: Rundflug mit allen 360 Bildern (1° je Bild, Tempo entsprechend kleiner, Scrollweg bleibt gleich).
+# Zeitraffer: Clips stärker geglättet (tmix 13 Bilder), Bildrate bleibt 7/s. FPS: andere Bildrate je Kapitel möglich.
+FPS = {}
+TEMPO = {"hausflug": 0.235, "aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
 
 def still(bild, out):
     return STILL_N
@@ -131,7 +134,7 @@ def clip(cid, out):
     if cid in TRIM:
         a, b = TRIM[cid]; v2 = f"{S}/clips/{cid}-schnitt.mp4"
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-i", v, "-t", str(b - a), "-an", "-c:v", "libx264", "-crf", "12", v2]); v = v2
-    r = subprocess.check_output(["bash", f"{S}/frames2.sh", v, out, str(CX.get(cid, 0.5))]).decode()
+    r = subprocess.check_output(["bash", f"{S}/frames2.sh", v, out, str(CX.get(cid, 0.5)), str(FPS.get(cid, 7))]).decode()
     return len(os.listdir(f"{out}/d"))
 
 nur = None

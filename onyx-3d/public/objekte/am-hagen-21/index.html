@@ -91,6 +91,11 @@ a{color:inherit}
 .rund .ki{position:absolute;right:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
 .rund .lade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 12px/1 var(--sans);color:var(--tinte-2)}
 .wahl .rundum{color:var(--gruen)}
+/* Knopf im Bild: in den Wohnungen nach links und rechts umschauen (Marvin 28.12.) */
+.umschau{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;appearance:none;-webkit-appearance:none;cursor:pointer;border-radius:999px;padding:12px 20px;font:600 14px/1 var(--sans);color:var(--tinte);display:none;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.16)}
+.umschau.da{display:flex}.umschau svg{width:18px;height:18px;stroke:var(--gruen);fill:none;stroke-width:2.2}
+.umschau:focus-visible{outline:2px solid var(--gruen);outline-offset:2px}
+@media (max-width:700px){.umschau{bottom:calc(132px + env(safe-area-inset-bottom));font-size:13.5px;padding:12px 18px}}
 .rund-zoom{position:absolute;left:var(--rand);bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;gap:2px;border-radius:999px;padding:4px}
 .rund-zoom button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font:500 20px/1 var(--sans);color:var(--tinte)}
 .rund-zoom button:hover{background:rgba(0,0,0,.06)}.rund-zoom button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
@@ -148,7 +153,7 @@ a{color:inherit}
   /* Kapitel: id = Ordner f/<id>/{d,m}, n = Anzahl Bilder, g = Gruppe, o/u = Schild,
      s = 1: harter Ortswechsel davor (wird überblendet) */
   const GRUPPEN = [{"lang": "Haus", "kurz": "Haus"}, {"lang": "Wohnung 2", "kurz": "W2"}, {"lang": "Wohnung 3", "kurz": "W3"}, {"lang": "Wohnung 1", "kurz": "W1"}, {"lang": "Wohnung 4", "kurz": "W4"}, {"lang": "Wohnung 5", "kurz": "W5"}];
-  const KAPITEL = [{"id": "tal", "n": 22, "g": 0, "o": "Am Hagen 21 · Gevelsberg", "u": "Originalfoto vom Grundstück", "s": 0, "b": "tal-original", "f": 1, "v": "7598cff8"}, {"id": "altbau", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Bestand heute · Originalfoto", "s": 1, "b": "altbau", "h": 1, "f": 1, "v": "0f4b68ad"}, {"id": "aufbau01", "n": 71, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.8, "v": "42fb6541"}, {"id": "aufbau2", "n": 21, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.6, "v": "400eb03c"}, {"id": "hausflug", "n": 121, "g": 0, "o": "Am Hagen 21", "u": "Einmal ums Haus", "s": 1, "t": 0.7, "v": "ff168a75"}, {"id": "haus-sued", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Südseite · Garagen und Stellplätze", "s": 1, "b": "aussen-sued", "v": "468bed9c"}, {"id": "haus-ost", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Ostseite · Eingang und Aufzug", "s": 1, "b": "aussen-ost", "v": "580ad59f"}, {"id": "haus-nord", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Nordseite · Straße", "s": 1, "b": "aussen-nord", "v": "cdbd9e94"}, {"id": "haus-west", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Westseite · Terrassen", "s": 1, "b": "aussen-west", "v": "99d58069"}, {"id": "x5", "n": 15, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Eingang", "s": 0, "t": 1.1, "v": "7769f73b"}, {"id": "w2-windfang", "n": 39, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Windfang · Tür zum Flur", "s": 1, "v": "75a37774"}, {"id": "w2-tuer", "n": 19, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Flur", "s": 0, "t": 1.2, "v": "a2c9866a"}, {"id": "w2-wohnen", "n": 56, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Kochen · Essen · Wohnen", "s": 1, "v": "0e796b03"}, {"id": "w2c", "n": 46, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Balkon", "s": 1, "v": "6587b00a"}, {"id": "w2-schlafen", "n": 46, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Schlafen", "s": 1, "v": "e1309a32"}, {"id": "w2-elternbad", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Elternbad", "s": 1, "b": "w2-elternbad", "v": "e7d6efbb"}, {"id": "w2-kind", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Kind", "s": 1, "b": "w2-kind", "v": "90e3f940"}, {"id": "w2-bad", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Bad", "s": 1, "b": "w2-bad", "v": "7756fd04"}, {"id": "w3-trh", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Treppenhaus mit Aufzug · Erdgeschoss", "s": 1, "b": "treppenhaus", "x": 0.3, "v": "7a7ace0f"}, {"id": "w3-flur", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Eingang · Flur", "s": 1, "v": "91cf3c5b"}, {"id": "w3-wohnen", "n": 56, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Wohnen · Kochen", "s": 1, "v": "d833dab0"}, {"id": "w3-arbeiten", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Kind", "s": 1, "b": "w3-arbeiten", "h": 1, "v": "e51bcecf"}, {"id": "w3b", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Balkon", "s": 1, "v": "d66503fa"}, {"id": "w3-schlafen", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Schlafen", "s": 1, "v": "eebdef38"}, {"id": "w3-bad", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Bad", "s": 1, "b": "w3-bad", "v": "f1e3903f"}, {"id": "w1-tuer", "n": 28, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Eingang · Flur", "s": 1, "t": 1.3, "v": "5da8a8ba"}, {"id": "w1-wohnen", "n": 56, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kochen · Essen · Wohnen", "s": 1, "v": "57fdcde3"}, {"id": "w1d", "n": 46, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Terrasse", "s": 1, "v": "8d1b826f"}, {"id": "w1-schlafen", "n": 46, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Schlafen", "s": 1, "v": "648e88ae"}, {"id": "w1-elternbad", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Elternbad", "s": 1, "b": "w1-elternbad", "v": "a2e37794"}, {"id": "w1-kind1", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kind 1", "s": 1, "b": "w1-kind1", "v": "3a744215"}, {"id": "w1-kind2", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kind 2", "s": 1, "b": "w1-kind2", "v": "98a490fa"}, {"id": "w1-bad", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Bad", "s": 1, "b": "w1-bad", "v": "f47e9b78"}, {"id": "ost-eingang", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Eingang Obergeschosse · Aufzug", "s": 1, "b": "ost-eingang", "v": "bcbc1c66"}, {"id": "w4-tuer", "n": 35, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Wohnen · Essen", "s": 1, "t": 1.3, "v": "cefeb12b"}, {"id": "w4c", "n": 46, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Balkon", "s": 1, "v": "efc4c60e"}, {"id": "w4-schlafen", "n": 46, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Schlafen", "s": 1, "v": "15832f29"}, {"id": "w4-elternbad", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Elternbad", "s": 1, "b": "w4-elternbad", "v": "ab9d5fa0"}, {"id": "w4-kind1", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 1", "s": 1, "b": "w4-kind1", "v": "a4f18dc6"}, {"id": "w4-kind2", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 2", "s": 1, "b": "w4-kind2", "v": "8b598a19"}, {"id": "w4-kind3", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 3", "s": 1, "b": "w4-kind3", "v": "5daf6fe8"}, {"id": "w4-arbeiten", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Arbeiten", "s": 1, "b": "w4-arbeiten", "v": "8e9b71a4"}, {"id": "w4-bad", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Bad", "s": 1, "b": "w4-bad", "v": "b3b15366"}, {"id": "w5-tuer", "n": 23, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Wohnen · Essen · Kochen", "s": 1, "t": 1.3, "v": "3cb69d05"}, {"id": "w5-schlafen", "n": 46, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Schlafen", "s": 1, "v": "5aa3be9a"}, {"id": "w5-elternbad", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Elternbad", "s": 1, "b": "w5-elternbad", "v": "296eeb41"}, {"id": "w5-kind1", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Kind 1", "s": 1, "b": "w5-kind1", "v": "bde4fcdd"}, {"id": "w5-kind2", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Kind 2", "s": 1, "b": "w5-kind2", "v": "84bb7e96"}, {"id": "w5-arbeiten", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Arbeiten", "s": 1, "b": "w5-arbeiten", "v": "bc7d01dc"}, {"id": "w5-bad", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Bad", "s": 1, "b": "w5-bad", "v": "7b4c456a"}, {"id": "w5c", "n": 46, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Dachterrasse", "s": 1, "v": "923015a6"}, {"id": "w5-ausflug", "n": 56, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Blick übers Tal", "s": 0, "t": 1.6, "v": "7b510f7f"}];
+  const KAPITEL = [{"id": "tal", "n": 22, "g": 0, "o": "Am Hagen 21 · Gevelsberg", "u": "Originalfoto vom Grundstück", "s": 0, "b": "tal-original", "f": 1, "v": "7598cff8"}, {"id": "altbau", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Bestand heute · Originalfoto", "s": 1, "b": "altbau", "h": 1, "f": 1, "v": "0f4b68ad"}, {"id": "aufbau01", "n": 71, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.8, "v": "b6da3916"}, {"id": "aufbau2", "n": 21, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.6, "v": "f3703b9d"}, {"id": "hausflug", "n": 361, "g": 0, "o": "Am Hagen 21", "u": "Einmal ums Haus", "s": 1, "t": 0.235, "v": "b912b8e7"}, {"id": "haus-sued", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Südseite · Garagen und Stellplätze", "s": 1, "b": "aussen-sued", "v": "468bed9c"}, {"id": "haus-ost", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Ostseite · Eingang und Aufzug", "s": 1, "b": "aussen-ost", "v": "580ad59f"}, {"id": "haus-nord", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Nordseite · Straße", "s": 1, "b": "aussen-nord", "v": "cdbd9e94"}, {"id": "haus-west", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Westseite · Terrassen", "s": 1, "b": "aussen-west", "v": "99d58069"}, {"id": "x5", "n": 15, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Eingang", "s": 0, "t": 1.1, "v": "7769f73b"}, {"id": "w2-windfang", "n": 39, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Windfang · Tür zum Flur", "s": 1, "v": "75a37774"}, {"id": "w2-tuer", "n": 19, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Flur", "s": 0, "t": 1.2, "v": "a2c9866a"}, {"id": "w2-wohnen", "n": 56, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Kochen · Essen · Wohnen", "s": 1, "v": "0e796b03"}, {"id": "w2c", "n": 46, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Balkon", "s": 1, "v": "6587b00a"}, {"id": "w2-schlafen", "n": 46, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Schlafen", "s": 1, "v": "e1309a32"}, {"id": "w2-elternbad", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Elternbad", "s": 1, "b": "w2-elternbad", "v": "e7d6efbb"}, {"id": "w2-kind", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Kind", "s": 1, "b": "w2-kind", "v": "90e3f940"}, {"id": "w2-bad", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Bad", "s": 1, "b": "w2-bad", "v": "7756fd04"}, {"id": "w3-trh", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Treppenhaus mit Aufzug · Erdgeschoss", "s": 1, "b": "treppenhaus", "x": 0.3, "v": "7a7ace0f"}, {"id": "w3-flur", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Eingang · Flur", "s": 1, "v": "91cf3c5b"}, {"id": "w3-wohnen", "n": 56, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Wohnen · Kochen", "s": 1, "v": "d833dab0"}, {"id": "w3-arbeiten", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Kind", "s": 1, "b": "w3-arbeiten", "h": 1, "v": "e51bcecf"}, {"id": "w3b", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Balkon", "s": 1, "v": "d66503fa"}, {"id": "w3-schlafen", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Schlafen", "s": 1, "v": "eebdef38"}, {"id": "w3-bad", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Bad", "s": 1, "b": "w3-bad", "v": "f1e3903f"}, {"id": "w1-tuer", "n": 28, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Eingang · Flur", "s": 1, "t": 1.3, "v": "5da8a8ba"}, {"id": "w1-wohnen", "n": 56, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kochen · Essen · Wohnen", "s": 1, "v": "57fdcde3"}, {"id": "w1d", "n": 46, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Terrasse", "s": 1, "v": "8d1b826f"}, {"id": "w1-schlafen", "n": 46, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Schlafen", "s": 1, "v": "648e88ae"}, {"id": "w1-elternbad", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Elternbad", "s": 1, "b": "w1-elternbad", "v": "a2e37794"}, {"id": "w1-kind1", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kind 1", "s": 1, "b": "w1-kind1", "v": "3a744215"}, {"id": "w1-kind2", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kind 2", "s": 1, "b": "w1-kind2", "v": "98a490fa"}, {"id": "w1-bad", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Bad", "s": 1, "b": "w1-bad", "v": "f47e9b78"}, {"id": "ost-eingang", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Eingang Obergeschosse · Aufzug", "s": 1, "b": "ost-eingang", "v": "bcbc1c66"}, {"id": "w4-tuer", "n": 35, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Wohnen · Essen", "s": 1, "t": 1.3, "v": "cefeb12b"}, {"id": "w4c", "n": 46, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Balkon", "s": 1, "v": "efc4c60e"}, {"id": "w4-schlafen", "n": 46, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Schlafen", "s": 1, "v": "15832f29"}, {"id": "w4-elternbad", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Elternbad", "s": 1, "b": "w4-elternbad", "v": "ab9d5fa0"}, {"id": "w4-kind1", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 1", "s": 1, "b": "w4-kind1", "v": "a4f18dc6"}, {"id": "w4-kind2", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 2", "s": 1, "b": "w4-kind2", "v": "8b598a19"}, {"id": "w4-kind3", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 3", "s": 1, "b": "w4-kind3", "v": "5daf6fe8"}, {"id": "w4-arbeiten", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Arbeiten", "s": 1, "b": "w4-arbeiten", "v": "8e9b71a4"}, {"id": "w4-bad", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Bad", "s": 1, "b": "w4-bad", "v": "b3b15366"}, {"id": "w5-tuer", "n": 23, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Wohnen · Essen · Kochen", "s": 1, "t": 1.3, "v": "3cb69d05"}, {"id": "w5-schlafen", "n": 46, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Schlafen", "s": 1, "v": "5aa3be9a"}, {"id": "w5-elternbad", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Elternbad", "s": 1, "b": "w5-elternbad", "v": "296eeb41"}, {"id": "w5-kind1", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Kind 1", "s": 1, "b": "w5-kind1", "v": "bde4fcdd"}, {"id": "w5-kind2", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Kind 2", "s": 1, "b": "w5-kind2", "v": "84bb7e96"}, {"id": "w5-arbeiten", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Arbeiten", "s": 1, "b": "w5-arbeiten", "v": "bc7d01dc"}, {"id": "w5-bad", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Bad", "s": 1, "b": "w5-bad", "v": "7b4c456a"}, {"id": "w5c", "n": 46, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Dachterrasse", "s": 1, "v": "923015a6"}, {"id": "w5-ausflug", "n": 56, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Blick übers Tal", "s": 0, "t": 1.6, "v": "7b510f7f"}];
 
   const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const N = KAPITEL.length;
@@ -193,10 +198,12 @@ a{color:inherit}
     frames[k.id] = { satz, bilder };
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
+  let umschauZeige = () => {};
   const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 360, "v": "4d6cfa1f", "start": 0.0, "rund": 1, "g": 0}, {"id": "w2-blick", "label": "Wohnung 2", "n": 61, "v": "1c02627a", "start": 0.5, "rund": 0, "g": 1}, {"id": "w3-blick", "label": "Wohnung 3", "n": 61, "v": "74a78640", "start": 0.5, "rund": 0, "g": 2}, {"id": "w1-blick", "label": "Wohnung 1", "n": 61, "v": "4ed7a3bf", "start": 0.5, "rund": 0, "g": 3}, {"id": "w4-rund", "label": "Wohnung 4", "n": 203, "v": "ed42b719", "start": 0.0, "rund": 1, "g": 4}, {"id": "w5-rund", "label": "Wohnung 5", "n": 203, "v": "1214d301", "start": 0.0, "rund": 1, "g": 5}];
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
+    const raeume = {};
     let akt = zustand[0], ziehe = false, x0 = 0, y0 = 0, p0 = 0, zuvor = null;
     let zoom = 1, zx = 0, zy = 0, zx0 = 0, zy0 = 0; const ZMAX = 3; // Zoom und Verschiebung (Bildmitte = 0)
     const finger = new Map(); let pinch0 = 0, zoom0 = 1;
@@ -216,6 +223,9 @@ a{color:inherit}
     // Bilder in Stufen laden: erst jedes 16., dann immer feiner – die Drehung ist sofort bedienbar und wird beim Laden flüssiger
     const ladeOrbit = (z) => {
       const s = innerWidth / innerHeight < 0.9 ? "m" : "d";
+      if (z.o.bild) { // Raum-Umschau: ein Standbild, in dem man nach links und rechts schwenkt
+        if (z.rb) return; const im = new Image(); im.decoding = "async"; im.onload = () => { if (z === akt) zeichne(); }; im.src = z.o.bild; z.rb = new Array(z.o.n).fill(im); return;
+      }
       if (z.rb && z.satz === s) return; z.satz = s;
       const N = z.o.n, rb = (z.rb = new Array(N).fill(null)), folge = [], drin = new Uint8Array(N);
       for (let st = 16; st >= 1; st >>= 1) for (let n = 0; n < N; n += st) if (!drin[n]) { drin[n] = 1; folge.push(n); }
@@ -243,6 +253,12 @@ a{color:inherit}
       }
       if (!img) { ladeHinweis.style.display = ""; return; }
       ladeHinweis.style.display = "none";
+      if (akt.o.bild) {
+        // Bild höher/breiter als das Fenster zeigen und seitlich verschieben: am Handy füllt es die Höhe, am Rechner 1,35-fach
+        const sb = Math.max(H / img.naturalHeight, 1.35 * W / img.naturalWidth) * zoom, bw = img.naturalWidth * sb, bh = img.naturalHeight * sb;
+        const myb = Math.max(0, (bh - H) / 2); zy = Math.min(Math.max(zy, -myb), myb); zx = 0;
+        rctx.drawImage(img, -(bw - W) * (akt.pos / (N - 1)), (H - bh) / 2 + zy, bw, bh); zoomAnz(); return;
+      }
       const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom, dw = img.naturalWidth * s, dh = img.naturalHeight * s;
       // Verschiebung begrenzen, damit kein Rand sichtbar wird
       const mx = Math.max(0, (dw - W) / 2), my = Math.max(0, (dh - H) / 2);
@@ -267,7 +283,10 @@ a{color:inherit}
       // beim alten Haus oder im Umbau geöffnet: mit „Heute“ beginnen, sonst mit dem fertigen Haus
       // in einer Wohnung geöffnet: mit der Drehung dieser Wohnung beginnen (Marvin 09.12.)
       const kap = KAPITEL[Math.max(zuletzt, 0)], kid = kap.id, alt = kid === "altbau" || kid === "aufbau01" || kid === "tal";
-      const z = (kap.g > 0 && zustand.find((z) => z.o.g === kap.g)) || zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "rund360")) || zustand[0];
+      // in einem Raum (Standbild einer Wohnung): genau in diesem Raum nach links und rechts schauen (Marvin 28.12.)
+      const raum = kap.g > 0 && kap.b ? (raeume[kap.id] = raeume[kap.id] || { o: { id: kap.id, n: 201, rund: 0, g: kap.g, bild: `img/r/${kap.b}.webp?v=${kap.v}` }, rb: null, satz: null, pos: 100 }) : null;
+      if (raum) raum.pos = 100;
+      const z = raum || (kap.g > 0 && zustand.find((z) => z.o.g === kap.g)) || zustand.find((z) => z.o.id === (alt ? "orbit-alt" : "rund360")) || zustand[0];
       rund.classList.add("offen"); document.documentElement.style.overflow = "hidden"; tipp.style.opacity = 1; rund.focus(); waehle(z);
     };
     const schliesse = () => { rund.classList.remove("offen"); document.documentElement.style.overflow = ""; if (zuvor) zuvor.focus(); };
@@ -318,6 +337,12 @@ a{color:inherit}
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
     b.addEventListener("click", oeffne);
     li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);
+    // in den Wohnungen: gut sichtbarer Knopf im Bild, öffnet die Umschau dieser Wohnung
+    const um = document.createElement("button");
+    um.type = "button"; um.className = "umschau glas";
+    um.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Hier umschauen';
+    um.addEventListener("click", oeffne); document.body.appendChild(um);
+    umschauZeige = (k) => { const da = k.g > 0 && (!!k.b || ORBITS.some((o) => o.g === k.g)); um.classList.toggle("da", da); b.querySelector(".lang").textContent = da ? "Umschauen" : "3D drehen"; };
   }
 
   lade(0); lade(1);
@@ -331,10 +356,13 @@ a{color:inherit}
   // darüber und darunter dieselbe Szene stark weichgezeichnet (Marvin 04.12.: mehr von der Wohnung sehen)
   const weich = document.createElement("canvas"); weich.width = 12; weich.height = 15;
   const wctx = weich.getContext("2d");
-  function male(img, alpha, zoom = 1, fokus = 0.5) {
+  // Rundflug ums Haus: am Handy bildfüllend wie die Drehansicht (Marvin 28.12.: Haus und Aussicht, nicht zu nah)
+  const VOLL = new Set(["hausflug"]);
+  const SANFT = new Set(["aufbau01", "aufbau2"]); // Zeitraffer bei stehender Kamera: weich über den ganzen Abstand blenden
+  function male(img, alpha, zoom = 1, fokus = 0.5, voll = false) {
     const W = leinwand.width, H = leinwand.height, iw = img.naturalWidth, ih = img.naturalHeight;
     ctx.globalAlpha = alpha;
-    if (satz === "m") {
+    if (satz === "m" && !voll) {
       const A = 0.8;
       const ch = ih / zoom, cw = Math.min(iw / zoom, ch * A), sx = (iw - cw) * fokus, sy = (ih - ch) / 2;
       let fw = W, fh = W / A; if (fh > H * 0.8) { fh = H * 0.8; fw = fh * A; }
@@ -360,9 +388,15 @@ a{color:inherit}
     if (!fertig(A)) return false;
     // Standbild-Kapitel: langsame Zufahrt, im Browser berechnet
     if (KAPITEL[i].b) { male(A, alpha, (ruhig ? 1 : 1 + 0.06 * Math.min(Math.max(t, 0), 1)) * nach, KAPITEL[i].x || 0.5); return true; }
-    male(A, alpha, nach);
+    const voll = VOLL.has(KAPITEL[i].id);
+    // Gegen das Flimmern (Marvin 28.12.): Zwischen zwei Bildern nur kurz überblenden, sonst steht das scharfe Bild.
+    // Vorher lief die Überblendung über den ganzen Abstand; bei bewegter Kamera gab das pulsierende Doppelkonturen.
+    // Rundflug (1° je Bild): gar nicht überblenden, immer das nächstliegende Bild – wie in der Drehansicht.
     const B = f.bilder[b];
-    if (fertig(B) && B !== A && mix > 0.02) male(B, mix * alpha, nach);
+    if (voll) { male(mix > 0.5 && fertig(B) ? B : A, alpha, nach, 0.5, true); return true; }
+    male(A, alpha, nach);
+    const w = SANFT.has(KAPITEL[i].id) ? mix : Math.min(Math.max((mix - 0.3) / 0.4, 0), 1), m2 = w * w * (3 - 2 * w);
+    if (fertig(B) && B !== A && m2 > 0.02) male(B, m2 * alpha, nach);
     return true;
   }
 
@@ -382,7 +416,7 @@ a{color:inherit}
       { const kt = document.getElementById("ki-text"), kl = document.getElementById("ki-lang"); if (kt) { kt.textContent = k.f ? "Originalfoto" : "KI-Visualisierung"; kl.style.display = k.f ? "none" : ""; } }
       knoepfe.forEach((b, gi) => b.setAttribute("aria-current", gi === k.g ? "true" : "false"));
       lade(i - 1); lade(i); lade(i + 1); lade(i + 2);
-      zuletzt = i;
+      zuletzt = i; umschauZeige(k);
     }
     const k = KAPITEL[i], x = u - GRENZE[i];
     if (k.s && i > 0 && x < BLENDE) {
