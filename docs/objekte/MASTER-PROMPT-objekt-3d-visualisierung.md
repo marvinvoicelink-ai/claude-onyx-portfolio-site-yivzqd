@@ -174,3 +174,19 @@ Modellansicht als Referenz verrutschen Kanten, in Fahrten wandern Wände leicht 
 Clip per Kontaktbogen prüfen. Wo es exakt sein muss (Draufsicht, Grundriss-Kapitel), zeigt die Seite das Modell, nicht die KI.
 Mehraufwand: rund ein halber bis ganzer Arbeitstag pro Objekt für das Modell, dafür deutlich weniger Korrekturrunden
 (Am Hagen 21: ~1.500 Cr Korrekturen, fast alle wegen falsch platzierter Bauteile).
+
+## Vormerkung für künftige Objekte: Rundgang mit Standpunkten, im Scrollen (Marvin, 28.12.2026)
+Noch nicht gebaut. Erst an einem Objekt als Demo bauen, dann bewerben (siehe CLAUDE.md: freies Herumlaufen erst mit Demo).
+
+Ziel: Der Käufer geht durch die Wohnung und kann sich an jeder Stelle komplett umschauen, ohne dass die KI Wände erfindet. Scrollen bleibt die Hauptbedienung, es ist eine Seite und nicht Flug plus getrennte Drehansicht.
+
+Aufbau:
+1. Jede Wohnung als einfaches Modell direkt aus dem Grundriss bauen (Wände, Türen, Fenster, Raumhöhen). Dann stehen die Wände zwangsläufig wie im Plan. Draufsicht des Modells über den Originalgrundriss legen und prüfen, bevor irgendein Bild entsteht.
+2. Auf dem Grundriss einen Laufweg mit Standpunkten festlegen (Eingang, Flur, je Raum ein bis zwei Punkte, Balkon).
+3. Je Standpunkt ein Rundumbild (360°) aus dem Modell. Die KI macht nur Oberflächen, Möbel und Licht; die Geometrie kommt aus dem Modell. Jedes Rundumbild gegen den Plan prüfen.
+4. Seite: Scrollen bewegt den Käufer auf dem Laufweg von Standpunkt zu Standpunkt, ein Punkt wandert auf dem kleinen Grundriss mit. An jedem Standpunkt rastet das Scrollen kurz ein. Waagerecht ziehen dreht den Blick, senkrecht wischen oder scrollen geht weiter. Antippen eines Punkts auf dem Grundriss springt dorthin.
+5. Blickrichtung beim Ankommen zeigt in Laufrichtung, damit auch reines Scrollen ohne Ziehen einen sinnvollen Rundgang ergibt.
+
+Grenzen, ehrlich sagen: Zwischen zwei Standpunkten wird überblendet oder kurz gefahren, das ist kein freies Herumlaufen. Jeder Standpunkt kostet ein Rundumbild und eine Planprüfung. Aussicht aus den Fenstern weiter nur nach echten Fotos.
+
+Erfahrung aus Am Hagen 21, die dazu geführt hat: Freie KI-Fahrten von Raum zu Raum erfinden Wände und Türen; ein Schwenk im Standbild zeigt nie die Wand hinter der Kamera; nachträgliche Änderungen außen gehen nur sauber über das Gerüst, nicht durch Einzeichnen in fertige Bilder.
