@@ -335,3 +335,10 @@ Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Um
 - Versuch 2 (Higgsfield seedance_2_6_flash, video_edit, Job afc53bb3): Die KI hat den Platzhalter in vielen Bildern ignoriert und anderes verändert (Auto beim Aufzug fehlt). Nicht verwendbar.
 - Richtiger Weg: wie am 27.12. die Aufzugseite – Gerüst an der Westecke ergänzen, beide Runden neu erzeugen und nur die Zone einsetzen. Das Gerüst liegt im Chat, der die Drehansicht gebaut hat.
 - Maße für das Gerüst (örtliches System: Ursprung = Südende der weißen Stufenwand am Boden, x entlang der Fassade des Westflügels nach Ost, y nach Nord, z hoch; Hof = 0): Stellplatz x −2,75…−0,10, y −0,8…4,2; Zufahrtsfläche davor bis zum Weg (y −4,4); Treppe x 0,42…1,72, y ab 0,15, 19 Stufen 15,3 × 28 cm; Pfosten der Terrasse bei x 2,09, y −0,61. Skripte und Rahmen: `docs/objekte/am-hagen-21-flug/stellplatz-west/`.
+
+## 28.12.2026 nachts: Außenstellplatz West als Standbild im Kapitel „Südseite“ (Marvin)
+- Marvin: „Lass den Stellplatz einfach aus der Drehansicht. Hauptsache, man kann ihn sehen. Irgendwo.“ – „Spiegel einfach den rechten Stellplatz genauso auf den linken.“ Fassung von Marvin freigegeben („lass es so“, „Gut“).
+- Kapitel `haus-sued` zeigt jetzt `img/r/aussen-sued-stell.webp`: Südansicht mit Außenstellplatz West (Pflaster, weiße Stützmauer außen, Auto) und der Außentreppe zwischen Stellplatz und Terrassenpfosten, wie Plan 4001 und Ansicht Süd. Am Handy liegt der Ausschnitt links (`FOKUS` 0,01), damit Stellplatz und Treppe zu sehen sind.
+- Weg: Bild 352 der Drehansicht, Lage von Stellplatz, Mauer und Treppe aus der rekonstruierten Kamerabahn eingezeichnet, dann als Einzelbild nachgezeichnet (Higgsfield gpt_image_2_5, Job 65443a6d; zweite Fassung e82390a1 nicht verwendet). Außerhalb der Ecke nur Kantenunterschiede zur Vorlage, keine Änderung am Baukörper.
+- Geschätzt, nicht vermessen: Höhe und Verlauf der Stützmauer, sichtbare Stufenzahl der Treppe, Auto.
+- Bewusst unterschiedlich: Drehansicht „Haus fertig“ und Kapitel „Einmal ums Haus“ zeigen an der Westecke weiter Wiese ohne Stellplatz und Treppe. Das alte Bild `aussen-sued.webp` liegt weiter in `img/r`.

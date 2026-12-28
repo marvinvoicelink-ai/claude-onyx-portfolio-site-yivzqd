@@ -25,7 +25,10 @@ K = [
  # 28.12. Marvin: „einmal komplett ums Haus fliegen“. Der Flug besteht aus jedem dritten Bild der freigegebenen Drehansicht (f/rund360,
  # Start und Ende Süd, über Ost, Nord, West). Keine KI, keine Credits. Die Bilder liegen fertig in f/hausflug (FERTIG_KAP).
  ("hausflug", 0, "Am Hagen 21", "Einmal ums Haus", "clip", 1),
- ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "aussen-sued", 1),
+ # 28.12. nachts (Marvin: Stellplatz links nicht in die Drehansicht, „Hauptsache, man kann ihn sehen. Irgendwo.“):
+ # Südbild mit Außenstellplatz West und Außentreppe laut Plan 4001 / Ansicht Süd. Grundlage: Bild 352 der Drehansicht, Lage aus der
+ # rekonstruierten Kamerabahn eingezeichnet, dann als Einzelbild nachgezeichnet (gpt_image_2_5, Job 65443a6d). Vorher: "aussen-sued".
+ ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "aussen-sued-stell", 1),
  ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "aussen-ost", 1),
  # 28.12. Marvin: Aufzugseite stimmt in der Drehansicht (Freigabe 27.12.: Aufzugstür, Treppe, Stellplatz mit Stützmauer). Das Standbild Ost zeigt
  # das noch anders -> herausgenommen („lieber weniger zeigen, nichts erfinden“). Die Ostseite zeigt nur noch die Drehansicht.
@@ -114,7 +117,7 @@ TRIM = {"x5": (0, 2.2), "aufbau2": (0, 3.0), "w4-tuer": (0.9, 5.96), "w1-tuer": 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
 # Handy-Ausschnitt bei Standbildern: 0 = links, 0.5 = Mitte, 1 = rechts (Marvin 10.12.: im Treppenhaus Aufzug rechts sichtbar)
-FOKUS = {"treppenhaus": 0.3}  # 15.12.: nach Grundriss EG liegt der Aufzug links
+FOKUS = {"aussen-sued-stell": 0.01, "treppenhaus": 0.3}  # 15.12.: nach Grundriss EG liegt der Aufzug links
 # Kapitel, die echte Fotos zeigen (Hinweis „Originalfoto“ statt „KI-Visualisierung“)
 FOTO = {"tal", "altbau"}
 # 28.12. gegen das Flimmern: Rundflug mit allen 360 Bildern (1° je Bild, Tempo entsprechend kleiner, Scrollweg bleibt gleich).
