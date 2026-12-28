@@ -22,6 +22,9 @@ K = [
  # stattdessen die vier plangeprüften Seitenansichten als Standbilder.
  # 28.12. Marvin: „Es soll keine Abweichungen geben.“ Die vier Außen-Standbilder sind jetzt Einzelbilder der freigegebenen Drehansicht
  # (f/rund360/d 0001 Süd, 0091 Ost, 0181 Nord, 0271 West) -> Standbilder und Drehansicht zeigen dasselbe Haus. Nichts neu erzeugt.
+ # 28.12. Marvin: „einmal komplett ums Haus fliegen“. Der Flug besteht aus jedem dritten Bild der freigegebenen Drehansicht (f/rund360,
+ # Start und Ende Süd, über Ost, Nord, West). Keine KI, keine Credits. Die Bilder liegen fertig in f/hausflug (FERTIG_KAP).
+ ("hausflug", 0, "Am Hagen 21", "Einmal ums Haus", "clip", 1),
  ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "aussen-sued", 1),
  ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "aussen-ost", 1),
  # 28.12. Marvin: Aufzugseite stimmt in der Drehansicht (Freigabe 27.12.: Aufzugstür, Treppe, Stellplatz mit Stützmauer). Das Standbild Ost zeigt
@@ -114,12 +117,15 @@ CX = {"aufbau01": 0.65, "aufbau2": 0.65}
 FOKUS = {"treppenhaus": 0.3}  # 15.12.: nach Grundriss EG liegt der Aufzug links
 # Kapitel, die echte Fotos zeigen (Hinweis „Originalfoto“ statt „KI-Visualisierung“)
 FOTO = {"tal", "altbau"}
-TEMPO = {"aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
+TEMPO = {"hausflug": 0.7, "aufbau01": 0.8, "aufbau2": 0.6, "w5-lang": 1.3, "drohne-b": 1.6, "rundflug": 1.1, "x3": 1.6, "x4": 1.2, "x5": 1.1, "w1-tuer": 1.3, "w2-tuer": 1.2, "w3-tuer": 1.3, "w4-tuer": 1.3, "w5-tuer": 1.3, "w5-ausflug": 1.6}
 
 def still(bild, out):
     return STILL_N
 
+FERTIG_KAP = {"hausflug"}  # Kapitel, deren Bildfolgen fertig angeliefert werden
+
 def clip(cid, out):
+    if cid in FERTIG_KAP: return len(os.listdir(f"{out}/d")) if os.path.isdir(f"{out}/d") else 0
     v = f"{S}/clips/{cid}.mp4"
     if not os.path.exists(v): return 0
     if cid in TRIM:
@@ -176,10 +182,15 @@ ORBITS = [
     # ("w3-rund", "Wohnung 3", None, 0.0, 1, 2),
     # 28.12.: Drehansicht W1 herausgenommen – zeigt noch den alten Wohnbereich
     # ("w1-rund", "Wohnung 1", None, 0.0, 1, 3),
+    # 28.12. Marvin: in den Wohnungen nach rechts und links umschauen. W1–W3: Blick schwenkt im plangeprüften Weitwinkelbild des
+    # Wohnbereichs (61 Ausschnitte von links nach rechts, Start Mitte). Keine KI, keine Credits, zeigt nur, was im geprüften Bild ist.
+    ("w2-blick", "Wohnung 2", None, 0.5, 0, 1),
+    ("w3-blick", "Wohnung 3", None, 0.5, 0, 2),
+    ("w1-blick", "Wohnung 1", None, 0.5, 0, 3),
     ("w4-rund", "Wohnung 4", None, 0.0, 1, 4),
     ("w5-rund", "Wohnung 5", None, 0.0, 1, 5),
 ]
-FERTIG = {"rund360"}  # Bildfolgen, die fertig angeliefert werden (nicht aus clips/<id>.mp4)
+FERTIG = {"rund360", "w1-blick", "w2-blick", "w3-blick"}  # Bildfolgen, die fertig angeliefert werden (nicht aus clips/<id>.mp4)
 orbits = []
 for eintrag in ORBITS:
     oid, label, schnitt, start = eintrag[:4]; rund = eintrag[4] if len(eintrag) > 4 else 0; grp = eintrag[5] if len(eintrag) > 5 else 0
