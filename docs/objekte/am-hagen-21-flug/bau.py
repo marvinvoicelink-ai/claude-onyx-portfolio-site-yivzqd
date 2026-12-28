@@ -19,7 +19,9 @@ K = [
  # 15.12. Marvin: „Lass den Rundflug lieber weg, bevor du etwas erfindest.“ Rundflug und Anflug (KI-Zwischenbilder) entfernt;
  # stattdessen die vier plangeprüften Seitenansichten als Standbilder.
  ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "haus-sued", 1),
- ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "haus-ost", 1),
+ # 28.12. Marvin: Aufzugseite stimmt in der Drehansicht (Freigabe 27.12.: Aufzugstür, Treppe, Stellplatz mit Stützmauer). Das Standbild Ost zeigt
+ # das noch anders -> herausgenommen („lieber weniger zeigen, nichts erfinden“). Die Ostseite zeigt nur noch die Drehansicht.
+ # ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "haus-ost", 1),
  ("haus-nord", 0, "Am Hagen 21", "Nordseite · Straße", "haus-nord", 1),
  ("haus-west", 0, "Am Hagen 21", "Westseite · Terrassen", "haus-west", 1),
  # 15.12. Gesamtprüfung: x3 (Anflug Nord) entfernt – zeigte Fenster und ein Auto, die es im Plan nicht gibt. x4 beginnt nah am Eingang.

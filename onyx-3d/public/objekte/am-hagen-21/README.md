@@ -301,3 +301,7 @@ Regel: Jede Fahrt startet auf einem plangeprüften Bild und zeigt nur, was dort 
 - Schlafen: erfundener offener Durchgang zur Ankleide entfernt (Ankleide hat laut Plan eine eigene Tür vom Gang). Elternbad: Doppelwaschtisch und WC an der Südwand, Dusche am Ostende vor dem Fenster. Bad: Dusche hinten links, Fenster in der rechten Wandhälfte.
 **Ohne Befund:** W1 Flur, Kind 1, Kind 2; W4 Wohnen/Essen, Elternbad, Arbeiten, Kind 1–3; W5 Wohnen/Essen, Kind 1, Kind 2, Arbeiten; Drehansichten W4 und W5.
 **Offen:** W1 Flur: Durchgang zum Kochen ohne Türblatt (Plan: Tür 88,5). Terrasse W1 und Balkon W4: runde Stützen, Plan zeigt quadratische; W1 zwei statt einer. Möbel stehen in den Kinderzimmern nicht überall wie eingezeichnet. Nicht gezeigt: Ankleiden, Abstellräume, Gäste-WCs, Speisekammern.
+
+### 28.12. spät – Außen: Standbild Ost herausgenommen
+Marvin: Die Aufzugseite der Drehansicht (Aufzugstür, Treppe, Stellplatz – Freigabe 27.12.) stimmt. Das Standbild `haus-ost` zeigte diese Seite noch nach dem Stand vom 17.12. (ohne Aufzugstür, andere Treppe) und widersprach damit der Drehansicht. Marvin: „Zeige lieber weniger, dafür das, was wichtig ist, und erfinde nichts dazu.“ → Kapitel `haus-ost` entfernt, kein neues Bild erzeugt. Das Bild liegt weiter in `img/r`.
+Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Umgebung (Standbilder: Hang und Bewuchs nach den Fotos; Drehansicht: offene Wiese mit Einzelbäumen), Dach von Osten, Balkon Mitte OG im Standbild Süd.
