@@ -281,4 +281,5 @@ Abgleich mit Plan Erdgeschoss (4003):
 - **Schlafen W2 und W3:** dunkle Fensterrahmen wie im übrigen Haus (vorher weiß). W2: Bett an der Nordwand links vom Fenster wie im Plan. Beide als Standbild.
 - Ohne Befund: W2 Flur, Kind, Elternbad (WC/Waschtisch West, Tür Ost, Fenster Nord), Balkon; W3 Kind (Schiebetür nur im westlichen Teil der Südwand), Balkon, Treppenhaus.
 - Nicht gezeigt (kein Bild, also nichts erfunden): W2 Gäste-WC und Abstellraum; W3 WC und Abstellraum.
-- Offen: Möbel stehen nicht überall wie im Plan eingezeichnet (z. B. W3 Kind: Bett/Schreibtisch). Tür Elternbad W2 ist Eiche, die übrigen Innentüren weiß. Maße nicht zentimetergenau.
+- Offen: Möbel stehen nicht überall wie im Plan eingezeichnet (z. B. W3 Kind: Bett/Schreibtisch). Maße nicht zentimetergenau.
+- Innentüren vereinheitlicht (weiß, schwarzer Griff wie im Flur): Elternbad W2, Kind W2, Kind W3.

@@ -139,3 +139,4 @@ W5 (DG 4005): Wohnen hinter Doppeltür, Essen/Kochen am Westende: Wohnen 5b69d0a
 # 28.12. W3 Flur nachgebessert (links 2 Türen + Einbaunische wie Plan): 77a65a4c-352d-4f86-8475-49e6b0e28c3f -> 1151e768-7101-46bc-a116-611cd9b750fb (verwendet)
 # 28.12. W2 Wohnen: Südfront durchgehend verglast wie Plan (Edit aus letztem Bild der Fahrt, Upload b97e85f5): f3f08e27-e6b3-4148-9fd9-b5b8759cea8f (verwendet als w2-wohnen-plan)
 # 28.12. Raum-für-Raum-Abgleich W2/W3 (Edits aus den bisherigen Bildern): Bad W2 e3892029-9a29-478e-b901-136667a422f3 | Bad W3 3d8eb9be-dcc6-4227-abd1-700a63ea2380 | Wohnen W3 d7b23982-c8b2-4b60-a87c-f246c1baae07 | Schlafen W2 30e65e2a-cdfb-4e21-a22b-fb83ff745c5b | Schlafen W3 83d6725d-5c54-438b-ac3d-4681656d1588
+# 28.12. Innentüren weiß/schwarzer Griff: Elternbad W2 f0f954f4-ce78-495b-a944-906f2325d4e9 | Kind W2 90614f84-de18-4b6b-8a76-9d62485680f2 | Kind W3 cedd0af9-5ac5-4b9d-83cd-fee411b1780d
