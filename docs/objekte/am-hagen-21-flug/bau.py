@@ -18,15 +18,19 @@ K = [
  ("aufbau2", 0, "Am Hagen 21", "", "clip", 0),
  # 15.12. Marvin: „Lass den Rundflug lieber weg, bevor du etwas erfindest.“ Rundflug und Anflug (KI-Zwischenbilder) entfernt;
  # stattdessen die vier plangeprüften Seitenansichten als Standbilder.
- ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "haus-sued", 1),
+ # 28.12. Marvin: „Es soll keine Abweichungen geben.“ Die vier Außen-Standbilder sind jetzt Einzelbilder der freigegebenen Drehansicht
+ # (f/rund360/d 0001 Süd, 0091 Ost, 0181 Nord, 0271 West) -> Standbilder und Drehansicht zeigen dasselbe Haus. Nichts neu erzeugt.
+ ("haus-sued", 0, "Am Hagen 21", "Südseite · Garagen und Stellplätze", "aussen-sued", 1),
+ ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "aussen-ost", 1),
  # 28.12. Marvin: Aufzugseite stimmt in der Drehansicht (Freigabe 27.12.: Aufzugstür, Treppe, Stellplatz mit Stützmauer). Das Standbild Ost zeigt
  # das noch anders -> herausgenommen („lieber weniger zeigen, nichts erfinden“). Die Ostseite zeigt nur noch die Drehansicht.
  # ("haus-ost", 0, "Am Hagen 21", "Ostseite · Eingang und Aufzug", "haus-ost", 1),
- ("haus-nord", 0, "Am Hagen 21", "Nordseite · Straße", "haus-nord", 1),
- ("haus-west", 0, "Am Hagen 21", "Westseite · Terrassen", "haus-west", 1),
+ ("haus-nord", 0, "Am Hagen 21", "Nordseite · Straße", "aussen-nord", 1),
+ ("haus-west", 0, "Am Hagen 21", "Westseite · Terrassen", "aussen-west", 1),
  # 15.12. Gesamtprüfung: x3 (Anflug Nord) entfernt – zeigte Fenster und ein Auto, die es im Plan nicht gibt. x4 beginnt nah am Eingang.
  # 17.12.: Eingang Nord als plangeprüftes Standbild (Ansicht Nord: fast ebenerdig, 2 Stufen); die KI-Fahrt x4 zeigte ca. 5 Stufen.
- ("eingang-nord", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "eingang-nord", 1),
+ # 28.12.: Nahbild Eingang Nord herausgenommen – zeigt die Nordseite anders als die Drehansicht
+ # ("eingang-nord", 0, "Am Hagen 21", "Eingang Wohnung 2 · Nordseite", "eingang-nord", 1),
  ("x5", 1, W[1], "Eingang", "clip", 0),
  # 28.12. abends, Marvin: Drohnenfahrt soll wieder funktionieren (Seite ist Referenz). Neue Fahrten mit plangeprüftem Start- UND Endbild
  # bzw. langsame Fahrt nur aus dem geprüften Standbild; jede Fahrt Bild für Bild geprüft.

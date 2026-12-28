@@ -305,3 +305,10 @@ Regel: Jede Fahrt startet auf einem plangeprüften Bild und zeigt nur, was dort 
 ### 28.12. spät – Außen: Standbild Ost herausgenommen
 Marvin: Die Aufzugseite der Drehansicht (Aufzugstür, Treppe, Stellplatz – Freigabe 27.12.) stimmt. Das Standbild `haus-ost` zeigte diese Seite noch nach dem Stand vom 17.12. (ohne Aufzugstür, andere Treppe) und widersprach damit der Drehansicht. Marvin: „Zeige lieber weniger, dafür das, was wichtig ist, und erfinde nichts dazu.“ → Kapitel `haus-ost` entfernt, kein neues Bild erzeugt. Das Bild liegt weiter in `img/r`.
 Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Umgebung (Standbilder: Hang und Bewuchs nach den Fotos; Drehansicht: offene Wiese mit Einzelbäumen), Dach von Osten, Balkon Mitte OG im Standbild Süd.
+
+### 28.12. spät – Außen ohne Abweichungen (Marvin: „Es soll keine Abweichungen geben.“)
+- Die vier Außen-Standbilder im Scrollflug sind jetzt Einzelbilder der freigegebenen Drehansicht: `img/r/aussen-sued|ost|nord|west.webp` = `f/rund360/d/0001|0091|0181|0271.webp`. Nichts neu erzeugt. Kapitel `haus-ost` ist damit wieder drin (Aufzugseite wie freigegeben).
+- Die alten Standbilder `haus-sued|ost|nord|west.webp` (Stand 17.12.) liegen weiter in `img/r`, werden aber nicht mehr gezeigt.
+- Nahbild `eingang-nord` herausgenommen (zeigte die Nordseite anders als die Drehansicht).
+- Belag der Zufahrt ist laut Marvin egal.
+- Weiter unterschiedlich und nicht geändert: Der Zeitraffer (Kapitel aufbau01/aufbau2) steht auf dem Originalfoto vom Grundstück und endet mit dem Haus in der echten Umgebung; die Drehansicht zeigt eine nachgebaute Umgebung. `ost-eingang` (Originalfoto von Ali mit Aufzug) zeigt die echte Umgebung.
