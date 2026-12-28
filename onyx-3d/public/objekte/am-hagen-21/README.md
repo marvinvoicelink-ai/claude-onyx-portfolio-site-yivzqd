@@ -312,3 +312,4 @@ Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Um
 - Nahbild `eingang-nord` herausgenommen (zeigte die Nordseite anders als die Drehansicht).
 - Belag der Zufahrt ist laut Marvin egal.
 - Weiter unterschiedlich und nicht geändert: Der Zeitraffer (Kapitel aufbau01/aufbau2) steht auf dem Originalfoto vom Grundstück und endet mit dem Haus in der echten Umgebung; die Drehansicht zeigt eine nachgebaute Umgebung. `ost-eingang` (Originalfoto von Ali mit Aufzug) zeigt die echte Umgebung.
+- Zeitraffer Teil 2 gekürzt (0–3,0 s): endet am Rohbau mit eingesetzten Fenstern. Das verputzte Haus am Ende wich leicht von der Drehansicht ab (Marvin: „Zeitraffer-Ende kürzen“). Der volle Clip liegt weiter in `flug/clips/aufbau2.mp4`.
