@@ -32,7 +32,10 @@ K = [
  # 06.12. Marvin: Schnitt der Wohnung zeigen – von der Tür durch den Flur ins Wohnen/Küche, Nebenräume ans Ende
  # 06.12. Marvin: Räume dürfen sich nicht widersprechen – je Wohnung nur EINE Fahrt durch den Wohnbereich (ab Tür, nach Grundriss).
  # Entfernt: *-lang, *-kueche, w?b/w1c (zeigten denselben Raum anders eingerichtet). Clips liegen weiter in clips/.
- ("w2-tuer", 1, W[1], "Flur · Kochen · Essen · Wohnen", "clip", 0),
+ # 28.12. Marvin: W2 genau wie im Plan. Plan EG: Südfront durchgehend verglast (Schiebeelemente 5,58 + 5,60 m, dazwischen nur ein Pfeiler).
+ # Die Fahrt zeigte dort ein Wandstück mit Bild. Fahrt endet jetzt im Flur (0–2,4 s), der Wohnraum folgt als plangeprüftes Standbild.
+ ("w2-tuer", 1, W[1], "Flur", "clip", 0),
+ ("w2-wohnen", 1, W[1], "Kochen · Essen · Wohnen", "w2-wohnen-plan", 1),
  ("w2c", 1, W[1], "Balkon", "clip", 1),
  ("w2-schlafen", 1, W[1], "Schlafen", "clip", 1),
  ("w2-elternbad", 1, W[1], "Elternbad", "w2-elternbad", 1),
@@ -88,7 +91,7 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x5": (0, 2.2), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
+TRIM = {"x5": (0, 2.2), "w2-tuer": (0, 2.4), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8), "w3-wohnen": (0, 3.6)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}
@@ -152,7 +155,8 @@ ORBITS = [
     ("rund360", "Haus fertig", None, 0.0, 1),
     # 09.12. Marvin: auch in jeder Wohnung rundum drehen. Zwei Hälften zwischen Blick nach vorn (letztes Bild der Eingangsfahrt)
     # und plangeprüftem Blick zurück (nur Innenwände/Küche/Flur laut Grundriss). (…, rund, Gruppe)
-    ("w2-rund", "Wohnung 2", None, 0.0, 1, 1),
+    # 28.12.: Drehansicht W2 herausgenommen – sie zeigt noch das Wandstück in der Südfront (Plan: durchgehend verglast)
+    # ("w2-rund", "Wohnung 2", None, 0.0, 1, 1),
     ("w3-rund", "Wohnung 3", None, 0.0, 1, 2),
     ("w1-rund", "Wohnung 1", None, 0.0, 1, 3),
     ("w4-rund", "Wohnung 4", None, 0.0, 1, 4),
