@@ -145,3 +145,5 @@ W5 (DG 4005): Wohnen hinter Doppeltür, Essen/Kochen am Westende: Wohnen 5b69d0a
 # Fahrten (minimax_h3, nur Startbild): W1 Wohnen 0241ea63-864d-46e8-9f15-1727260331c8 | W1 Schlafen cebf8411-73f9-495b-b10f-2e603900e7fc | W5 Schlafen b247b5fe-e203-4098-863f-dfa79bbcb772. W4 Schlafen: alte Fahrt lokal gespiegelt (ffmpeg hflip), keine KI.
 seedance video_edit Stellplatz quer afc53bb3-cb0a-4350-bbce-d944e5c7b30e (Eingang media e3e1baf8)
 gpt_image_2_5 Stellplatz Süd: e82390a1-634e-4809-aeea-5dd3a2b54a7d, 65443a6d-fd65-46a1-ab01-f16119dd48a7 (Vorlage media eeae0ac6)
+W5 neue Einrichtung (gpt_image_2_5): vorn b5ea41f3-c26a-4cdf-a3a0-b942760fbdc8 (aus 5b69d0a2) | zurück f9419b7c-f01c-47ec-a06e-8ae53609b0fc (aus 61b03158)
+W5 neue Einrichtung Fahrten (minimax_h3): Schwenk vorn->zurück 31cff6e7-6f72-478d-b737-46aade490a4d (10 s) | Eingangsfahrt e6fe94cc-ab5e-4ef4-b716-9c3dd61fc1b4 (6 s, nur Startbild)

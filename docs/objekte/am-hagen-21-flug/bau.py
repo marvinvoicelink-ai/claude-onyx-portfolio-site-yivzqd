@@ -112,7 +112,9 @@ HALT = {"altbau", "w2b", "w3-arbeiten", "w1c", "w4b", "w5b"}
 STILL_N, ZOOM = 22, 0.09
 # Ausschnitt je Clip in Sekunden (von, bis): schneidet Stellen weg, an denen die KI zwischen Start- und Endbild
 # etwas erfindet oder springt (Prüfung 02.12.: x1 erfundene Landschaft, w2a Sprung am Ende, w1b/w4b Raum verformt sich)
-TRIM = {"x5": (0, 2.2), "aufbau2": (0, 3.0), "w4-tuer": (0.9, 5.96), "w1-tuer": (0, 4.0), "w2-tuer": (0, 2.7), "w2-windfang": (0, 5.6), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8)}
+# 29.12.: Wohnung 5 neu eingerichtet (Marvin: W4 und W5 sahen gleich aus). w5-tuer = neue Fahrt aus dem neu eingerichteten Standbild (0–4,5 s);
+# w5c beginnt erst hinter dem Esstisch (ab 2,0 s), damit die alte Einrichtung nicht mehr zu sehen ist.
+TRIM = {"w5-tuer": (0, 4.5), "w5c": (2.0, 6.58), "x5": (0, 2.2), "aufbau2": (0, 3.0), "w4-tuer": (0.9, 5.96), "w1-tuer": (0, 4.0), "w2-tuer": (0, 2.7), "w2-windfang": (0, 5.6), "w2-lang": (0, 11.0), "x1": (4.9, 6.6), "w2a2": (3.7, 6.6), "w2-essen": (0, 3.8), "w1a": (0, 3.8)}
 
 # Hochkant-Ausschnitt (Handy) nicht mittig, sondern aufs Haus; Tempo < 1 = Kapitel scrollt schneller durch
 CX = {"aufbau01": 0.65, "aufbau2": 0.65}

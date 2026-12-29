@@ -342,3 +342,12 @@ Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Um
 - Weg: Bild 352 der Drehansicht, Lage von Stellplatz, Mauer und Treppe aus der rekonstruierten Kamerabahn eingezeichnet, dann als Einzelbild nachgezeichnet (Higgsfield gpt_image_2_5, Job 65443a6d; zweite Fassung e82390a1 nicht verwendet). Außerhalb der Ecke nur Kantenunterschiede zur Vorlage, keine Änderung am Baukörper.
 - Geschätzt, nicht vermessen: Höhe und Verlauf der Stützmauer, sichtbare Stufenzahl der Treppe, Auto.
 - Bewusst unterschiedlich: Drehansicht „Haus fertig“ und Kapitel „Einmal ums Haus“ zeigen an der Westecke weiter Wiese ohne Stellplatz und Treppe. Das alte Bild `aussen-sued.webp` liegt weiter in `img/r`.
+
+## 29.12.2026: Wohnung 5 mit eigener Einrichtung (Marvin)
+- Anlass (Marvin): Beim Drehen sahen Wohnung 4 und Wohnung 5 gleich aus. Es waren zwei verschiedene Bildfolgen, aber mit fast denselben Möbeln (helles Sofa, Juteteppich, Travertintisch, helles Sideboard).
+- Wohnung 5 Wohnen/Essen/Kochen neu eingerichtet: Sofa anthrazit, Teppich grau, Couchtisch und Sideboard in dunklem Nussbaum, Sessel schwarzes Leder, Esstisch dunkel mit schwarzen Stühlen, Küche dunkles Holz. Wände, Decke, Boden, Türen, Glasfronten, Terrasse und Aussicht unverändert (Bild neben Bild mit den geprüften Ausgangsbildern verglichen).
+- Bilder (gpt_image_2_5, nur Einrichtung ausgetauscht): Blick nach vorn b5ea41f3 (aus 5b69d0a2), Blick zurück f9419b7c (aus 61b03158).
+- Drehansicht `w5-rund`: Schwenk zwischen diesen beiden Bildern über die Glasfront (minimax_h3, Job 31cff6e7, 0–8,2 s), hin und lokal rückwärts zurück (164 Bilder). Die Nordwand wird wie bisher nicht gezeigt.
+- Kapitel `w5-tuer`: neue langsame Fahrt nach vorn aus dem neuen Bild (Job e6fe94cc, 0–4,5 s). Kapitel `w5c` (Dachterrasse) beginnt 2,0 s später, damit der alte Esstisch nicht mehr im Bild ist.
+- Unverändert: alle anderen Räume der Wohnung 5 (helles Holz in Schlafen, Bädern, Kinderzimmern) und die Terrassenmöbel.
+- Alte Clips: `flug/clips/w5-rund.alt12.mp4`, `w5-tuer.alt12.mp4`. Higgsfield: 36,5 Credits (268,1 → 231,6).
