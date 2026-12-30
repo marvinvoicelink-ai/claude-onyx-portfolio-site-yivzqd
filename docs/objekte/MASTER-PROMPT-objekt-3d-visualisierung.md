@@ -175,18 +175,28 @@ Clip per Kontaktbogen prüfen. Wo es exakt sein muss (Draufsicht, Grundriss-Kapi
 Mehraufwand: rund ein halber bis ganzer Arbeitstag pro Objekt für das Modell, dafür deutlich weniger Korrekturrunden
 (Am Hagen 21: ~1.500 Cr Korrekturen, fast alle wegen falsch platzierter Bauteile).
 
-## Standard für alle neuen Objekte: Rundgang mit Standpunkten, im Scrollen (verbindlich, Marvin 28.12.2026)
-Marvin: „Dann machen wir das in Zukunft so.“ Gilt für jedes neue Objekt; steht auch in der CLAUDE.md im Repo-Root. Noch nicht gebaut: erst an einem Objekt als Demo bauen und Marvin zeigen, dann bewerben.
+## Standard für alle neuen Objekte: begehbare Wohnung (verbindlich, Marvin 30.12.2026)
+Marvin, 30.12.2026, zur Vorlage „Wohnung 2 zum Reingehen“ (https://claude.ai/artifact/QqViLeEDJEn2cZidgVDbb2): „So wie hier.“
+Ersetzt den Abschnitt vom 28.12.2026 („Rundgang mit Standpunkten“, feste Standpunkte mit Rundumbildern).
 
-Ziel: Der Käufer geht durch die Wohnung und kann sich an jeder Stelle komplett umschauen, ohne dass die KI Wände erfindet. Scrollen bleibt die Hauptbedienung, es ist eine Seite und nicht Flug plus getrennte Drehansicht.
+Bedienung: Boden antippen = dorthin gehen. Ziehen = umsehen. Kleiner Grundriss mit Standort und Blickrichtung, antippen = dorthin gehen.
+Raumname oben. Startbild mit Knopf „Reingehen“. Am Rechner zusätzlich Pfeiltasten/WASD.
 
-Aufbau:
-1. Jede Wohnung als einfaches Modell direkt aus dem Grundriss bauen (Wände, Türen, Fenster, Raumhöhen). Dann stehen die Wände zwangsläufig wie im Plan. Draufsicht des Modells über den Originalgrundriss legen und prüfen, bevor irgendein Bild entsteht.
-2. Auf dem Grundriss einen Laufweg mit Standpunkten festlegen (Eingang, Flur, je Raum ein bis zwei Punkte, Balkon).
-3. Je Standpunkt ein Rundumbild (360°) aus dem Modell. Die KI macht nur Oberflächen, Möbel und Licht; die Geometrie kommt aus dem Modell. Jedes Rundumbild gegen den Plan prüfen.
-4. Seite: Scrollen bewegt den Käufer auf dem Laufweg von Standpunkt zu Standpunkt, ein Punkt wandert auf dem kleinen Grundriss mit. An jedem Standpunkt rastet das Scrollen kurz ein. Waagerecht ziehen dreht den Blick, senkrecht wischen oder scrollen geht weiter. Antippen eines Punkts auf dem Grundriss springt dorthin.
-5. Blickrichtung beim Ankommen zeigt in Laufrichtung, damit auch reines Scrollen ohne Ziehen einen sinnvollen Rundgang ergibt.
+Bau:
+1. Wohnung als 3D-Modell direkt aus dem Grundriss; Draufsicht über den Originalgrundriss legen und prüfen.
+2. Einrichten, Licht einrechnen (Lichtkarten), Modell für den Browser verdichten.
+3. Wegenetz (begehbare Fläche, Wände, Möbel, Raumnamen) aus dem Modell ableiten.
+4. Aussicht nur aus echten Fotos als ferne Kulisse.
+5. Jeden Raum gegen den Plan prüfen; Test am Rechner und am Handy.
 
-Grenzen, ehrlich sagen: Zwischen zwei Standpunkten wird überblendet oder kurz gefahren, das ist kein freies Herumlaufen. Jeder Standpunkt kostet ein Rundumbild und eine Planprüfung. Aussicht aus den Fenstern weiter nur nach echten Fotos.
+So ist die Vorlage technisch aufgebaut (aus der Seite gelesen): eine HTML-Seite mit Three.js; `wohnung.glb` (verdichtet) und
+`wohnung_q.glb` (unverdichtet als Reserve); Lichtkarten `lm_a.jpg` bis `lm_d.jpg` (d = erzeugte Möbel); `nav.json` mit Raster der
+begehbaren Fläche, Umriss, Wänden, Möbeln und Raumnamen; `tal.webp` als Aussicht auf einem fernen Ring; Spiegel nehmen ihren Raum
+einmal auf; die Auflösung sinkt von selbst, wenn es ruckelt.
 
-Erfahrung aus Am Hagen 21, die dazu geführt hat: Freie KI-Fahrten von Raum zu Raum erfinden Wände und Türen; ein Schwenk im Standbild zeigt nie die Wand hinter der Kamera; nachträgliche Änderungen außen gehen nur sauber über das Gerüst, nicht durch Einzeichnen in fertige Bilder.
+Grenzen: Kennzeichnung „KI-Visualisierung“, sobald etwas von der KI stammt, dazu „Ausstattung und Möblierung unverbindlich“.
+Kunde gibt jede Wohnung frei. Bewerben erst nach Marvins Freigabe der Demo. Offen: ob Scrollen als „weitergehen“ dazukommt.
+
+Erfahrung aus Am Hagen 21, die dazu geführt hat: Freie KI-Fahrten von Raum zu Raum erfinden Wände und Türen; ein Schwenk im
+Standbild zeigt nie die Wand hinter der Kamera; Drehungen je Raum kosten Credits und Prüfung für jedes Bild; nachträgliche
+Änderungen außen gehen nur sauber über das Gerüst.
