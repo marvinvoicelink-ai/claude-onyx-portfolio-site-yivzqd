@@ -1,7 +1,7 @@
 # Übergabe: Wohnungen 1, 3, 4, 5 als begehbare Wohnung (Am Hagen 21)
 
 Stand 30.12.2026. Für den Chat, der „Wohnung 2 zum Reingehen“ gebaut hat
-(https://claude.ai/artifact/QqViLeEDJEn2cZidgVDbb2). Ziel: die anderen vier Wohnungen genauso.
+(Link steht im CRM-Repo, laeufer/FIRMA.md). Ziel: die anderen vier Wohnungen genauso.
 Quelle: Raum-für-Raum-Prüfung der Scroll-Seite gegen die Pläne am 28.12.2026 (README der Objektseite).
 
 ## Pläne
