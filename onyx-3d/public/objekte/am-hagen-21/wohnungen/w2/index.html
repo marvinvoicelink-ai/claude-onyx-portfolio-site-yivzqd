@@ -270,6 +270,7 @@ function spiegeln() {
   if (!spiegelNetze.length) return;
   const halb = renderer.extensions.has('EXT_color_buffer_half_float') || renderer.extensions.has('EXT_color_buffer_float');
   const teile = [], v = new THREE.Vector3();
+  const raumNetze = []; szene.updateMatrixWorld(true); szene.traverse(o => { if (o.isMesh && o.geometry.index && !spiegelNetze.includes(o)) raumNetze.push(o); });
   for (const o of spiegelNetze) {
     o.updateWorldMatrix(true, false);
     const pa = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : pa.count;
@@ -290,7 +291,10 @@ function spiegeln() {
       const nrm = gr.x < gr.z ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
       let plus = 0, minus = 0;                                      // auf welcher Seite liegt der Raum?
       for (let d = 0.25; d <= 1.6; d += 0.15) { if (gehtBei(mi.x + nrm.x * d, -(mi.z + nrm.z * d))) plus++; if (gehtBei(mi.x - nrm.x * d, -(mi.z - nrm.z * d))) minus++; }
-      if (minus > plus) nrm.negate();
+      // Liegt hinter der Wand auch ein begehbarer Raum, entscheidet der freie Blick: zur Wand hin ist sofort Schluss
+      const frei = r => { const s = new THREE.Raycaster(mi.clone().addScaledVector(r, 0.012), r, 0, 3).intersectObjects(raumNetze, false)[0]; return s ? s.distance : 3; };
+      const fp = frei(nrm), fm = frei(nrm.clone().negate());
+      if (Math.min(fp, fm) < 0.12 && Math.max(fp, fm) > 0.2 ? fm > fp : minus > plus) nrm.negate();
       const rt = new THREE.WebGLCubeRenderTarget(256, { type: halb ? THREE.HalfFloatType : THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
       const kk = new THREE.CubeCamera(0.05, 3000, rt);
       kk.position.copy(mi).addScaledVector(nrm, 0.10);
