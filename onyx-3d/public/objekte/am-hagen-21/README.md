@@ -351,3 +351,9 @@ Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Um
 - Kapitel `w5-tuer`: neue langsame Fahrt nach vorn aus dem neuen Bild (Job e6fe94cc, 0–4,5 s). Kapitel `w5c` (Dachterrasse) beginnt 2,0 s später, damit der alte Esstisch nicht mehr im Bild ist.
 - Unverändert: alle anderen Räume der Wohnung 5 (helles Holz in Schlafen, Bädern, Kinderzimmern) und die Terrassenmöbel.
 - Alte Clips: `flug/clips/w5-rund.alt12.mp4`, `w5-tuer.alt12.mp4`. Higgsfield: 36,5 Credits (268,1 → 231,6).
+
+## 30.12.2026: Neuer Ablauf mit begehbaren Wohnungen (Marvin) – Branch claude/am-hagen-21-begehung
+- Ablauf: Zeitraffer → Flug ums Haus und vier Außenbilder → „Haus drehen“ → Wohnung wählen und selbst begehen (ersetzt die Fahrten und Bilder in den Wohnungen).
+- `index.html` = neuer Ablauf, erzeugt aus `scroll.html` mit `docs/objekte/am-hagen-21-flug/bau_begehung.py scroll.html index.html`. `scroll.html` = bisherige Seite, unverändert.
+- Begehbare Wohnungen (gebaut vom Hauptchat): `wohnungen/w1` bis `w5`, laufen in einem Rahmen; Zurück-Knopf oder Esc führt zur Auswahl.
+- Marvin: live schalten, wenn alles korrigiert und geprüft ist. Gefällt es Ali nicht: Adresse am-hagen-21.vercel.app wieder auf das Deployment von Commit 14aac4c legen (dpl_2zBkmWXSkmpsUza6D7zevncwyAAu).

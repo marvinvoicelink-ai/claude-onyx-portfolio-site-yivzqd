@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Am Hagen 21 · Gevelsberg</title>
-<meta name="description" content="Am Hagen 21, Gevelsberg: ein Flug ums Haus und durch alle fünf Wohnungen.">
+<meta name="description" content="Am Hagen 21, Gevelsberg: einmal ums Haus fliegen und alle fünf Wohnungen selbst begehen.">
 <meta property="og:title" content="Am Hagen 21 · Gevelsberg">
 <meta property="og:image" content="img/r/aussen-garten.webp">
 <meta name="theme-color" content="#fbf8f2">
@@ -108,13 +108,39 @@ a{color:inherit}
 .rund-wahl button{all:unset;cursor:pointer;border-radius:999px;padding:8px 16px;font:600 12.5px/1 var(--sans);color:var(--tinte-2)}
 .rund-wahl button[aria-pressed="true"]{background:var(--gruen);color:#fff}
 .rund-wahl button:focus-visible{outline:2px solid var(--gruen);outline-offset:1px}
+
+/* Neuer Ablauf 30.12.: 3D-Drehen und Wohnungsauswahl nach dem Flug */
+.teil{padding:clamp(48px,9vh,96px) var(--rand);background:var(--hell)}
+.teil h2{margin:0 0 6px;font:600 clamp(30px,5vw,48px)/1.08 var(--serif)}
+.teil>p{margin:0 0 24px;color:var(--tinte-2);max-width:52ch}
+.dreh{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#dfe3da;aspect-ratio:16/9;max-height:76svh}
+.dreh img,.hauswahl img{width:100%;height:100%;object-fit:cover;display:block}
+.dreh span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;white-space:nowrap;border-radius:999px;padding:14px 22px;background:var(--gruen);color:#fff;font:600 15px/1 var(--sans)}
+.dreh svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+.dreh:focus-visible,.hauswahl a:focus-visible,.liste a:focus-visible,.zur:focus-visible{outline:3px solid var(--gruen);outline-offset:3px}
+@media (max-width:700px){.dreh{aspect-ratio:4/5}}
+.kiz{position:absolute;left:12px;top:12px;z-index:1;border-radius:999px;padding:7px 11px;background:rgba(255,255,255,.86);color:var(--tinte);font:500 11.5px/1 var(--sans);font-style:normal}
+.auswahl{display:grid;gap:18px}
+@media (min-width:980px){.auswahl{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:center}}
+.hauswahl{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1250/727;background:#dfe3da}
+.hauswahl a{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;text-decoration:none}
+.hauswahl b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gruen);color:#fff;border:2px solid #fff;font:700 15px/1 var(--sans);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.liste{list-style:none;margin:0;padding:0}.liste li+li{border-top:1px solid var(--linie)}
+.liste a{display:flex;align-items:center;gap:14px;padding:15px 4px;text-decoration:none}
+.liste strong{display:block;font:600 18px/1.2 var(--sans)}.liste small{display:block;margin-top:3px;font-size:14px;color:var(--tinte-2)}
+.liste a>span:last-child{margin-left:auto;flex:none;border-radius:999px;padding:10px 15px;background:rgba(74,124,92,.12);color:var(--gruen);font:600 13px/1 var(--sans)}
+.liste a:hover>span:last-child{background:var(--gruen);color:#fff}
+.innen{position:fixed;inset:0;z-index:30;background:#111}.innen[hidden]{display:none}
+.innen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.zur{position:absolute;z-index:2;left:calc(10px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(17,17,17,.74);color:#fff;font:600 14px/1 var(--sans);cursor:pointer}
+@media (max-width:720px){.zur{padding:0}.zur span{display:none}}
 </style>
 </head>
 <body>
 
-<main class="bahn" id="bahn" aria-label="Flug ums Haus und durch alle fünf Wohnungen">
+<main class="bahn" id="bahn" aria-label="Zeitraffer und Flug ums Haus">
   <div class="buehne">
-    <canvas id="leinwand" role="img" aria-label="KI-Visualisierung: Flug ums Haus und durch die Wohnungen"></canvas>
+    <canvas id="leinwand" role="img" aria-label="KI-Visualisierung: Flug ums Haus"></canvas>
     <div class="balken" id="balken"></div>
     <a class="marke glas" href="#" id="marke">Am Hagen 21<small>Gevelsberg</small></a>
     <ul class="wahl glas" id="wahl" aria-label="Springen zu"></ul>
@@ -128,6 +154,19 @@ a{color:inherit}
     </div>
   </div>
 </main>
+
+<section class="teil" id="drehen">
+  <h2>Das Haus von allen Seiten</h2>
+  <p>Drehen Sie das fertige Haus selbst, einmal ganz herum.</p>
+  <button class="dreh" id="dreh" type="button" aria-label="Haus selbst drehen"><img src="img/r/aussen-west.webp" alt="" loading="lazy"><i class="kiz">KI-Visualisierung</i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Haus drehen</span></button>
+</section>
+
+<section class="teil" id="wohnungen">
+  <h2>Wohnung wählen und reingehen</h2>
+  <p>Tippen Sie auf eine Wohnung und laufen Sie selbst durch alle Räume: Boden antippen zum Gehen, ziehen zum Umsehen.</p>
+  <div class="auswahl"><div class="hauswahl"><img src="wohnungen/haus.webp" alt="Das Haus von der Talseite mit den Nummern der Wohnungen" loading="lazy"><i class="kiz">KI-Visualisierung</i><a href="#wohnung-5" aria-label="Wohnung 5 begehen, Dachgeschoss, zwei Balkone" style="left:40.2%;top:23.4%"><b>5</b></a><a href="#wohnung-4" aria-label="Wohnung 4 begehen, Obergeschoss, mit Balkon" style="left:40.2%;top:38.8%"><b>4</b></a><a href="#wohnung-3" aria-label="Wohnung 3 begehen, Erdgeschoss Ost, mit Balkon" style="left:66.4%;top:54.8%"><b>3</b></a><a href="#wohnung-2" aria-label="Wohnung 2 begehen, Erdgeschoss West, mit Balkon" style="left:40.2%;top:54.8%"><b>2</b></a><a href="#wohnung-1" aria-label="Wohnung 1 begehen, 1. Untergeschoss, mit Terrasse" style="left:40.2%;top:69.7%"><b>1</b></a></div><ol class="liste"><li><a href="#wohnung-5" data-n="5"><span><strong>Wohnung 5</strong><small>Dachgeschoss, zwei Balkone · 238 m²</small></span><span>Reingehen</span></a></li><li><a href="#wohnung-4" data-n="4"><span><strong>Wohnung 4</strong><small>Obergeschoss, mit Balkon · 261 m²</small></span><span>Reingehen</span></a></li><li><a href="#wohnung-3" data-n="3"><span><strong>Wohnung 3</strong><small>Erdgeschoss Ost, mit Balkon · 129 m²</small></span><span>Reingehen</span></a></li><li><a href="#wohnung-2" data-n="2"><span><strong>Wohnung 2</strong><small>Erdgeschoss West, mit Balkon · 160 m²</small></span><span>Reingehen</span></a></li><li><a href="#wohnung-1" data-n="1"><span><strong>Wohnung 1</strong><small>1. Untergeschoss, mit Terrasse · 197 m²</small></span><span>Reingehen</span></a></li></ol></div>
+</section>
+<div class="innen" id="innen" role="dialog" aria-modal="true" aria-label="Wohnung begehen" hidden><button class="zur" id="zur" type="button" aria-label="Zurück zur Auswahl">←<span>&nbsp;Alle Wohnungen</span></button></div>
 
 <div class="rund" id="rund" role="dialog" aria-modal="true" aria-label="Haus drehen: mit der Maus oder dem Finger ziehen" tabindex="-1">
   <canvas id="rund-leinwand"></canvas>
@@ -152,8 +191,8 @@ a{color:inherit}
 
   /* Kapitel: id = Ordner f/<id>/{d,m}, n = Anzahl Bilder, g = Gruppe, o/u = Schild,
      s = 1: harter Ortswechsel davor (wird überblendet) */
-  const GRUPPEN = [{"lang": "Haus", "kurz": "Haus"}, {"lang": "Wohnung 2", "kurz": "W2"}, {"lang": "Wohnung 3", "kurz": "W3"}, {"lang": "Wohnung 1", "kurz": "W1"}, {"lang": "Wohnung 4", "kurz": "W4"}, {"lang": "Wohnung 5", "kurz": "W5"}];
-  const KAPITEL = [{"id": "tal", "n": 22, "g": 0, "o": "Am Hagen 21 · Gevelsberg", "u": "Originalfoto vom Grundstück", "s": 0, "b": "tal-original", "f": 1, "v": "7598cff8"}, {"id": "altbau", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Bestand heute · Originalfoto", "s": 1, "b": "altbau", "h": 1, "f": 1, "v": "0f4b68ad"}, {"id": "aufbau01", "n": 71, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.8, "v": "b6da3916"}, {"id": "aufbau2", "n": 21, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.6, "v": "f3703b9d"}, {"id": "hausflug", "n": 361, "g": 0, "o": "Am Hagen 21", "u": "Einmal ums Haus", "s": 1, "t": 0.235, "v": "b912b8e7"}, {"id": "haus-sued", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Südseite · Garagen und Stellplätze", "s": 1, "b": "aussen-sued-stell", "x": 0.01, "v": "74aa4683"}, {"id": "haus-ost", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Ostseite · Eingang und Aufzug", "s": 1, "b": "aussen-ost", "v": "580ad59f"}, {"id": "haus-nord", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Nordseite · Straße", "s": 1, "b": "aussen-nord", "v": "cdbd9e94"}, {"id": "haus-west", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Westseite · Terrassen", "s": 1, "b": "aussen-west", "v": "99d58069"}, {"id": "x5", "n": 15, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Eingang", "s": 0, "t": 1.1, "v": "7769f73b"}, {"id": "w2-windfang", "n": 39, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Windfang · Tür zum Flur", "s": 1, "v": "75a37774"}, {"id": "w2-tuer", "n": 19, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Flur", "s": 0, "t": 1.2, "v": "a2c9866a"}, {"id": "w2-wohnen", "n": 56, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Kochen · Essen · Wohnen", "s": 1, "v": "0e796b03"}, {"id": "w2c", "n": 46, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Balkon", "s": 1, "v": "6587b00a"}, {"id": "w2-schlafen", "n": 46, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Schlafen", "s": 1, "v": "e1309a32"}, {"id": "w2-elternbad", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Elternbad", "s": 1, "b": "w2-elternbad", "v": "e7d6efbb"}, {"id": "w2-kind", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Kind", "s": 1, "b": "w2-kind", "v": "90e3f940"}, {"id": "w2-bad", "n": 22, "g": 1, "o": "Wohnung 2 · 160 m²", "u": "Bad", "s": 1, "b": "w2-bad", "v": "7756fd04"}, {"id": "w3-trh", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Treppenhaus mit Aufzug · Erdgeschoss", "s": 1, "b": "treppenhaus", "x": 0.3, "v": "7a7ace0f"}, {"id": "w3-flur", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Eingang · Flur", "s": 1, "v": "91cf3c5b"}, {"id": "w3-wohnen", "n": 56, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Wohnen · Kochen", "s": 1, "v": "d833dab0"}, {"id": "w3-arbeiten", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Kind", "s": 1, "b": "w3-arbeiten", "h": 1, "v": "e51bcecf"}, {"id": "w3b", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Balkon", "s": 1, "v": "d66503fa"}, {"id": "w3-schlafen", "n": 46, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Schlafen", "s": 1, "v": "eebdef38"}, {"id": "w3-bad", "n": 22, "g": 2, "o": "Wohnung 3 · 129 m²", "u": "Bad", "s": 1, "b": "w3-bad", "v": "f1e3903f"}, {"id": "w1-tuer", "n": 28, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Eingang · Flur", "s": 1, "t": 1.3, "v": "5da8a8ba"}, {"id": "w1-wohnen", "n": 56, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kochen · Essen · Wohnen", "s": 1, "v": "57fdcde3"}, {"id": "w1d", "n": 46, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Terrasse", "s": 1, "v": "8d1b826f"}, {"id": "w1-schlafen", "n": 46, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Schlafen", "s": 1, "v": "648e88ae"}, {"id": "w1-elternbad", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Elternbad", "s": 1, "b": "w1-elternbad", "v": "a2e37794"}, {"id": "w1-kind1", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kind 1", "s": 1, "b": "w1-kind1", "v": "3a744215"}, {"id": "w1-kind2", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Kind 2", "s": 1, "b": "w1-kind2", "v": "98a490fa"}, {"id": "w1-bad", "n": 22, "g": 3, "o": "Wohnung 1 · 197 m²", "u": "Bad", "s": 1, "b": "w1-bad", "v": "f47e9b78"}, {"id": "ost-eingang", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Eingang Obergeschosse · Aufzug", "s": 1, "b": "ost-eingang", "v": "bcbc1c66"}, {"id": "w4-tuer", "n": 35, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Wohnen · Essen", "s": 1, "t": 1.3, "v": "cefeb12b"}, {"id": "w4c", "n": 46, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Balkon", "s": 1, "v": "efc4c60e"}, {"id": "w4-schlafen", "n": 46, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Schlafen", "s": 1, "v": "15832f29"}, {"id": "w4-elternbad", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Elternbad", "s": 1, "b": "w4-elternbad", "v": "ab9d5fa0"}, {"id": "w4-kind1", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 1", "s": 1, "b": "w4-kind1", "v": "a4f18dc6"}, {"id": "w4-kind2", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 2", "s": 1, "b": "w4-kind2", "v": "8b598a19"}, {"id": "w4-kind3", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Kind 3", "s": 1, "b": "w4-kind3", "v": "5daf6fe8"}, {"id": "w4-arbeiten", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Arbeiten", "s": 1, "b": "w4-arbeiten", "v": "8e9b71a4"}, {"id": "w4-bad", "n": 22, "g": 4, "o": "Wohnung 4 · 261 m²", "u": "Bad", "s": 1, "b": "w4-bad", "v": "b3b15366"}, {"id": "w5-tuer", "n": 32, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Wohnen · Essen · Kochen", "s": 1, "t": 1.3, "v": "8f3fde39"}, {"id": "w5-schlafen", "n": 46, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Schlafen", "s": 1, "v": "5aa3be9a"}, {"id": "w5-elternbad", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Elternbad", "s": 1, "b": "w5-elternbad", "v": "296eeb41"}, {"id": "w5-kind1", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Kind 1", "s": 1, "b": "w5-kind1", "v": "bde4fcdd"}, {"id": "w5-kind2", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Kind 2", "s": 1, "b": "w5-kind2", "v": "84bb7e96"}, {"id": "w5-arbeiten", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Arbeiten", "s": 1, "b": "w5-arbeiten", "v": "bc7d01dc"}, {"id": "w5-bad", "n": 22, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Bad", "s": 1, "b": "w5-bad", "v": "7b4c456a"}, {"id": "w5c", "n": 32, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Dachterrasse", "s": 1, "v": "962e29dc"}, {"id": "w5-ausflug", "n": 56, "g": 5, "o": "Wohnung 5 · 238 m²", "u": "Blick übers Tal", "s": 0, "t": 1.6, "v": "7b510f7f"}];
+  const GRUPPEN = [{"lang": "Haus", "kurz": "Haus"}];
+  const KAPITEL = [{"id": "tal", "n": 22, "g": 0, "o": "Am Hagen 21 · Gevelsberg", "u": "Originalfoto vom Grundstück", "s": 0, "b": "tal-original", "f": 1, "v": "7598cff8"}, {"id": "altbau", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Bestand heute · Originalfoto", "s": 1, "b": "altbau", "h": 1, "f": 1, "v": "0f4b68ad"}, {"id": "aufbau01", "n": 71, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.8, "v": "b6da3916"}, {"id": "aufbau2", "n": 21, "g": 0, "o": "Am Hagen 21", "u": "", "s": 0, "t": 0.6, "v": "f3703b9d"}, {"id": "hausflug", "n": 361, "g": 0, "o": "Am Hagen 21", "u": "Einmal ums Haus", "s": 1, "t": 0.235, "v": "b912b8e7"}, {"id": "haus-sued", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Südseite · Garagen und Stellplätze", "s": 1, "b": "aussen-sued-stell", "x": 0.01, "v": "74aa4683"}, {"id": "haus-ost", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Ostseite · Eingang und Aufzug", "s": 1, "b": "aussen-ost", "v": "580ad59f"}, {"id": "haus-nord", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Nordseite · Straße", "s": 1, "b": "aussen-nord", "v": "cdbd9e94"}, {"id": "haus-west", "n": 22, "g": 0, "o": "Am Hagen 21", "u": "Westseite · Terrassen", "s": 1, "b": "aussen-west", "v": "99d58069"}];
 
   const bahn = $("#bahn"), leinwand = $("#leinwand"), ctx = leinwand.getContext("2d");
   const N = KAPITEL.length;
@@ -183,6 +222,8 @@ a{color:inherit}
   });
   $("#marke").addEventListener("click", (e) => { e.preventDefault(); halt(); scrollTo({ top: 0, behavior: "auto" }); });
 
+  const rundOffen = () => $("#rund").classList.contains("offen") || !$("#innen").hidden;
+
   /* Bilder laden */
   const frames = {};
   // ?v= ändert sich, wenn ein Kapitel neu erzeugt wird – sonst zeigt der Browser bis zu 7 Tage alte Bilder
@@ -199,7 +240,7 @@ a{color:inherit}
   }
   /* Drehansicht: mehrere Umrundungen (heute / fertig), Ziehen nach links/rechts dreht ums Haus */
   let umschauZeige = () => {};
-  const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 360, "v": "4d6cfa1f", "start": 0.0, "rund": 1, "g": 0}, {"id": "w2-blick", "label": "Wohnung 2", "n": 61, "v": "1c02627a", "start": 0.5, "rund": 0, "g": 1}, {"id": "w3-blick", "label": "Wohnung 3", "n": 61, "v": "74a78640", "start": 0.5, "rund": 0, "g": 2}, {"id": "w1-blick", "label": "Wohnung 1", "n": 61, "v": "4ed7a3bf", "start": 0.5, "rund": 0, "g": 3}, {"id": "w4-rund", "label": "Wohnung 4", "n": 203, "v": "ed42b719", "start": 0.0, "rund": 1, "g": 4}, {"id": "w5-rund", "label": "Wohnung 5", "n": 164, "v": "0c97c645", "start": 0.0, "rund": 1, "g": 5}];
+  const ORBITS = [{"id": "orbit-alt", "label": "Haus heute", "n": 100, "v": "554fad3c", "start": 0.0, "rund": 1, "g": 0, "foto": 1}, {"id": "rund360", "label": "Haus fertig", "n": 360, "v": "4d6cfa1f", "start": 0.0, "rund": 1, "g": 0}];
   if (ORBITS && ORBITS.length) {
     const rund = $("#rund"), rl = $("#rund-leinwand"), rctx = rl.getContext("2d"), tipp = $("#rund-tipp"), ladeHinweis = $("#rund-lade"), umsch = $("#rund-wahl");
     const zustand = ORBITS.map((o) => ({ o, rb: null, satz: null, pos: Math.round((o.n - 1) * o.start) }));
@@ -336,6 +377,10 @@ a{color:inherit}
     b.type = "button"; b.className = "rundum"; b.innerHTML = '<span class="lang">3D drehen</span><span class="kurz">3D</span>';
     b.setAttribute("aria-label", "Selbst ums Haus drehen");
     b.addEventListener("click", oeffne);
+    $("#dreh").addEventListener("click", () => { oeffne(); waehle(zustand.find((z) => z.o.id === "rund360")); });
+    const lw = document.createElement("li"), bw = document.createElement("button");
+    bw.type = "button"; bw.textContent = "Wohnungen"; bw.addEventListener("click", () => { halt(); $("#wohnungen").scrollIntoView(); });
+    lw.appendChild(bw); wahl.appendChild(lw);
     li.appendChild(b); wahl.insertBefore(li, wahl.children[1] || null);
     // in den Wohnungen: gut sichtbarer Knopf im Bild, öffnet die Umschau dieser Wohnung
     const um = document.createElement("button");
@@ -461,6 +506,9 @@ a{color:inherit}
     };
     addEventListener("wheel", (e) => {
       if (e.ctrlKey) return; // Zoomen nicht anfassen
+      if (rundOffen()) return;
+      const rand = bahn.getBoundingClientRect().bottom - innerHeight;
+      if (rand < -1 || (rand <= 2 && e.deltaY > 0)) { clearTimeout(ruhe); ist = ziel = scrollY; return; }
       e.preventDefault();
       clearTimeout(ruhe); ruhe = setTimeout(fertigBlenden, 160); eilig = false;
       const pe = proEinheit(), max = document.documentElement.scrollHeight - innerHeight;
@@ -497,6 +545,23 @@ a{color:inherit}
     requestAnimationFrame(schritt);
   });
   ["wheel", "touchstart", "keydown"].forEach((e) => addEventListener(e, (ev) => { if (ev.target !== spiel && !spiel.contains(ev.target)) halt(); }, { passive: true }));
+
+  /* Wohnung begehen: eigener Rahmen, wird beim Verlassen entfernt und gibt den Speicher frei */
+  const innen = $("#innen"); let rahmen = null, offen = 0;
+  function zeigen() {
+    const n = +((/^#wohnung-([1-5])$/.exec(location.hash) || [])[1] || 0);
+    if (n === offen) return;
+    const vorher = offen; offen = n; if (rahmen) { rahmen.remove(); rahmen = null; }
+    innen.hidden = !n; document.documentElement.style.overflow = n ? "hidden" : "";
+    if (n) { halt(); rahmen = document.createElement("iframe"); rahmen.title = `Wohnung ${n} begehen`; rahmen.src = `wohnungen/w${n}/index.html`; rahmen.addEventListener("load", () => rahmen && rahmen.focus()); innen.appendChild(rahmen); }
+    else if (vorher) { $("#wohnungen").scrollIntoView(); document.querySelector(`.liste a[data-n="${vorher}"]`).focus({ preventScroll: true }); }
+  }
+  const raus = () => { history.replaceState(null, "", location.pathname + location.search); zeigen(); };
+  $("#zur").addEventListener("click", raus);
+  addEventListener("message", (e) => { if (rahmen && e.source === rahmen.contentWindow && e.data === "zurueck") raus(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && offen) raus(); });
+  addEventListener("hashchange", zeigen); zeigen();
+  if (location.hash === "#wohnungen") $("#wohnungen").scrollIntoView();
 })();
 </script>
 </body>
