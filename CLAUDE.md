@@ -142,7 +142,7 @@ Grenzen der Aussage:
 Gilt ab jetzt für jedes neue Objekt (Bauträger, Makler) und für alle Agenten und Chats, die Objektseiten bauen.
 Ersetzt die Fassung vom 28.12.2026 („Rundgang mit Standpunkten“). Laufende Objekte werden nur auf Marvins Ansage umgebaut.
 
-Vorlage: „Wohnung 2 zum Reingehen“, https://claude.ai/artifact/QqViLeEDJEn2cZidgVDbb2 (Marvin: „So wie hier.“)
+Vorlage: „Wohnung 2 zum Reingehen“ (Link steht im CRM-Repo, `laeufer/FIRMA.md`; hier nicht genannt, weil dieses Repo öffentlich ist und der Kunde die Wohnung noch nicht freigegeben hat) (Marvin: „So wie hier.“)
 
 So sieht die Objektseite je Wohnung aus:
 - **Der Käufer läuft selbst durch die Wohnung.** Boden antippen heißt dorthin gehen, ziehen heißt umsehen, auch nach hinten.
@@ -166,8 +166,8 @@ Grenzen:
 - Bewerben als „selbst durch die Wohnung gehen“ erst, wenn Marvin die Demo dafür freigibt (siehe Kernbotschaft Immobilien).
 - Nur der Plan entscheidet, nie die KI. Außen weiter über ein plangenaues Gerüst; nachträgliche Änderungen gehen
   über Modell oder Gerüst, nie durch Einzeichnen in fertige Bilder.
-- Offen (Marvin entscheidet): ob Scrollen zusätzlich als „weitergehen“ auf einem festen Laufweg dazukommt. Die Vorlage
-  hat kein Scrollen.
+- Kein Scrollen in der Wohnung, bis Marvin etwas anderes sagt (Marvin: „wie auf dem Link“; die Vorlage hat keines).
+- Bauweg und Werkzeuge stehen im CRM-Repo unter `laeufer/werkzeuge/reingehen/`, die Regeln dazu in `laeufer/FIRMA.md`.
 
 Warum: Bei Am Hagen 21 haben freie KI-Fahrten von Raum zu Raum Wände und Türen erfunden, ein Schwenk im Standbild zeigt
 nie die Wand hinter der Kamera, und Drehungen je Raum kosten Credits und Planprüfung für jedes einzelne Bild. Im Modell
