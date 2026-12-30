@@ -356,4 +356,7 @@ Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Um
 - Ablauf: Zeitraffer → Flug ums Haus und vier Außenbilder → „Haus drehen“ → Wohnung wählen und selbst begehen (ersetzt die Fahrten und Bilder in den Wohnungen).
 - `index.html` = neuer Ablauf, erzeugt aus `scroll.html` mit `docs/objekte/am-hagen-21-flug/bau_begehung.py scroll.html index.html`. `scroll.html` = bisherige Seite, unverändert.
 - Begehbare Wohnungen (gebaut vom Hauptchat): `wohnungen/w1` bis `w5`, laufen in einem Rahmen; Zurück-Knopf oder Esc führt zur Auswahl.
+- Prüfung 30.12.: Wände, Fenster, Türen und Räume aller fünf Wohnungen gegen die Pläne 4002–4005 (Stand 23.11.2026) verglichen, Außenteile gegen die Ansichten; ganze Seite an Laptop und iPhone 13 ohne Fehler.
+- Bekannter Rest: Wohnung 2, Abstellraum, schmale Fuge im Boden an Fenster und Balkontür (nur beim Blick nach unten sichtbar).
+- Sicherung der bisherigen Fassung: Branch `sicherung/am-hagen-21-alte-version` (14aac4c).
 - Marvin: live schalten, wenn alles korrigiert und geprüft ist. Gefällt es Ali nicht: Adresse am-hagen-21.vercel.app wieder auf das Deployment von Commit 14aac4c legen (dpl_2zBkmWXSkmpsUza6D7zevncwyAAu).
