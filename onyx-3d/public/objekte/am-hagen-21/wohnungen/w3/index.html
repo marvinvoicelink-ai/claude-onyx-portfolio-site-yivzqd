@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wohnung 3 zum Reingehen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  @font-face { font-family: "Manrope"; src: url("./manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  /* Ein Bild, das den ganzen Schirm fuellt; alles andere sind kleine Tafeln darueber. Eine Welt, kein Hell-Dunkel-Wechsel. */
+  :root { color-scheme: dark; --seite: #111111; --tinte: #f5f2ec; --grund: rgba(17, 17, 17, .64); --rand: rgba(245, 242, 236, .16); --akzent: #e8a33d;
+    --schrift-titel: "Manrope", "Helvetica Neue", Arial, sans-serif; --schrift: "Manrope", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--seite); color: var(--tinte);
+    font: 15px/1.35 var(--schrift);
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+  #c.zieht { cursor: grabbing; }
+  .pille { position: fixed; background: var(--grund); border: 1px solid var(--rand); border-radius: 999px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #kopf { top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 16px; white-space: nowrap;
+    font-size: 13px; letter-spacing: .02em; pointer-events: none; }
+  #kopf b { font-weight: 600; }
+  #kopf span { opacity: .72; }
+  #plan { position: fixed; left: calc(12px + env(safe-area-inset-left)); bottom: calc(40px + env(safe-area-inset-bottom));
+    width: min(44vw, 300px); border-radius: 14px; background: var(--grund); border: 1px solid var(--rand);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); touch-action: none; cursor: pointer; }
+  #hinweis { bottom: calc(52px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); padding: 9px 18px; font-size: 14px;
+    pointer-events: none; transition: opacity .8s; text-align: center; max-width: 92vw; }
+  @media (max-width: 720px) { #hinweis { bottom: auto; top: calc(58px + env(safe-area-inset-top)); white-space: nowrap; } }
+  #kenn { position: fixed; right: calc(10px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom));
+    font-size: 11px; letter-spacing: .02em; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 10px rgba(0, 0, 0, .5); pointer-events: none; }
+  @media (max-width: 720px) { #kenn { left: 0; right: 0; text-align: center; } }
+  #lade { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: var(--seite); transition: opacity .9s; z-index: 5; padding: 24px; text-align: center; }
+  #lade h1 { margin: 0; font: 700 clamp(28px, 6vw, 44px)/1.05 var(--schrift-titel); letter-spacing: -.015em; text-wrap: balance; }
+  #lade p { margin: 0; max-width: 34em; opacity: .74; }
+  #balken { width: min(280px, 70vw); height: 3px; background: rgba(255, 255, 255, .14); border-radius: 2px; overflow: hidden; }
+  #balken i { display: block; height: 100%; width: 0; background: var(--akzent); transition: width .25s; }
+  #los { appearance: none; border: 0; border-radius: 999px; padding: 13px 30px; font: inherit; font-weight: 600; font-size: 16px;
+    background: var(--akzent); color: #17140d; cursor: pointer; display: none; }
+  #los:focus-visible, #plan:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+  #los:active { transform: scale(.97); }
+  #fehler { color: #ffb4a8; display: none; }
+  .aus { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Begehbare Wohnung"></canvas>
+<div id="kopf" class="pille aus"><b>Wohnung 3</b> <span>· <span id="raum">Flur</span></span></div>
+<canvas id="plan" class="aus" aria-label="Grundriss"></canvas>
+<div id="hinweis" class="pille aus">Tippen: gehen · Ziehen: umsehen</div>
+<div id="kenn">KI-Visualisierung – Ausstattung und Möblierung unverbindlich</div>
+<div id="lade">
+  <h1>Wohnung 3</h1>
+  <p>Erdgeschoss, Ostseite. Sie laufen selbst durch alle Räume bis auf den Balkon.</p>
+  <div id="balken"><i></i></div>
+  <button id="los">Reingehen</button>
+  <p id="fehler"></p>
+</div>
+<script type="module">
+import * as THREE from './lib/three.module.min.js';
+import { GLTFLoader } from './lib/GLTFLoader.js';
+import { MeshoptDecoder } from './lib/meshopt_decoder.module.js';
+
+const Q = new URLSearchParams(location.search);
+const RUHIG = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Die verdichtete Wohnungsdatei braucht WebAssembly. Wo der Browser das nicht erlaubt, gibt es dieselbe Wohnung unverdichtet.
+function wasmGeht() { try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); return true; } catch (e) { return false; } }
+const DICHT = !Q.has('roh') && wasmGeht();
+const KOPF = 2.5;                                   // Spielraum der Lichtkarten (muss zum Einrechnen passen)
+const BEL = parseFloat(Q.get('bel') || '1.0');      // Belichtung
+const AUGE = 1.62;
+const $ = id => document.getElementById(id);
+const cv = $('c');
+
+// ---------------------------------------------------------------- Grundgeruest
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+let dpr = Math.min(window.devicePixelRatio || 1, Q.has('dpr') ? parseFloat(Q.get('dpr')) : 2);
+renderer.setPixelRatio(dpr);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const szene = new THREE.Scene();
+const kam = new THREE.PerspectiveCamera(62, 1, 0.07, 3000);
+kam.rotation.order = 'YXZ';
+let schmutz = true;
+
+function groesse() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  kam.aspect = w / h;
+  // hochkant: mehr Bildwinkel, damit der Raum nicht eng wirkt
+  const hfovMin = 50 * Math.PI / 180;
+  let v = 62;
+  const vNoetig = 2 * Math.atan(Math.tan(hfovMin / 2) / kam.aspect) * 180 / Math.PI;
+  if (vNoetig > v) v = Math.min(86, vNoetig);
+  kam.fov = v;
+  kam.updateProjectionMatrix();
+  planGroesse();
+  schmutz = true;
+}
+
+// ---------------------------------------------------------------- Laden
+const lade = { teile: 0, fertig: 0, glb: 0 };
+function fortschritt() {
+  const p = Math.min(1, 0.72 * lade.glb + 0.28 * (lade.teile ? lade.fertig / lade.teile : 0));
+  $('balken').firstElementChild.style.width = (p * 100).toFixed(0) + '%';
+}
+const TL = new THREE.TextureLoader();
+function textur(url) {
+  lade.teile++;
+  return new Promise((ok, nein) => TL.load(url, t => { lade.fertig++; fortschritt(); ok(t); }, undefined, () => nein(new Error('Bild fehlt: ' + url))));
+}
+function modell(url) {
+  const l = new GLTFLoader();
+  l.setMeshoptDecoder(MeshoptDecoder);
+  return new Promise((ok, nein) => l.load(url, ok, e => { if (e.total) { lade.glb = e.loaded / e.total; fortschritt(); } }, () => nein(new Error('Modell fehlt'))));
+}
+
+let NAV = null, raster = null;
+const LM = {};
+const spiegelNetze = [];
+
+async function start() {
+  const [nav, a, b, c, d, tal, g] = await Promise.all([
+    fetch('./nav.json').then(r => { if (!r.ok) throw new Error('Wegenetz fehlt'); return r.json(); }),
+    textur('./lm_a.jpg'), textur('./lm_b.jpg'), textur('./lm_c.jpg'), textur('./lm_d.jpg').catch(() => null), textur('./tal.webp'),
+    (DICHT ? modell('./wohnung.glb') : Promise.reject()).catch(() => { lade.glb = 0; return modell('./wohnung_q.glb'); }),
+  ]);
+  lade.glb = 1; fortschritt();
+  NAV = nav;
+  rasterLesen();
+  for (const [k, t] of [['a', a], ['b', b], ['c', c], ['d', d]]) {
+    if (!t) continue;                      // d = Lichtkarte der erzeugten Moebel, gibt es nicht in jeder Wohnung
+    t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.channel = 1;
+    t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter;
+    LM[k] = t;
+  }
+  kulisse(tal);
+  strasse(await textur('./strasse.webp'));
+  await haus();
+  fuge();
+  stoffe(g.scene);
+  szene.add(g.scene);
+  // Start: gleich hinter der Wohnungstuer, Blick in die Wohnung (Ort und Richtung stehen in nav.json)
+  const st = NAV.start;
+  pos.x = st[0]; pos.z = -st[1]; yaw = (NAV.blick ?? 180) * Math.PI / 180; pitch = -0.05;
+  planVorbereiten();
+  groesse();
+  kamSetzen();
+  renderer.compile(szene, kam);
+  spiegeln();
+  $('balken').style.display = 'none';
+  $('los').style.display = 'inline-block';
+  if (Q.has('auto')) los();
+  window.probeBereit = true;
+}
+
+// ---------------------------------------------------------------- Aussicht: Talfoto auf einem fernen Ring
+function kulisse(tal) {
+  tal.colorSpace = THREE.SRGBColorSpace;
+  tal.wrapS = THREE.MirroredRepeatWrapping; tal.wrapT = THREE.ClampToEdgeWrapping;
+  tal.anisotropy = 4;
+  // Himmel- und Wiesenfarbe aus dem Foto
+  const k = document.createElement('canvas'); k.width = 64; k.height = 36;
+  const x = k.getContext('2d', { willReadFrequently: true }); x.drawImage(tal.image, 0, 0, 64, 36);
+  const mittel = (y0, y1) => { const d = x.getImageData(0, y0, 64, y1 - y0).data; let r = 0, g = 0, b = 0, n = d.length / 4;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return new THREE.Color().setRGB(r / n / 255, g / n / 255, b / n / 255, THREE.SRGBColorSpace); };
+  const himmel = mittel(0, 2), boden = mittel(33, 36);
+  szene.background = himmel;
+  const R = 900, TEILE = 4, H = R * (2 * Math.PI / TEILE) * (tal.image.height / tal.image.width), HORIZONT = 0.34;
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false,
+    uniforms: { map: { value: tal }, himmel: { value: himmel }, boden: { value: boden }, teile: { value: TEILE } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D map; uniform vec3 himmel; uniform vec3 boden; uniform float teile; varying vec2 vUv;
+      void main(){ vec3 c = texture2D(map, vec2(vUv.x * teile, vUv.y)).rgb;
+        c = mix(c, himmel, smoothstep(0.90, 1.0, vUv.y)); c = mix(c, boden, smoothstep(0.17, 0.0, vUv.y));
+        gl_FragColor = vec4(c, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 96, 1, true), m);
+  ring.position.y = AUGE + H * HORIZONT - H / 2;
+  ring.rotation.y = THREE.MathUtils.degToRad(parseFloat(Q.get('tal') || String(NAV.tal ?? 100)));
+  ring.renderOrder = -2;
+  szene.add(ring);
+  const wiese = new THREE.Mesh(new THREE.CircleGeometry(R * 1.02, 48), new THREE.MeshBasicMaterial({ color: boden }));
+  wiese.rotation.x = -Math.PI / 2; wiese.position.y = ring.position.y - H / 2 + 0.5; wiese.renderOrder = -2;
+  szene.add(wiese);
+}
+
+// ---- Bodenfuge in den gefliesten Raeumen (deckt die helle Unterkante der Wandfliesen ab)
+function fuge() {
+  const st = new THREE.MeshBasicMaterial({ color: 0x9d8c70 });
+  for (const [x0, y0, x1, y1] of [[-0.036,-6.354,0.456,-6.354],[1.501,-6.354,2.244,-6.354],[2.244,-6.354,2.244,-2.444],[2.244,-2.444,1.131,-2.444],[0.116,-2.444,-0.036,-2.444],[-0.036,-2.444,-0.036,-6.354],[-5.064,-2.29,-3.193,-2.29],[-3.193,-2.29,-3.193,-2.213],[-3.193,-1.447,-3.193,-0.814],[-3.193,-0.814,-5.064,-0.814],[-5.064,-0.814,-5.064,-2.29]]) {
+    const l = Math.hypot(x1 - x0, y1 - y0), m = new THREE.Mesh(new THREE.BoxGeometry(l, 0.024, 0.026), st);
+    m.position.set((x0 + x1) / 2, 0.010, -(y0 + y1) / 2); m.rotation.y = Math.atan2(y1 - y0, x1 - x0); szene.add(m);
+  }
+}
+
+// ---- Strassenseite: echte Fotos vom Weg vor dem Haus (Norden), davor gesetzt
+function strasse(bild) {
+  const PX = 14, OBEN = 0.86, UNTEN = 0.52, STAMM = 227.5, RICHTUNG = 8, HUB = 0.0, R = 880;   // Grad nach Osten, Anhebung als tan
+  bild.colorSpace = THREE.SRGBColorSpace; bild.anisotropy = 4; bild.wrapS = bild.wrapT = THREE.ClampToEdgeWrapping;
+  const bogen = bild.image.width / PX, links = RICHTUNG - STAMM, rechts = links + bogen;
+  const g = new THREE.CylinderGeometry(R, R, R * (OBEN + UNTEN), 96, 1, true, THREE.MathUtils.degToRad(180 - rechts), THREE.MathUtils.degToRad(bogen));
+  const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, 1 - u.getX(i));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: bild, transparent: true, depthWrite: false, side: THREE.BackSide, toneMapped: false, fog: false }));
+  m.position.y = AUGE + R * ((OBEN - UNTEN) / 2 + HUB); m.renderOrder = -1;
+  szene.add(m);
+}
+// ---- Ende Strassenseite
+// ---- Haus aussen: Geschosse darueber, Balkonplatten, Gelaender, Attika (nach Grundrissen und Ansichten), Licht eingerechnet
+let HELL = 1;
+async function haus() {
+  let H, lm;
+  try { [H, lm] = await Promise.all([fetch('./haus.json').then(r => { if (!r.ok) throw 0; return r.json(); }), textur('./haus.jpg')]); } catch { return; }
+  lm.flipY = false; lm.colorSpace = THREE.SRGBColorSpace; lm.channel = 1; lm.generateMipmaps = false; lm.minFilter = lm.magFilter = THREE.LinearFilter;
+  const zahlen = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Float32Array(a.buffer); };
+  HELL = H.hell || 1;                                               // Fassade so hell, dass Sonne und Schatten zu unterscheiden sind
+  for (const q of H.teile) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(zahlen(q.pos), 3)); g.setAttribute('uv1', new THREE.BufferAttribute(zahlen(q.uv), 2));
+    szene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(...q.farbe), lightMap: lm, lightMapIntensity: Math.PI * KOPF * BEL })));
+  }
+  if (H.klar) {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(zahlen(H.klar), 3));
+    szene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xcfe0e4, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })));
+  }
+}
+// ---- Ende Haus aussen
+// ---------------------------------------------------------------- Materialien: Licht ist eingerechnet
+const stoffListe = [];
+function stoffe(wurzel) {
+  const maxAni = renderer.capabilities.getMaxAnisotropy();
+  const neu = new Map();
+  wurzel.traverse(o => {
+    if (!o.isMesh) return;
+    const alt = o.material, nm = alt.name || '';
+    const i = nm.indexOf('__');
+    const art = i > 0 ? nm.slice(0, i) : '', name = i > 0 ? nm.slice(i + 2) : nm;
+    let m = neu.get(nm);
+    if (!m) {
+      const maske = alt.alphaTest > 0 || alt.transparent;
+      if (alt.map) { alt.map.anisotropy = Math.min(8, maxAni); }
+      if (name === 'spiegel') {
+        m = new THREE.MeshBasicMaterial({ color: 0xffffff }); m.userData.spiegel = true;
+      } else if (name.startsWith('licht_')) {
+        m = new THREE.MeshBasicMaterial({ color: name.startsWith('licht_warm') ? 0xffe6bd : 0xfff6e6 });
+      } else if (art === 'a' || art === 'b' || art === 'c' || (art === 'd' && LM.d)) {
+        m = new THREE.MeshBasicMaterial({ map: alt.map || null, color: alt.color.clone(), lightMap: LM[art], lightMapIntensity: Math.PI * KOPF * BEL });
+      } else if (art === 'v') {
+        m = new THREE.MeshBasicMaterial({ map: alt.map || null, color: alt.color.clone().multiplyScalar(KOPF * BEL), vertexColors: true });
+      } else if (art === 'g') {
+        const milch = name.includes('milch');
+        m = new THREE.MeshBasicMaterial({ color: milch ? 0xeef1ef : 0xcfe0e4, transparent: true, opacity: milch ? 0.86 : 0.09, depthWrite: false, side: THREE.DoubleSide });
+      } else if (art === 'l') {
+        m = new THREE.MeshBasicMaterial({ color: 0xe9e6df });
+      } else {
+        m = new THREE.MeshBasicMaterial({ map: alt.map || null, color: alt.color.clone() });
+      }
+      if (art !== 'g') {
+        m.side = (alt.side === THREE.DoubleSide || name.startsWith('vorhang') || maske) ? THREE.DoubleSide : THREE.FrontSide;
+        if (maske) { m.alphaTest = 0.45; m.transparent = false; }
+      }
+      if (name === 'aussenputz') m.color.multiplyScalar(HELL);
+      m.name = nm;
+      neu.set(nm, m); stoffListe.push(m);
+    }
+    o.material = m;
+    if (m.userData.spiegel) spiegelNetze.push(o);
+    o.frustumCulled = true;
+    alt.dispose();
+  });
+}
+
+// Spiegel: jeder Spiegel nimmt einmal seinen eigenen Raum auf
+function spiegeln() {
+  if (!spiegelNetze.length) return;
+  const halb = renderer.extensions.has('EXT_color_buffer_half_float') || renderer.extensions.has('EXT_color_buffer_float');
+  const teile = [], v = new THREE.Vector3();
+  for (const o of spiegelNetze) {
+    o.updateWorldMatrix(true, false);
+    const pa = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : pa.count;
+    const P = i => { v.fromBufferAttribute(pa, idx ? idx.getX(i) : i).applyMatrix4(o.matrixWorld); return [v.x, v.y, v.z]; };
+    const haufen = [];
+    for (let i = 0; i < n; i += 3) {
+      const a = P(i), b = P(i + 1), c = P(i + 2), m = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+      let h = haufen.find(h => Math.hypot(h.c[0] - m[0], h.c[1] - m[1], h.c[2] - m[2]) < 1.0);
+      if (!h) { h = { c: m, pos: [] }; haufen.push(h); }
+      h.pos.push(...a, ...b, ...c);
+    }
+    o.visible = false;
+    for (const h of haufen) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(h.pos, 3));
+      g.computeVertexNormals(); g.computeBoundingBox();
+      const mi = g.boundingBox.getCenter(new THREE.Vector3()), gr = g.boundingBox.getSize(new THREE.Vector3());
+      const nrm = gr.x < gr.z ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+      let plus = 0, minus = 0;                                      // auf welcher Seite liegt der Raum?
+      for (let d = 0.25; d <= 1.6; d += 0.15) { if (gehtBei(mi.x + nrm.x * d, -(mi.z + nrm.z * d))) plus++; if (gehtBei(mi.x - nrm.x * d, -(mi.z - nrm.z * d))) minus++; }
+      if (minus > plus) nrm.negate();
+      const rt = new THREE.WebGLCubeRenderTarget(256, { type: halb ? THREE.HalfFloatType : THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      const kk = new THREE.CubeCamera(0.05, 3000, rt);
+      kk.position.copy(mi).addScaledVector(nrm, 0.10);
+      const netz = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xf2f4f3, envMap: rt.texture, side: THREE.DoubleSide }));
+      netz.visible = false; szene.add(netz); teile.push([netz, kk]);
+    }
+  }
+  for (const [, kk] of teile) kk.update(renderer, szene);
+  for (const [netz] of teile) netz.visible = true;
+  renderer.setRenderTarget(null);
+}
+
+// ---------------------------------------------------------------- Wegenetz
+function rasterLesen() {
+  const b = atob(NAV.raster), n = NAV.nx * NAV.ny;
+  raster = new Uint8Array(n);
+  for (let i = 0; i < n; i++) raster[i] = (b.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
+}
+const zi = x => Math.floor((x - NAV.x0) / NAV.zelle), zj = y => Math.floor((y - NAV.y0) / NAV.zelle);
+const geht = (i, j) => i >= 0 && j >= 0 && i < NAV.nx && j < NAV.ny && raster[j * NAV.nx + i] === 1;
+const gehtBei = (x, y) => geht(zi(x), zj(y));                     // Plan-Koordinaten (y nach Norden)
+const mitte = (i, j) => [NAV.x0 + (i + 0.5) * NAV.zelle, NAV.y0 + (j + 0.5) * NAV.zelle];
+function naechste(x, y, rmax) {
+  const i0 = zi(x), j0 = zj(y);
+  if (geht(i0, j0)) return [i0, j0];
+  const R = Math.ceil(rmax / NAV.zelle); let best = null, bd = 1e9;
+  for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
+    const d = di * di + dj * dj;
+    if (d < bd && d <= R * R && geht(i0 + di, j0 + dj)) { bd = d; best = [i0 + di, j0 + dj]; }
+  }
+  return best;
+}
+function sicht(x0, y0, x1, y1) {
+  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / (NAV.zelle * 0.45)));
+  for (let k = 0; k <= n; k++) { const t = k / n; if (!gehtBei(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t)) return false; }
+  return true;
+}
+function weg(x0, y0, x1, y1) {
+  const s = naechste(x0, y0, 0.8), z = naechste(x1, y1, 1.6);
+  if (!s || !z) return null;
+  const nx = NAV.nx, N = nx * NAV.ny, si = s[1] * nx + s[0], ziel = z[1] * nx + z[0];
+  const g = new Float32Array(N).fill(Infinity), von = new Int32Array(N).fill(-1), zu = new Uint8Array(N);
+  const hk = [], hf = [];                                           // Halde
+  const rein = (k, f) => { let i = hk.length; hk.push(k); hf.push(f);
+    while (i > 0) { const p = (i - 1) >> 1; if (hf[p] <= hf[i]) break; [hk[p], hk[i]] = [hk[i], hk[p]]; [hf[p], hf[i]] = [hf[i], hf[p]]; i = p; } };
+  const raus = () => { const k = hk[0], lk = hk.pop(), lf = hf.pop();
+    if (hk.length) { hk[0] = lk; hf[0] = lf; let i = 0;
+      for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < hk.length && hf[l] < hf[m]) m = l; if (r < hk.length && hf[r] < hf[m]) m = r;
+        if (m === i) break; [hk[m], hk[i]] = [hk[i], hk[m]]; [hf[m], hf[i]] = [hf[i], hf[m]]; i = m; } }
+    return k; };
+  const zx = z[0], zy = z[1];
+  const h = k => { const dx = Math.abs((k % nx) - zx), dy = Math.abs(((k / nx) | 0) - zy); return (dx + dy) + (Math.SQRT2 - 2) * Math.min(dx, dy); };
+  g[si] = 0; rein(si, h(si));
+  while (hk.length) {
+    const k = raus(); if (zu[k]) continue; zu[k] = 1;
+    if (k === ziel) break;
+    const i = k % nx, j = (k / nx) | 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      if (!di && !dj) continue;
+      const a = i + di, b = j + dj; if (!geht(a, b)) continue;
+      if (di && dj && (!geht(i + di, j) || !geht(i, j + dj))) continue;
+      const q = b * nx + a; if (zu[q]) continue;
+      const ng = g[k] + (di && dj ? Math.SQRT2 : 1);
+      if (ng < g[q]) { g[q] = ng; von[q] = k; rein(q, ng + h(q)); }
+    }
+  }
+  if (von[ziel] < 0 && ziel !== si) return null;
+  const roh = []; for (let k = ziel; k >= 0; k = von[k]) { roh.push(mitte(k % nx, (k / nx) | 0)); if (k === si) break; }
+  roh.reverse();
+  if (gehtBei(x0, y0)) roh[0] = [x0, y0];
+  if (gehtBei(x1, y1)) roh[roh.length - 1] = [x1, y1];
+  const glatt = [roh[0]]; let a = 0;                                // gerade ziehen, wo freie Sicht ist
+  while (a < roh.length - 1) { let b = roh.length - 1; while (b > a + 1 && !sicht(roh[a][0], roh[a][1], roh[b][0], roh[b][1])) b--; glatt.push(roh[b]); a = b; }
+  return glatt;
+}
+
+// ---------------------------------------------------------------- Stand, Blick, Gehen
+const pos = { x: 0, z: 0 };
+let yaw = 0, pitch = -0.03;
+let pfad = null, pfadS = 0, pfadL = 0, tempo = 0, folgtBlick = true;
+const tasten = new Set();
+function kamSetzen() { kam.position.set(pos.x, AUGE, pos.z); kam.rotation.set(pitch, yaw, 0); schmutz = true; }
+function gehe(px, py) {                                             // Plan-Koordinaten
+  const p = weg(pos.x, -pos.z, px, py);
+  if (!p || p.length < 2) return false;
+  pfad = p; pfadS = 0; pfadL = 0; folgtBlick = true;
+  for (let i = 1; i < p.length; i++) pfadL += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+  if (pfadL < 0.12) { pfad = null; return false; }
+  const z = p[p.length - 1];
+  if (RUHIG) { pos.x = z[0]; pos.z = -z[1]; pfad = null; kamSetzen(); raumZeigen(); return true; }   // ohne Fahrt, direkt ans Ziel
+  marke.position.set(z[0], 0.02, -z[1]); marke.visible = true; marke.material.opacity = 0.9;
+  return true;
+}
+function aufPfad(s) {
+  let r = s;
+  for (let i = 1; i < pfad.length; i++) {
+    const d = Math.hypot(pfad[i][0] - pfad[i - 1][0], pfad[i][1] - pfad[i - 1][1]);
+    if (r <= d || i === pfad.length - 1) { const t = d > 0 ? Math.min(1, r / d) : 1; return [pfad[i - 1][0] + (pfad[i][0] - pfad[i - 1][0]) * t, pfad[i - 1][1] + (pfad[i][1] - pfad[i - 1][1]) * t]; }
+    r -= d;
+  }
+  return pfad[pfad.length - 1];
+}
+const winkel = d => Math.atan2(Math.sin(d), Math.cos(d));
+function schritt(dt) {
+  let bewegt = false;
+  if (pfad) {
+    const vmax = pfadL > 9 ? 3.4 : 2.0, rest = pfadL - pfadS;
+    tempo = Math.min(vmax, tempo + 5.0 * dt, Math.sqrt(2 * 3.2 * Math.max(rest, 0)) + 0.25);
+    pfadS = Math.min(pfadL, pfadS + tempo * dt);
+    const p = aufPfad(pfadS); pos.x = p[0]; pos.z = -p[1];
+    if (folgtBlick && rest > 0.5) {
+      const v = aufPfad(Math.min(pfadL, pfadS + 1.0)), dx = v[0] - p[0], dy = v[1] - p[1];
+      if (dx * dx + dy * dy > 0.01) yaw += winkel(Math.atan2(-dx, dy) - yaw) * (1 - Math.exp(-dt / 0.32));
+    }
+    marke.material.opacity = Math.min(0.9, rest * 1.2);
+    if (pfadS >= pfadL - 1e-3) { pfad = null; tempo = 0; marke.visible = false; }
+    bewegt = true;
+  } else if (tasten.size) {
+    let v = 0, q = 0, d = 0;
+    if (tasten.has('KeyW') || tasten.has('ArrowUp')) v += 1;
+    if (tasten.has('KeyS') || tasten.has('ArrowDown')) v -= 1;
+    if (tasten.has('KeyD')) q += 1;
+    if (tasten.has('KeyA')) q -= 1;
+    if (tasten.has('ArrowLeft') || tasten.has('KeyQ')) d += 1;
+    if (tasten.has('ArrowRight') || tasten.has('KeyE')) d -= 1;
+    if (d) { yaw += d * 1.7 * dt; bewegt = true; }
+    if (v || q) {
+      const l = Math.hypot(v, q), s = 2.0 * dt / l;
+      const fx = -Math.sin(yaw), fy = Math.cos(yaw);                // vorwaerts im Plan
+      const dx = (fx * v + fy * q) * s, dy = (fy * v - fx * q) * s;
+      const px = pos.x, py = -pos.z;
+      if (gehtBei(px + dx, py + dy)) { pos.x += dx; pos.z -= dy; }
+      else if (gehtBei(px + dx, py)) { pos.x += dx; }
+      else if (gehtBei(px, py + dy)) { pos.z -= dy; }
+      bewegt = true;
+    }
+  }
+  if (bewegt) { kamSetzen(); raumZeigen(); }
+  return bewegt;
+}
+
+// Zielmarke und Zeiger am Boden
+const marke = new THREE.Mesh(new THREE.RingGeometry(0.13, 0.19, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, depthWrite: false }));
+marke.rotation.x = -Math.PI / 2; marke.visible = false; marke.renderOrder = 5; szene.add(marke);
+const zeiger = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.20, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false }));
+zeiger.rotation.x = -Math.PI / 2; zeiger.visible = false; zeiger.renderOrder = 5; szene.add(zeiger);
+
+const strahl = new THREE.Raycaster(); strahl.far = 40;
+const ebene = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function bodenpunkt(cx, cy, genau) {
+  const r = cv.getBoundingClientRect();
+  const n = new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+  strahl.setFromCamera(n, kam);
+  let p = null;
+  if (genau) {
+    const t = strahl.intersectObjects(szene.children, true).find(h => h.object.isMesh && h.object.material && !h.object.material.transparent && h.object !== marke && h.object !== zeiger && h.distance < 40 && h.object.renderOrder > -2);
+    if (t) p = t.point;
+  }
+  if (!p) { const q = new THREE.Vector3(); if (strahl.ray.direction.y < -0.02 && strahl.ray.intersectPlane(ebene, q)) p = q; }
+  if (!p) return null;
+  if (p.distanceTo(kam.position) > 30) return null;
+  const z = naechste(p.x, -p.z, 1.4);
+  if (!z) return null;
+  const m = mitte(z[0], z[1]);
+  return gehtBei(p.x, -p.z) ? [p.x, -p.z] : m;
+}
+
+// ---------------------------------------------------------------- Eingaben
+let zug = null, beruehrt = false;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); cv.focus({ preventScroll: true });
+  zug = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), weit: false };
+  cv.classList.add('zieht');
+});
+cv.addEventListener('pointermove', e => {
+  if (zug && e.pointerId === zug.id) {
+    const dx = e.clientX - zug.x, dy = e.clientY - zug.y; zug.x = e.clientX; zug.y = e.clientY;
+    if (!zug.weit && Math.hypot(e.clientX - zug.x0, e.clientY - zug.y0) > 7) zug.weit = true;
+    if (zug.weit) {
+      const k = (kam.fov * Math.PI / 180) / window.innerHeight * 1.15;
+      yaw += dx * k; pitch = Math.max(-1.05, Math.min(1.05, pitch + dy * k));
+      folgtBlick = false; zeiger.visible = false; kamSetzen(); hinweisWeg();
+    }
+  } else if (e.pointerType === 'mouse' && !pfad) {
+    const p = bodenpunkt(e.clientX, e.clientY, false);
+    if (p) { zeiger.position.set(p[0], 0.021, -p[1]); zeiger.visible = true; } else zeiger.visible = false;
+    schmutz = true;
+  }
+});
+function losgelassen(e) {
+  if (!zug || e.pointerId !== zug.id) return;
+  const kurz = !zug.weit && performance.now() - zug.t < 600;
+  zug = null; cv.classList.remove('zieht');
+  if (kurz && e.type === 'pointerup') { const p = bodenpunkt(e.clientX, e.clientY, true); if (p && gehe(p[0], p[1])) { zeiger.visible = false; hinweisWeg(); } }
+}
+cv.addEventListener('pointerup', losgelassen);
+cv.addEventListener('pointercancel', losgelassen);
+cv.addEventListener('pointerleave', () => { zeiger.visible = false; schmutz = true; });
+window.addEventListener('keydown', e => { if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) { tasten.add(e.code); pfad = null; marke.visible = false; hinweisWeg(); e.preventDefault(); } });
+window.addEventListener('keyup', e => tasten.delete(e.code));
+window.addEventListener('blur', () => tasten.clear());
+window.addEventListener('resize', groesse);
+function hinweisWeg() { if (!beruehrt) { beruehrt = true; setTimeout(() => $('hinweis').classList.add('aus'), 1200); } }
+
+// ---------------------------------------------------------------- Kleiner Grundriss
+const pl = $('plan'), px2 = pl.getContext('2d');
+let PB = null, planBild = null;
+function planVorbereiten() {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const [x, y] of NAV.umriss) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  PB = { x0: x0 - 0.5, y0: y0 - 0.5, x1: x1 + 0.5, y1: y1 + 0.5 };
+}
+function planGroesse() {
+  if (!PB) return;
+  const w = pl.clientWidth, h = Math.round(w * (PB.y1 - PB.y0) / (PB.x1 - PB.x0)), d = Math.min(window.devicePixelRatio || 1, 2);
+  pl.style.height = h + 'px'; pl.width = Math.round(w * d); pl.height = Math.round(h * d);
+  planBild = null; planZeichnen();
+}
+const PX = x => (x - PB.x0) / (PB.x1 - PB.x0) * pl.width, PY = y => (PB.y1 - y) / (PB.y1 - PB.y0) * pl.height;
+function planZeichnen() {
+  if (!PB || !pl.width) return;
+  if (!planBild) {
+    const k = document.createElement('canvas'); k.width = pl.width; k.height = pl.height; const c = k.getContext('2d');
+    const bahn = pts => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(PX(x), PY(y)) : c.moveTo(PX(x), PY(y))); c.closePath(); };
+    c.fillStyle = 'rgba(255,255,255,.10)'; bahn(NAV.umriss); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.07)'; for (const m of NAV.moebel) { bahn(m); c.fill(); }
+    c.fillStyle = 'rgba(244,241,234,.92)'; for (const w of NAV.waende) { bahn(w); c.fill(); }
+    const f = Math.max(8, pl.width / 34);
+    c.font = `500 ${f}px -apple-system, "Segoe UI", Roboto, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(255,255,255,.62)';
+    if (pl.width >= 420) for (const r of NAV.raeume) c.fillText(r.n, PX(r.p[0]), PY(r.p[1]));
+    planBild = k;
+  }
+  px2.clearRect(0, 0, pl.width, pl.height); px2.drawImage(planBild, 0, 0);
+  const x = PX(pos.x), y = PY(-pos.z), r = Math.max(4, pl.width / 60);
+  const fx = -Math.sin(yaw), fy = Math.cos(yaw), a = Math.atan2(-fy, fx), o = 0.55;
+  px2.beginPath(); px2.moveTo(x, y); px2.arc(x, y, r * 5, a - o, a + o); px2.closePath();
+  const g = px2.createRadialGradient(x, y, 0, x, y, r * 5); g.addColorStop(0, 'rgba(232,163,61,.75)'); g.addColorStop(1, 'rgba(232,163,61,0)');
+  px2.fillStyle = g; px2.fill();
+  px2.beginPath(); px2.arc(x, y, r, 0, 7); px2.fillStyle = '#e8a33d'; px2.fill(); px2.lineWidth = Math.max(1.5, r / 3); px2.strokeStyle = '#fff'; px2.stroke();
+  if (pfad) { const z = pfad[pfad.length - 1]; px2.beginPath(); px2.arc(PX(z[0]), PY(z[1]), r * 0.7, 0, 7); px2.strokeStyle = 'rgba(255,255,255,.9)'; px2.stroke(); }
+}
+pl.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const r = pl.getBoundingClientRect();
+  const x = PB.x0 + (e.clientX - r.left) / r.width * (PB.x1 - PB.x0), y = PB.y1 - (e.clientY - r.top) / r.height * (PB.y1 - PB.y0);
+  const z = naechste(x, y, 2.0);
+  if (z) { const m = mitte(z[0], z[1]); if (gehe(m[0], m[1])) hinweisWeg(); }
+});
+
+// Raumname: naechstes Schild im selben Raumstueck
+function inFlaeche(p, x, y) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+let raumAlt = '';
+function raumZeigen() {
+  const x = pos.x, y = -pos.z;
+  let s = -1; for (let i = 0; i < NAV.stuecke.length; i++) if (inFlaeche(NAV.stuecke[i], x, y)) { s = i; break; }
+  let best = null, bd = 1e9;
+  for (const r of NAV.raeume) { if (s >= 0 && r.s !== s) continue; const d = Math.hypot(r.p[0] - x, r.p[1] - y); if (d < bd) { bd = d; best = r; } }
+  if (best && best.n !== raumAlt) { raumAlt = best.n; $('raum').textContent = best.n; }
+}
+
+// ---------------------------------------------------------------- Schleife
+let zuletzt = performance.now(), fz = [], ruhig = 0;
+function bild(jetzt) {
+  requestAnimationFrame(bild);
+  const dt = Math.min(0.05, (jetzt - zuletzt) / 1000); zuletzt = jetzt;
+  if (!NAV) return;
+  const bewegt = schritt(dt);
+  if (bewegt || schmutz) {
+    renderer.render(szene, kam); planZeichnen(); schmutz = false;
+    if (bewegt) {                                                   // ruckelt es, wird die Aufloesung kleiner
+      fz.push(dt); if (fz.length >= 45) { const m = fz.reduce((a, b) => a + b, 0) / fz.length; fz = [];
+        if (m > 0.030 && dpr > 1) { dpr = Math.max(1, dpr - 0.34); renderer.setPixelRatio(dpr); groesse(); } }
+    }
+  }
+}
+
+function los() {
+  $('lade').classList.add('aus');
+  for (const id of ['kopf', 'plan', 'hinweis']) $(id).classList.remove('aus');
+  groesse(); raumZeigen(); cv.focus({ preventScroll: true });
+}
+$('los').addEventListener('click', los);
+
+// Pruefhilfen (Plan-Koordinaten, Winkel in Grad; 0 = Blick nach Norden, 90 = Westen)
+window.probe = {
+  wo: () => ({ x: +pos.x.toFixed(3), y: +(-pos.z).toFixed(3), blick: +(yaw * 180 / Math.PI).toFixed(1), raum: raumAlt, geht: !!pfad, dpr }),
+  stell: (x, y, blick, neig = -2) => { pfad = null; pos.x = x; pos.z = -y; yaw = blick * Math.PI / 180; pitch = neig * Math.PI / 180; kamSetzen(); raumZeigen(); renderer.render(szene, kam); planZeichnen(); },
+  geh: (x, y) => gehe(x, y),
+  weg: (x0, y0, x1, y1) => weg(x0, y0, x1, y1),
+  frei: (x, y) => gehtBei(x, y),
+  zahlen: () => ({ dreiecke: renderer.info.render.triangles, aufrufe: renderer.info.render.calls, texturen: renderer.info.memory.textures, stoffe: stoffListe.length }),
+};
+
+requestAnimationFrame(bild);
+start().catch(e => { console.error(e); $('balken').style.display = 'none'; const f = $('fehler'); f.style.display = 'block'; f.textContent = 'Die Wohnung konnte nicht geladen werden. ' + (e && e.message ? e.message : ''); });
+</script>
+</body>
+</html>
