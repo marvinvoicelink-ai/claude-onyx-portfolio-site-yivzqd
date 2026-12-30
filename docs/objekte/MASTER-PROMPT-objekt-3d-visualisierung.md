@@ -176,7 +176,7 @@ Mehraufwand: rund ein halber bis ganzer Arbeitstag pro Objekt für das Modell, d
 (Am Hagen 21: ~1.500 Cr Korrekturen, fast alle wegen falsch platzierter Bauteile).
 
 ## Standard für alle neuen Objekte: begehbare Wohnung (verbindlich, Marvin 30.12.2026)
-Marvin, 30.12.2026, zur Vorlage „Wohnung 2 zum Reingehen“ (https://claude.ai/artifact/QqViLeEDJEn2cZidgVDbb2): „So wie hier.“
+Marvin, 30.12.2026, zur Vorlage „Wohnung 2 zum Reingehen“ (Link steht im CRM-Repo, `laeufer/FIRMA.md`): „So wie hier.“
 Ersetzt den Abschnitt vom 28.12.2026 („Rundgang mit Standpunkten“, feste Standpunkte mit Rundumbildern).
 
 Bedienung: Boden antippen = dorthin gehen. Ziehen = umsehen. Kleiner Grundriss mit Standort und Blickrichtung, antippen = dorthin gehen.
@@ -195,7 +195,7 @@ begehbaren Fläche, Umriss, Wänden, Möbeln und Raumnamen; `tal.webp` als Aussi
 einmal auf; die Auflösung sinkt von selbst, wenn es ruckelt.
 
 Grenzen: Kennzeichnung „KI-Visualisierung“, sobald etwas von der KI stammt, dazu „Ausstattung und Möblierung unverbindlich“.
-Kunde gibt jede Wohnung frei. Bewerben erst nach Marvins Freigabe der Demo. Offen: ob Scrollen als „weitergehen“ dazukommt.
+Kunde gibt jede Wohnung frei. Bewerben erst nach Marvins Freigabe der Demo. Kein Scrollen in der Wohnung, bis Marvin etwas anderes sagt. Bauweg und Werkzeuge: CRM-Repo, `laeufer/werkzeuge/reingehen/`.
 
 Erfahrung aus Am Hagen 21, die dazu geführt hat: Freie KI-Fahrten von Raum zu Raum erfinden Wände und Türen; ein Schwenk im
 Standbild zeigt nie die Wand hinter der Kamera; Drehungen je Raum kosten Credits und Prüfung für jedes Bild; nachträgliche
