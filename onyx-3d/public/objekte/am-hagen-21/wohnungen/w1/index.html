@@ -42,6 +42,20 @@
   #los:focus-visible, #plan:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
   #los:active { transform: scale(.97); }
   #fehler { color: #ffb4a8; display: none; }
+  #bodenwahl { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(40px + env(safe-area-inset-bottom)); z-index: 2;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px; transition: opacity .3s; }
+  #bodenwahl > button { appearance: none; font: 600 14px/1 var(--schrift); color: var(--tinte); min-height: 44px; padding: 0 18px 0 10px; display: flex; align-items: center; gap: 10px;
+    background: var(--grund); border: 1px solid var(--rand); border-radius: 999px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; }
+  #bodenwahl i { display: block; border-radius: 50%; width: 26px; height: 26px; background-size: cover; border: 1px solid rgba(255, 255, 255, .35); }
+  #boeden { width: 196px; padding: 8px; border-radius: 16px; background: rgba(17, 17, 17, .8); border: 1px solid var(--rand); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  #boeden[hidden] { display: none; }
+  #boeden button { appearance: none; width: 100%; min-height: 44px; padding: 4px 8px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 10px; background: none; color: var(--tinte);
+    font: 500 14px/1.2 var(--schrift); text-align: left; cursor: pointer; }
+  #boeden button i { width: 34px; height: 34px; border-radius: 8px; flex: none; }
+  #boeden button[aria-checked="true"] { background: rgba(232, 163, 61, .2); font-weight: 700; }
+  #boeden button[aria-checked="true"] i { border: 2px solid var(--akzent); }
+  #boeden p { margin: 6px 8px 4px; font-size: 11.5px; opacity: .75; }
+  #bodenwahl button:focus-visible { outline: 2px solid var(--tinte); outline-offset: 2px; }
   .aus { opacity: 0; pointer-events: none; }
 </style>
 </head>
@@ -50,6 +64,10 @@
 <div id="kopf" class="pille aus"><b>Wohnung 1</b> <span>· <span id="raum">Flur</span></span></div>
 <canvas id="plan" class="aus" aria-label="Grundriss"></canvas>
 <div id="hinweis" class="pille aus">Tippen: gehen · Ziehen: umsehen</div>
+<div id="bodenwahl" class="aus">
+  <div id="boeden" role="radiogroup" aria-label="Boden wählen" hidden></div>
+  <button id="bodenknopf" type="button" aria-expanded="false" aria-controls="boeden"><i></i>Boden</button>
+</div>
 <div id="kenn">KI-Visualisierung – Ausstattung und Möblierung unverbindlich</div>
 <div id="lade">
   <h1>Wohnung 1</h1>
@@ -148,6 +166,7 @@ async function start() {
   kamSetzen();
   renderer.compile(szene, kam);
   spiegeln();
+  flugLook(); spiegelNeu();
   $('balken').style.display = 'none';
   $('los').style.display = 'inline-block';
   if (Q.has('auto')) los();
@@ -165,6 +184,7 @@ function kulisse(tal) {
   const mittel = (y0, y1) => { const d = x.getImageData(0, y0, 64, y1 - y0).data; let r = 0, g = 0, b = 0, n = d.length / 4;
     for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return new THREE.Color().setRGB(r / n / 255, g / n / 255, b / n / 255, THREE.SRGBColorSpace); };
   const himmel = mittel(0, 2), boden = mittel(33, 36);
+  for (const f of [himmel, boden]) { const gr = f.r * 0.3 + f.g * 0.59 + f.b * 0.11; f.setRGB((gr + (f.r - gr) * 1.12) * 1.06, (gr + (f.g - gr) * 1.12) * 1.04, (gr + (f.b - gr) * 1.12) * 1.02); }
   szene.background = himmel;
   const R = 900, TEILE = 4, H = R * (2 * Math.PI / TEILE) * (tal.image.height / tal.image.width), HORIZONT = 0.34;
   const m = new THREE.ShaderMaterial({
@@ -172,7 +192,7 @@ function kulisse(tal) {
     uniforms: { map: { value: tal }, himmel: { value: himmel }, boden: { value: boden }, teile: { value: TEILE } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `uniform sampler2D map; uniform vec3 himmel; uniform vec3 boden; uniform float teile; varying vec2 vUv;
-      void main(){ vec3 c = texture2D(map, vec2(vUv.x * teile, vUv.y)).rgb;
+      void main(){ vec3 c = texture2D(map, vec2(vUv.x * teile, vUv.y)).rgb; { float gr = dot(c, vec3(0.3, 0.59, 0.11)); c = clamp(mix(vec3(gr), c, 1.12) * vec3(1.06, 1.04, 1.02), 0.0, 1.0); }   // Foto nur leicht frischer entwickelt
         c = mix(c, himmel, smoothstep(0.90, 1.0, vUv.y)); c = mix(c, boden, smoothstep(0.17, 0.0, vUv.y));
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
@@ -196,6 +216,7 @@ function strasse(bild) {
   const g = new THREE.CylinderGeometry(R, R, R * (OBEN + UNTEN), 96, 1, true, THREE.MathUtils.degToRad(180 - rechts), THREE.MathUtils.degToRad(bogen));
   const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, 1 - u.getX(i));
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: bild, transparent: true, depthWrite: false, side: THREE.BackSide, toneMapped: false, fog: false }));
+  m.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float gr = dot(outgoingLight, vec3(0.3, 0.59, 0.11)); outgoingLight = clamp(mix(vec3(gr), outgoingLight, 1.08) * vec3(1.04, 1.02, 1.0), 0.0, 1.0);\n#include <opaque_fragment>'); };
   m.position.y = AUGE + R * ((OBEN - UNTEN) / 2 + HUB); m.renderOrder = -1;
   szene.add(m);
 }
@@ -264,6 +285,57 @@ function stoffe(wurzel) {
   });
 }
 
+// ---- Flug-Look: warmes Licht und mehr Tiefe fuer alle Innenflaechen; Boden, Stein, Holzfronten und Glas spiegeln weich,
+// was rund um den Wohnraum hell ist (Fenster, Himmel). ?matt schaltet beides ab.
+const GLANZ = [['parkett', 0.075, 0.62, 2.0], ['travertin', 0.05, 0.40, 2.6], ['arbeitsplatte', 0.05, 0.40, 2.6], ['fliese', 0.04, 0.35, 3.0], ['glas_schwarz', 0.06, 0.55, 1.5],
+  ['eiche_front', 0.02, 0.16, 3.6], ['nuss_front', 0.03, 0.22, 3.2], ['neu_esstisch', 0.03, 0.26, 3.2], ['neu_couchtisch', 0.03, 0.28, 3.0], ['eiche', 0.02, 0.18, 3.4], ['neu_sessel', 0.02, 0.14, 3.6], ['neu_hocker', 0.02, 0.14, 3.6]];
+function flugLook() {
+  if (Q.has('matt')) return;
+  const halb = renderer.extensions.has('EXT_color_buffer_half_float') || renderer.extensions.has('EXT_color_buffer_float');
+  const r0 = NAV.raeume.find(r => r.n.startsWith('Wohnen')) || NAV.raeume[0], r1 = NAV.raeume.find(r => r.n.startsWith('Essen')) || r0;
+  const mitte = new THREE.Vector3((r0.p[0] + r1.p[0]) / 2, 1.15, -(r0.p[1] + r1.p[1]) / 2);
+  const rt = new THREE.WebGLCubeRenderTarget(256, { type: halb ? THREE.HalfFloatType : THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const kk = new THREE.CubeCamera(0.05, 3000, rt); kk.position.copy(mitte); szene.add(kk); kk.update(renderer, szene); szene.remove(kk);
+  for (const m of stoffListe) {
+    if (!m.isMeshBasicMaterial || m.transparent || m.userData.spiegel || m.name.includes('licht_')) continue;
+    const g = GLANZ.find(q => m.name.split('__')[1]?.replace('ph_', '').startsWith(q[0]));
+    m.onBeforeCompile = s => {
+      let hell = `
+        {
+          vec3 anz = pow(clamp(outgoingLight * vec3(0.975, 0.885, 0.84), 0.0, 4.0), vec3(1.0 / 2.2));   // warm wie im Flug
+          vec3 tief = anz * anz * (3.0 - 2.0 * min(anz, vec3(1.0)));                                        // mehr Kontrast
+          anz = mix(anz, min(tief, anz * 1.12), 0.45);
+          float grau = dot(anz, vec3(0.3, 0.59, 0.11)); anz = max(mix(vec3(grau), anz, 1.10), 0.0);
+          outgoingLight = pow(anz, vec3(2.2));
+        }`;
+      if (g) {
+        s.uniforms.glanzBild = { value: rt.texture }; s.uniforms.glanzMitte = { value: mitte }; s.uniforms.glanzW = { value: new THREE.Vector3(g[1], g[2], g[3]) };
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOrt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOrt = (modelMatrix * vec4(position, 1.0)).xyz;');
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOrt; uniform samplerCube glanzBild; uniform vec3 glanzMitte; uniform vec3 glanzW;');
+        hell += `
+        {
+          vec3 zuAuge = normalize(cameraPosition - vOrt);
+          vec3 nn = ${g[0] === 'parkett' ? 'vec3(0.0, 1.0, 0.0)' : 'normalize(cross(dFdx(vOrt), dFdy(vOrt)))'};
+          if (dot(nn, zuAuge) < 0.0) nn = -nn;
+          vec3 strahl = reflect(-zuAuge, nn);
+          vec3 ab = vOrt - glanzMitte;                              // Spiegelbild auf einen Zylinder um den Wohnraum beziehen
+          float qa = max(dot(strahl.xz, strahl.xz), 1e-4), qb = dot(ab.xz, strahl.xz), qc = dot(ab.xz, ab.xz) - 25.0;
+          vec3 hin = ab + strahl * ((-qb + sqrt(max(qb * qb - qa * qc, 0.0))) / qa);
+          vec3 spiegelbild = textureLod(glanzBild, hin, glanzW.z).rgb;
+          spiegelbild = mix(vec3(dot(spiegelbild, vec3(0.3, 0.59, 0.11))), spiegelbild, 0.25);   // Himmel nicht blau auf Holz (sonst violett)
+          spiegelbild *= mix(vec3(1.0), outgoingLight / max(dot(outgoingLight, vec3(0.3, 0.59, 0.11)), 0.02), 0.6);   // Holz behaelt auch im Glanz seine Farbe
+          float flach = pow(1.0 - clamp(dot(nn, zuAuge), 0.0, 1.0), 3.0);
+          float nah = 1.0 - smoothstep(4.5, 7.5, length(ab.xz));
+          outgoingLight = mix(outgoingLight, spiegelbild, (glanzW.x + glanzW.y * flach) * nah);
+        }`;
+      }
+      s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', hell + '\n#include <opaque_fragment>');
+    };
+    m.customProgramCacheKey = () => 'flug' + (g ? g[0] : '');
+    m.needsUpdate = true;
+  }
+}
+// ---- Ende Flug-Look
 // Spiegel: jeder Spiegel nimmt einmal seinen eigenen Raum auf
 function spiegeln() {
   if (!spiegelNetze.length) return;
@@ -286,20 +358,26 @@ function spiegeln() {
       g.setAttribute('position', new THREE.Float32BufferAttribute(h.pos, 3));
       g.computeVertexNormals(); g.computeBoundingBox();
       const mi = g.boundingBox.getCenter(new THREE.Vector3()), gr = g.boundingBox.getSize(new THREE.Vector3());
-      const nrm = gr.x < gr.z ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+      const nrm = new THREE.Vector3(); { let best = 0; const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), q = h.pos, summe = [];
+        for (let i = 0; i < q.length; i += 9) { A.set(q[i], q[i + 1], q[i + 2]); B.set(q[i + 3], q[i + 4], q[i + 5]).sub(A); C.set(q[i + 6], q[i + 7], q[i + 8]).sub(A); B.cross(C); const f = B.length(); if (f > best) { best = f; nrm.copy(B).setY(0).normalize(); } } }
       let plus = 0, minus = 0;                                      // auf welcher Seite liegt der Raum?
       for (let d = 0.25; d <= 1.6; d += 0.15) { if (gehtBei(mi.x + nrm.x * d, -(mi.z + nrm.z * d))) plus++; if (gehtBei(mi.x - nrm.x * d, -(mi.z - nrm.z * d))) minus++; }
       if (minus > plus) nrm.negate();
-      const rt = new THREE.WebGLCubeRenderTarget(256, { type: halb ? THREE.HalfFloatType : THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      const rt = new THREE.WebGLCubeRenderTarget(renderer.capabilities.maxTextureSize >= 8192 ? 640 : 384, { type: halb ? THREE.HalfFloatType : THREE.UnsignedByteType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
       const kk = new THREE.CubeCamera(0.05, 3000, rt);
-      kk.position.copy(mi).addScaledVector(nrm, 0.10);
+      kk.position.copy(mi).addScaledVector(nrm, 0.16);
       const netz = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xf2f4f3, envMap: rt.texture, side: THREE.DoubleSide }));
       netz.visible = false; szene.add(netz); teile.push([netz, kk]);
     }
   }
-  for (const [, kk] of teile) kk.update(renderer, szene);
-  for (const [netz] of teile) netz.visible = true;
-  renderer.setRenderTarget(null);
+  spiegelTeile = teile; spiegelNeu();
+}
+let spiegelTeile = [];
+function spiegelNeu() {                                      // jeder Spiegel nimmt seinen Raum (neu) auf
+  for (const [netz] of spiegelTeile) netz.visible = false;
+  for (const [, kk] of spiegelTeile) kk.update(renderer, szene);
+  for (const [netz] of spiegelTeile) netz.visible = true;
+  renderer.setRenderTarget(null); schmutz = true;
 }
 
 // ---------------------------------------------------------------- Wegenetz
@@ -568,10 +646,45 @@ function bild(jetzt) {
 
 function los() {
   $('lade').classList.add('aus');
-  for (const id of ['kopf', 'plan', 'hinweis']) $(id).classList.remove('aus');
+  for (const id of ['kopf', 'plan', 'hinweis', 'bodenwahl']) $(id).classList.remove('aus');
   groesse(); raumZeigen(); cv.focus({ preventScroll: true });
 }
 $('los').addEventListener('click', los);
+
+// ---------------------------------------------------------------- Boden wechseln (Beispiele, unverbindlich). Baeder und Balkone bleiben, wie sie sind.
+const BOEDEN = [['eiche_hell', 'Eiche hell'], ['eiche_dunkel', 'Eiche dunkel'], ['fliese_hell', 'Fliese hell'], ['fliese_dunkel', 'Fliese dunkel']];
+const bodenBilder = new Map(); let bodenJetzt = 'eiche_hell', bodenZiel = 'eiche_hell';
+const bodenStoff = () => stoffListe.find(m => (m.name.split('__')[1] || m.name).startsWith('parkett'));
+async function bodenSetzen(id) {
+  const m = bodenStoff(); if (!m || !m.map) return;
+  bodenZiel = id;
+  if (!bodenBilder.has('eiche_hell')) bodenBilder.set('eiche_hell', m.map);
+  let b = bodenBilder.get(id);
+  if (!b) {
+    const alt = bodenBilder.get('eiche_hell');
+    try { b = await textur(`../boden/${id}.jpg`); } catch { bodenZiel = bodenJetzt; return; }
+    b.colorSpace = THREE.SRGBColorSpace; b.flipY = false; b.wrapS = b.wrapT = THREE.RepeatWrapping; b.anisotropy = alt.anisotropy;
+    b.channel = alt.channel; b.offset.copy(alt.offset); b.repeat.copy(alt.repeat); b.rotation = alt.rotation; b.center.copy(alt.center); b.needsUpdate = true;
+    bodenBilder.set(id, b);
+  }
+  if (bodenZiel !== id) return;                                     // inzwischen etwas anderes angetippt
+  bodenJetzt = id; m.map = b; spiegelNeu(); bodenZeigen();
+}
+function bodenZeigen() {
+  for (const k of $('boeden').querySelectorAll('button')) k.setAttribute('aria-checked', String(k.dataset.boden === bodenJetzt));
+  $('bodenknopf').querySelector('i').style.backgroundImage = `url(../boden/${bodenJetzt}_klein.jpg)`;
+}
+function bodenAuf(auf) { $('boeden').hidden = !auf; $('bodenknopf').setAttribute('aria-expanded', String(auf)); }
+for (const [id, name] of BOEDEN) {
+  const k = document.createElement('button'); k.type = 'button'; k.dataset.boden = id; k.setAttribute('role', 'radio');
+  const i = document.createElement('i'); i.style.backgroundImage = `url(../boden/${id}_klein.jpg)`;
+  k.append(i, name); k.addEventListener('click', () => { bodenSetzen(id); if (innerWidth <= 720) { bodenAuf(false); $('bodenknopf').focus({ preventScroll: true }); } }); $('boeden').append(k);
+}
+{ const p = document.createElement('p'); p.textContent = 'Beispiel, unverbindlich'; $('boeden').append(p); }
+$('bodenknopf').addEventListener('click', () => bodenAuf($('boeden').hidden));
+cv.addEventListener('pointerdown', () => bodenAuf(false));
+window.addEventListener('keydown', e => { if (e.key === 'Escape') bodenAuf(false); });
+bodenZeigen();
 
 // Pruefhilfen (Plan-Koordinaten, Winkel in Grad; 0 = Blick nach Norden, 90 = Westen)
 window.probe = {

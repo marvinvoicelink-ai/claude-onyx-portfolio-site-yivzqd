@@ -359,3 +359,11 @@ Noch unterschiedlich zwischen Standbildern und Drehansicht (nicht geändert): Um
 - Prüfung 30.12.: Wände, Fenster, Türen und Räume aller fünf Wohnungen gegen die Pläne 4002–4005 (Stand 23.11.2026) verglichen, Außenteile gegen die Ansichten; ganze Seite an Laptop und iPhone 13 ohne Fehler.
 - Sicherung der bisherigen Fassung: Branch `sicherung/am-hagen-21-alte-version` (14aac4c).
 - Marvin: live schalten, wenn alles korrigiert und geprüft ist. Gefällt es Ali nicht: Adresse am-hagen-21.vercel.app wieder auf das Deployment von Commit 14aac4c legen (dpl_2zBkmWXSkmpsUza6D7zevncwyAAu).
+
+## 31.12.2026: Echte 3D-Möbel, Look wie im Drohnenflug und Bodenwechsel in allen fünf Wohnungen (Marvin)
+- Möbel (Sofa, Sessel, Stühle, Tische, Hocker, Betten, Nachttische, Schreibtische) sind jetzt KI-erzeugte 3D-Objekte nach eigenen Einzelbildern. Wohnzimmer gestellt wie im Drohnenflug. Boden Eiche, Küchen in Eiche mit Travertin, Wohnung 5 grau mit Nussbaum.
+- Licht neu gerechnet, tiefe Sonne, weicher Glanz auf Boden, Stein und Holz. Abschalten zum Vergleichen: `?matt`.
+- Neuer Knopf „Boden“: Eiche hell, Eiche dunkel, Fliese hell, Fliese dunkel, mit Hinweis „Beispiel, unverbindlich“. Bilder in `wohnungen/boden/`. Bäder und Balkone bleiben gleich.
+- Behoben: Spalten neben Brüstungen und Fensterrahmen, Flecken auf Wänden und Vorhängen, treppige Kanten der schrägen Wände (höchstens 4,5 cm begradigt), Überbelichtung im Kinderzimmer W3, Pflanzen in Möbeln (W4, W5), Vase auf dem Kochfeld (W5), lose Beine der Sonnenliegen, versetzte Wandbilder, Kante unter dem Talfoto.
+- Raumaufteilung, Türen und Fenster unverändert. Geprüft: jeder Raum in vier Richtungen, jede Wohnung in der ganzen Seite am Rechner und als iPhone 13 (gehen, Boden wechseln), keine Fehler.
+- Sicherung der Fassung davor: Branch `sicherung/am-hagen-21-vor-3d-moebel` (34cd712), Deployment dpl_DEGhr2SV46H1fiAXTz89uzqrGWjx. Zurück: Adresse am-hagen-21.vercel.app wieder auf dieses Deployment legen.
